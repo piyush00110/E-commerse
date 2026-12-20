@@ -708,6 +708,8 @@ const ProductListPage: React.FC = () => {
                 Free shipping, early access to sales, and 10% off every order.
               </p>
               <button
+                type="button"
+                onClick={() => router.push('/pricing')}
                 className="btn btn-sm"
                 style={{
                   padding: '8px 20px', borderRadius: 20, border: '2px solid rgba(255,255,255,0.6)',

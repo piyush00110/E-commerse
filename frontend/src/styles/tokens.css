@@ -1,43 +1,45 @@
 /* ============================================
-   Pulse Retail - Design Tokens
-   Material Design 3 Inspired
+   Aurora Violet — Design Tokens (from Stitch design system
+   "Aurora Violet Commerce", projects/9193371942894313937)
+   Primary #6d28d9 / #5300b7 · Amber #f59e0b · Teal #0f766e
+   Surface #f8f9fd · Inter body · Plus Jakarta Sans display
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 :root {
-  /* === Primary (Myntra Pink) === */
-  --primary: #ff3f6c;
-  --primary-dark: #e6355f;
-  --primary-light: #ff7a97;
-  --primary-container: #ffe3ea;
+  /* === Primary (Aurora Violet) === */
+  --primary: #6d28d9;
+  --primary-dark: #5300b7;
+  --primary-light: #8b5cf6;
+  --primary-container: #ede9fe;
   --on-primary: #ffffff;
-  --on-primary-container: #7a1030;
+  --on-primary-container: #4c1d95;
 
-  /* === Secondary (Myntra Orange) === */
-  --secondary: #ff905a;
-  --secondary-container: #ffead9;
+  /* === Secondary (Amber) === */
+  --secondary: #f59e0b;
+  --secondary-container: #fef3c7;
   --on-secondary: #ffffff;
 
-  /* === Tertiary (Myntra Teal) === */
-  --tertiary: #14958f;
-  --tertiary-container: #d7f4f2;
-  --tertiary-light: #7fd6d1;
-  --tertiary-fixed: #7fd6d1;
+  /* === Tertiary (Teal) === */
+  --tertiary: #0f766e;
+  --tertiary-container: #ccfbf1;
+  --tertiary-light: #2dd4bf;
+  --tertiary-fixed: #5eead4;
   --on-tertiary: #ffffff;
 
-  /* === Neutral/Surface (Myntra Paper) === */
-  --bg: #ffffff;
+  /* === Neutral/Surface === */
+  --bg: #f8f9fd;
   --bg-card: #ffffff;
   --bg-white: #ffffff;
-  --bg-container: #f5f5f6;
-  --bg-container-low: #fafbfc;
+  --bg-container: #eef0f6;
+  --bg-container-low: #f2f3f9;
   --bg-elevated: #ffffff;
-  --bg-overlay: rgba(40, 44, 63, 0.5);
-  --bg-glass: rgba(255, 255, 255, 0.8);
-  --bg-glass-thick: rgba(255, 255, 255, 0.92);
+  --bg-overlay: rgba(30, 20, 60, 0.5);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-thick: rgba(255, 255, 255, 0.94);
 
   /* === Surface Aliases (Material 3 style) === */
   --surface: var(--bg-card);
@@ -48,78 +50,78 @@
   --tertiary-dim: color-mix(in srgb, var(--tertiary) 50%, transparent);
   --secondary-dark: color-mix(in srgb, var(--secondary) 70%, black);
 
-  /* === Text (Myntra Ink) === */
-  --text: #282c3f;
-  --text-secondary: #535665;
-  --text-tertiary: #94969f;
-  --text-light: #bfc0c9;
+  /* === Text === */
+  --text: #191c1f;
+  --text-secondary: #4a4455;
+  --text-tertiary: #7b7486;
+  --text-light: #b8b3c4;
   --text-white: #ffffff;
-  --text-inverse: #f9f9ff;
+  --text-inverse: #f5f1ff;
 
   /* === Borders === */
-  --border: #eaeaec;
-  --border-light: #f5f5f6;
-  --border-focus: #ff3f6c;
-  --border-hover: #d4d5d9;
+  --border: #e3e6f0;
+  --border-light: #eef0f6;
+  --border-focus: #6d28d9;
+  --border-hover: #c4b5fd;
 
   /* === Status === */
-  --success: #14958f;
-  --success-light: #d7f4f2;
-  --success-dark: #0c6b67;
+  --success: #0f766e;
+  --success-light: #ccfbf1;
+  --success-dark: #115e59;
   --error: #ba1a1a;
   --error-light: #ffdad6;
   --error-dark: #8c1d18;
-  --warning: #ff905a;
-  --warning-light: #ffead9;
-  --info: #0061a4;
-  --info-light: #d3e4ff;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --info: #4f46e5;
+  --info-light: #e0e7ff;
 
-  /* === Premium Gold === */
-  --gold: #c9a24b;
-  --gold-light: #f3e6c8;
-  --gold-dark: #8a6d2b;
-  --gradient-gold: linear-gradient(135deg, #e8c97a 0%, #c9a24b 50%, #a37f2c 100%);
+  /* === Premium Gold (amber family) === */
+  --gold: #d97706;
+  --gold-light: #fde68a;
+  --gold-dark: #92400e;
+  --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
 
   /* === Rating === */
-  --rating: #14958f;
-  --rating-star: #ffa114;
+  --rating: #0f766e;
+  --rating-star: #f59e0b;
 
   /* === Gradients === */
-  --gradient-primary: linear-gradient(135deg, #ff3f6c 0%, #ff6c8f 100%);
-  --gradient-warm: linear-gradient(135deg, #ff905a 0%, #ffc48f 100%);
-  --gradient-cool: linear-gradient(135deg, #14958f 0%, #7fd6d1 100%);
-  --gradient-dark: linear-gradient(135deg, #282c3f 0%, #3e4152 50%, #535665 100%);
+  --gradient-primary: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+  --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --gradient-cool: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%);
+  --gradient-dark: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #6d28d9 100%);
   --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
-  --gradient-hero: linear-gradient(135deg, #ff3f6c 0%, #ff905a 50%, #ffc48f 100%);
+  --gradient-hero: linear-gradient(120deg, #4c1d95 0%, #6d28d9 45%, #9333ea 80%, #f59e0b 115%);
 
-  /* === Shadows (Material 3 style) === */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow: 0 4px 8px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 6px 16px -2px rgba(0, 0, 0, 0.08), 0 3px 6px -3px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.1), 0 6px 12px -6px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 48px -8px rgba(0, 0, 0, 0.12);
-  --shadow-2xl: 0 32px 64px -12px rgba(0, 0, 0, 0.14);
-  --shadow-glow: 0 0 20px rgba(255, 63, 108, 0.15);
-  --shadow-glow-lg: 0 0 40px rgba(255, 63, 108, 0.2);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
-  --shadow-card-hover: 0 16px 40px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 63, 108, 0.12);
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  /* === Shadows (violet-tinted) === */
+  --shadow-xs: 0 1px 2px rgba(76, 29, 149, 0.06);
+  --shadow-sm: 0 1px 3px rgba(76, 29, 149, 0.08), 0 1px 2px rgba(76, 29, 149, 0.06);
+  --shadow: 0 4px 8px -1px rgba(76, 29, 149, 0.08), 0 2px 4px -2px rgba(76, 29, 149, 0.05);
+  --shadow-md: 0 6px 16px -2px rgba(76, 29, 149, 0.1), 0 3px 6px -3px rgba(76, 29, 149, 0.05);
+  --shadow-lg: 0 12px 32px -4px rgba(76, 29, 149, 0.14), 0 6px 12px -6px rgba(76, 29, 149, 0.06);
+  --shadow-xl: 0 20px 48px -8px rgba(76, 29, 149, 0.18);
+  --shadow-2xl: 0 32px 64px -12px rgba(76, 29, 149, 0.2);
+  --shadow-glow: 0 0 20px rgba(109, 40, 217, 0.22);
+  --shadow-glow-lg: 0 0 40px rgba(109, 40, 217, 0.3);
+  --shadow-card: 0 1px 3px rgba(76, 29, 149, 0.05), 0 0 0 1px rgba(109, 40, 217, 0.03);
+  --shadow-card-hover: 0 16px 40px -8px rgba(109, 40, 217, 0.22), 0 0 0 1px rgba(109, 40, 217, 0.14);
+  --shadow-soft: 0 2px 8px rgba(76, 29, 149, 0.06);
+  --shadow-inset: inset 0 2px 4px rgba(76, 29, 149, 0.05);
 
-  /* === Border Radius (Material 3 style) === */
+  /* === Border Radius === */
   --radius-xs: 4px;
-  --radius: 12px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-xl: 28px;
   --radius-2xl: 36px;
   --radius-3xl: 48px;
   --radius-full: 9999px;
 
-  /* === Typography (Myntra uses Assistant) === */
-  --font: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* === Typography === */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* === Font Sizes (Material 3 Type Scale) === */
@@ -184,63 +186,64 @@
   --bottom-nav-height: 68px;
 }
 
-/* === Dark Theme === */
+/* === Dark Theme (violet-tinted slate) === */
 [data-theme="dark"] {
-  --primary: #ff4f80;
-  --primary-dark: #df2357;
-  --primary-light: #ff6f96;
-  --primary-container: #3d0018;
-  --on-primary: #ffffff;
+  --primary: #a78bfa;
+  --primary-dark: #8b5cf6;
+  --primary-light: #c4b5fd;
+  --primary-container: #2e1065;
+  --on-primary: #1e1033;
+  --on-primary-container: #ddd6fe;
 
-  --secondary: #ffb84d;
-  --secondary-container: #5a3600;
-  --on-secondary: #141b2b;
+  --secondary: #fbbf24;
+  --secondary-container: #453004;
+  --on-secondary: #2a1a00;
 
-  --tertiary: #85f8c4;
-  --tertiary-container: #003828;
-  --on-tertiary: #141b2b;
+  --tertiary: #2dd4bf;
+  --tertiary-container: #042f2a;
+  --on-tertiary: #04211d;
 
-  --bg: #0f1118;
-  --bg-white: #1c1f2b;
-  --bg-card: #1c1f2b;
-  --bg-container: #252838;
-  --bg-container-low: #1a1d2a;
-  --bg-elevated: #2a2d3d;
-  --bg-glass: rgba(28, 31, 43, 0.85);
-  --bg-glass-thick: rgba(28, 31, 43, 0.95);
+  --bg: #0f0d1d;
+  --bg-white: #1c1832;
+  --bg-card: #1c1832;
+  --bg-container: #262038;
+  --bg-container-low: #17142a;
+  --bg-elevated: #2c2547;
+  --bg-glass: rgba(28, 24, 50, 0.85);
+  --bg-glass-thick: rgba(28, 24, 50, 0.95);
 
-  --text: #e8e8ef;
-  --text-secondary: #a6a8b4;
-  --text-tertiary: #6b6e7c;
-  --text-light: #474a58;
+  --text: #f1eefc;
+  --text-secondary: #b8b0d4;
+  --text-tertiary: #7d7599;
+  --text-light: #554d73;
 
-  --border: #2e3142;
-  --border-light: #222534;
-  --border-focus: #ff4f80;
-  --border-hover: #474a58;
+  --border: #332c52;
+  --border-light: #262038;
+  --border-focus: #a78bfa;
+  --border-hover: #554d73;
 
-  --success: #85f8c4;
-  --success-light: #003828;
+  --success: #2dd4bf;
+  --success-light: #042f2a;
   --error: #ffb4ab;
   --error-light: #5c1614;
-  --warning: #ffb84d;
-  --warning-light: #3d1e00;
-  --info: #a8c8ff;
-  --info-light: #001a3d;
+  --warning: #fbbf24;
+  --warning-light: #453004;
+  --info: #a5b4fc;
+  --info-light: #1e1b4b;
 
-  --shadow-xs: 0 1px 2px rgba(0,0,0,0.25);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
-  --shadow: 0 4px 8px -1px rgba(0,0,0,0.35), 0 2px 4px -2px rgba(0,0,0,0.25);
-  --shadow-md: 0 6px 16px -2px rgba(0,0,0,0.4), 0 3px 6px -3px rgba(0,0,0,0.25);
-  --shadow-lg: 0 12px 32px -4px rgba(0,0,0,0.5), 0 6px 12px -6px rgba(0,0,0,0.25);
-  --shadow-xl: 0 20px 48px -8px rgba(0,0,0,0.6);
-  --shadow-glow: 0 0 20px rgba(255, 79, 128, 0.2);
-  --shadow-glow-lg: 0 0 40px rgba(255, 79, 128, 0.25);
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.03);
-  --shadow-card-hover: 0 16px 40px -8px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,79,128,0.1);
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow: 0 4px 8px -1px rgba(0,0,0,0.4), 0 2px 4px -2px rgba(0,0,0,0.3);
+  --shadow-md: 0 6px 16px -2px rgba(0,0,0,0.45), 0 3px 6px -3px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 32px -4px rgba(0,0,0,0.55), 0 6px 12px -6px rgba(0,0,0,0.3);
+  --shadow-xl: 0 20px 48px -8px rgba(0,0,0,0.65);
+  --shadow-glow: 0 0 20px rgba(167, 139, 250, 0.25);
+  --shadow-glow-lg: 0 0 40px rgba(167, 139, 250, 0.32);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-card-hover: 0 16px 40px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(167,139,250,0.18);
 
   --tertiary-dim: color-mix(in srgb, var(--tertiary) 50%, transparent);
   --secondary-dark: color-mix(in srgb, var(--secondary) 70%, white);
 
-  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-overlay: rgba(4, 2, 12, 0.7);
 }

@@ -45,6 +45,7 @@ const ProductDetailPage: React.FC = () => {
 
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
+const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [colorAnimating, setColorAnimating] = useState<string>('');
   const [sizeAnimating, setSizeAnimating] = useState<string>('');
   const [reviewImages, setReviewImages] = useState<string[]>([]);
@@ -841,7 +842,7 @@ const ProductDetailPage: React.FC = () => {
           <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)'   }}>
             Size: <span style={{ color: primaryColor, fontWeight: 700 }}>{selectedSize || 'Select'}</span>
           </span>
-          <button style={{ fontSize: 13, color: primaryColor, fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
+          <button type="button" onClick={() => setShowSizeGuide((v) => !v)} aria-expanded={showSizeGuide} style={{ fontSize: 13, color: primaryColor, fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>
             Size Guide
           </button>
         </div>
@@ -856,7 +857,24 @@ const ProductDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quantity Selector */}
+      {showSizeGuide && (
+  <div role="region" aria-label="Size guide" style={{ padding: '0 16px 16px' }}>
+    <div style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 14, background: 'var(--bg-container-low)' }}>
+      <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 8 }}>Size guide (inches)</div>
+      <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+        <thead><tr>{['Size','Chest','Waist','Hip'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '4px 6px', color: 'var(--text-secondary)' }}>{h}</th>)}</tr></thead>
+        <tbody>{sizes.map((s, idx) => (
+          <tr key={s} style={{ fontWeight: selectedSize === s ? 700 : 400, color: selectedSize === s ? primaryColor : 'var(--text)' }}>
+            <td style={{ padding: '4px 6px' }}>{s}</td><td style={{ padding: '4px 6px' }}>{36 + idx * 2}</td><td style={{ padding: '4px 6px' }}>{30 + idx * 2}</td><td style={{ padding: '4px 6px' }}>{36 + idx * 2}</td>
+          </tr>))}
+        </tbody>
+      </table>
+      <div style={{ fontSize: 11, color: 'var(--text-tertiary)', marginTop: 8 }}>Between sizes? Size up for a relaxed fit.</div>
+    </div>
+  </div>
+)}
+
+{/* Quantity Selector */}
       {product.countInStock > 0 && (
         <div style={{ padding: '0 16px 20px' }}>
           <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)'  , marginBottom: 10 }}>Quantity</div>

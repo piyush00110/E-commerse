@@ -1,0 +1,198 @@
+// =====================================================================
+// Target architecture: PostgreSQL via Prisma (see ARCHITECTURE.md).
+// This schema maps the EXISTING Supabase Postgres tables (snake_case via
+// @map) so Prisma can be adopted incrementally per-module without a
+// data migration. Live queries still run through Supabase JS today;
+// Prisma Client is generated and ready for migrated modules.
+// Requires DATABASE_URL (pooled connection string from Supabase).
+// =====================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BillingCycle {
+  one_time
+  monthly
+  yearly
+  custom
+
+  @@map("billing_cycle")
+}
+
+model User {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String?
+  email     String   @unique
+  role      String   @default("user")
+  avatar    String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  subscriptions Subscription[]
+  orders        SubscriptionOrder[]
+  domains       Domain[]
+  auditLogs     AuditLog[]
+
+  @@map("users")
+}
+
+model Plan {
+  id                  String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String
+  slug                String       @unique
+  description         String?
+  badge               String?
+  billingCycle        BillingCycle @default(monthly) @map("billing_cycle")
+  customDurationDays  Int?         @map("custom_duration_days")
+  price               Decimal      @db.Decimal(12, 2)
+  currency            String       @default("INR")
+  compareAtPrice      Decimal?     @map("compare_at_price") @db.Decimal(12, 2)
+  limitsJson          Json         @default("{}") @map("limits_json")
+  featuresJson        Json         @default("{}") @map("features_json")
+  isActive            Boolean      @default(true) @map("is_active")
+  isCustom            Boolean      @default(false) @map("is_custom")
+  sortOrder           Int          @default(0) @map("sort_order")
+  stripePriceId       String?      @map("stripe_price_id")
+  razorpayPlanId      String?      @map("razorpay_plan_id")
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  subscriptions Subscription[]
+  orders        SubscriptionOrder[]
+
+  @@map("plans")
+}
+
+model AddonModule {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key          String   @unique
+  name         String
+  description  String?
+  pricePerUnit Decimal  @default(0) @map("price_per_unit") @db.Decimal(12, 2)
+  unitType     String   @default("flat") @map("unit_type")
+  currency     String   @default("INR")
+  isActive     Boolean  @default(true) @map("is_active")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("addon_modules")
+}
+
+model Coupon {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String    @unique
+  description    String?
+  discountType   String    @map("discount_type")
+  discountValue  Decimal   @map("discount_value") @db.Decimal(12, 2)
+  currency       String    @default("INR")
+  maxRedemptions Int?      @map("max_redemptions")
+  redeemedCount  Int       @default(0) @map("redeemed_count")
+  expiresAt      DateTime? @map("expires_at") @db.Timestamptz(6)
+  isActive       Boolean   @default(true) @map("is_active")
+  planIds        String[]  @map("plan_ids")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  orders SubscriptionOrder[]
+
+  @@map("coupons")
+}
+
+model Subscription {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId               String    @map("user_id") @db.Uuid
+  planId               String?   @map("plan_id") @db.Uuid
+  customConfigJson     Json      @default("{}") @map("custom_config_json")
+  status               String    @default("trialing")
+  currentPeriodStart   DateTime? @map("current_period_start") @db.Timestamptz(6)
+  currentPeriodEnd     DateTime? @map("current_period_end") @db.Timestamptz(6)
+  cancelAtPeriodEnd    Boolean   @default(false) @map("cancel_at_period_end")
+  paymentProvider      String?   @map("payment_provider")
+  providerSubscriptionId String? @map("provider_subscription_id")
+  createdAt            DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user   User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan   Plan?           @relation(fields: [planId], references: [id], onDelete: SetNull)
+  orders SubscriptionOrder[]
+
+  @@map("subscriptions")
+}
+
+model SubscriptionOrder {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  subscriptionId  String?  @map("subscription_id") @db.Uuid
+  planId          String?  @map("plan_id") @db.Uuid
+  amount          Decimal  @db.Decimal(12, 2)
+  currency        String   @default("INR")
+  couponId        String?  @map("coupon_id") @db.Uuid
+  couponCode      String?  @map("coupon_code")
+  discountAmount  Decimal  @default(0) @map("discount_amount") @db.Decimal(12, 2)
+  paymentProvider String   @map("payment_provider")
+  paymentId       String?  @map("payment_id")
+  providerOrderId String?  @map("provider_order_id")
+  status          String   @default("pending")
+  invoiceUrl      String?  @map("invoice_url")
+  customConfigJson Json    @default("{}") @map("custom_config_json")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  plan         Plan?         @relation(fields: [planId], references: [id], onDelete: SetNull)
+  coupon       Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+
+  @@map("subscription_orders")
+}
+
+model Domain {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId             String   @map("user_id") @db.Uuid
+  subdomainSlug      String?  @unique @map("subdomain_slug")
+  customDomain       String?  @unique @map("custom_domain")
+  verificationStatus String   @default("pending") @map("verification_status")
+  sslStatus          String   @default("pending") @map("ssl_status")
+  isPrimary          Boolean  @default(true) @map("is_primary")
+  verificationToken  String?  @map("verification_token")
+  settingsJson       Json     @default("{}") @map("settings_json")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("domains")
+}
+
+model SiteSetting {
+  id           Int      @id @default(1)
+  settingsJson Json     @default("{}") @map("settings_json")
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_settings")
+}
+
+model AuditLog {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId   String?  @map("actor_id") @db.Uuid
+  action    String
+  target    String?
+  metadata  Json     @default("{}")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+}
+
+// NOTE: storefront catalogue tables (products/orders/categories/...) predate
+// this schema. Add their models here (same @map approach) as those modules
+// migrate to Prisma — see ARCHITECTURE.md phases.

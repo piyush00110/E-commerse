@@ -14,8 +14,16 @@ alter table public.users add column if not exists updated_at timestamptz not nul
 alter table public.users add column if not exists stripe_customer_id text;
 alter table public.users add column if not exists razorpay_customer_id text;
 alter table public.users add column if not exists billing_email text;
--- legacy roles are kept ('admin' = super_admin alias); widen comment, no constraint break.
+-- legacy roles are kept ('admin' = super_admin alias); widen the check to allow 'super_admin'.
 comment on column public.users.role is 'user | seller | admin (legacy super-admin alias) | super_admin';
+do $$
+begin
+  if exists (select 1 from pg_constraint where conname = 'users_role_check' and conrelid = 'public.users'::regclass) then
+    execute 'alter table public.users drop constraint users_role_check';
+  end if;
+  execute 'alter table public.users add constraint users_role_check check (role in (''user'',''admin'',''seller'',''super_admin''))';
+exception when others then null; -- older schemas without the constraint: app-level role checks still apply
+end $$;
 
 -- ---------- plans ----------
 create table if not exists public.plans (

@@ -1,0 +1,70 @@
+/* ============================================
+   Aurora Violet theme layer (from Stitch DS "Aurora Violet Commerce")
+   Loaded last so it refines buttons/cards/navbar without touching markup.
+   Pill buttons, gradient primaries, lift-on-hover, visible focus rings,
+   glass navbar — every interactive element gets clear press feedback.
+   ============================================ */
+
+/* --- Buttons: pill, gradient primary, tactile press --- */
+.btn {
+  border-radius: var(--radius-full);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration) var(--ease), background var(--duration) var(--ease), filter var(--duration) var(--ease);
+  will-change: transform;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  box-shadow: 0 8px 20px -6px rgba(109, 40, 217, 0.5);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: 0 12px 26px -6px rgba(109, 40, 217, 0.55); }
+.btn-secondary { border-radius: var(--radius-full); }
+.btn-ghost:hover { background: var(--primary-container); color: var(--on-primary-container); }
+.btn:focus-visible, button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  outline-offset: 2px;
+}
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* --- Cards: softer violet shadow, lift on hover --- */
+.card { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+.card-hover:hover, .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+.product-card { border-radius: var(--radius-lg); transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+
+/* --- Navbar: frosted glass with violet-tinted shadow --- */
+.navbar, .header, .site-header {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 6px 24px -10px rgba(76, 29, 149, 0.18);
+}
+
+/* --- Inputs: violet focus ring --- */
+input, select, textarea { transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  outline: none;
+}
+
+/* --- Headings use display font --- */
+h1, h2, h3, .section-title { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* --- Badges: pill --- */
+.badge { border-radius: var(--radius-full); }
+
+/* --- Selection & scrollbar polish --- */
+::selection { background: var(--primary); color: #fff; }
+[data-theme="dark"] ::selection { color: #1e1033; }
+
+/* --- Reduced motion respect --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

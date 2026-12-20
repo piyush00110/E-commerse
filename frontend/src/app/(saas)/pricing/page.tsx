@@ -5,6 +5,7 @@ import { fetchPlans, fetchSettings } from '@/lib/platform/data';
 import { billingLabel, formatMoney } from '@/lib/platform/constants';
 import { Skeletons } from '@/components/platform/ui';
 import type { Plan } from '@/lib/platform/types';
+import { Button } from '@/components/ui/shadcn-button';
 
 export default function PricingPage() {
   const [plans, setPlans] = useState<Plan[]>([]); const [demo, setDemo] = useState(false);
@@ -34,7 +35,7 @@ export default function PricingPage() {
               {p.features_json.analytics && <li>Advanced analytics</li>}
               {p.features_json.priority_support && <li>Priority support</li>}
             </ul>
-            <Link className="pf-btn pf-btn-primary" href={`/subscribe?plan=${encodeURIComponent(p.id)}`} style={{ justifyContent: 'center' }}>Get {p.name}</Link>
+            <Button asChild className="w-full"><Link href={`/subscribe?plan=${encodeURIComponent(p.id)}`}>Get {p.name}</Link></Button>
           </div>
         ))}
       </div>}

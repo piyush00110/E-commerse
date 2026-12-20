@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { cartAPI, productAPI } from '../services/api';
 import { useTheme } from '../context/ThemeContext';
+import { useToast } from '../context/ToastContext';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { isAllowedAdminEmail } from '../lib/admin';
 import ProductImage from './ProductImage';
@@ -52,6 +53,34 @@ const BuyerNavbar: React.FC = () => {
   const router = useRouter();
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { showToast } = useToast();
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  // Voice search via Web Speech API where available; graceful toast otherwise.
+  const startVoiceSearch = () => {
+    const w = window as unknown as { webkitSpeechRecognition?: new () => any; SpeechRecognition?: new () => any };
+    const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!Ctor) { showToast('Voice search is not supported in this browser — type to search instead.', 'info'); return; }
+    try {
+      const rec = new Ctor();
+      rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = (ev: any) => {
+        const text = ev?.results?.[0]?.[0]?.transcript?.trim();
+        if (text) { setSearchQuery(text); router.push(`/products?search=${encodeURIComponent(text)}`); }
+      };
+      rec.onerror = () => showToast('Could not hear that — please try typing your search.', 'warning');
+      rec.start();
+      showToast('Listening… speak now', 'info');
+    } catch { showToast('Voice search could not start in this browser.', 'warning'); }
+  };
+
+  // Camera search: pick an image; visual search backend is not connected yet,
+  // so confirm the pick and guide the shopper to text search (never a dead click).
+  const onCameraPick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) showToast(`"${file.name}" received — image search is coming soon. Try a text search meanwhile.`, 'info');
+    e.target.value = '';
+  };
   const scrollProgress = useScrollProgress();
 
   useEffect(() => {
@@ -564,7 +593,7 @@ const BuyerNavbar: React.FC = () => {
               onBlur={() => setTimeout(() => setShowSuggestions(false), 120)}
               style={{ borderRadius: 'var(--radius-full)' }}
             />
-            <button type="button" aria-label="Voice search" style={{
+            <button type="button" aria-label="Voice search" title="Voice search" onClick={startVoiceSearch} style={{
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -580,7 +609,8 @@ const BuyerNavbar: React.FC = () => {
                 <line x1="8" y1="23" x2="16" y2="23"/>
               </svg>
             </button>
-            <button type="button" aria-label="Camera search" style={{
+            <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" hidden onChange={onCameraPick} aria-hidden="true" />
+<button type="button" aria-label="Camera search" title="Search by photo (coming soon)" onClick={() => cameraInputRef.current?.click()} style={{
               background: 'none',
               border: 'none',
               cursor: 'pointer',

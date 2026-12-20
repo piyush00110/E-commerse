@@ -21,6 +21,9 @@
 /* Mobile Responsive */
 @import '../styles/mobile.css';
 
+/* Aurora Violet theme layer (Stitch design system) — must stay last */
+@import '../styles/theme-aurora.css';
+
 /* ============================================
    Page-Specific Styles
    ============================================ */

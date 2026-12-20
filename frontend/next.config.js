@@ -2,6 +2,11 @@
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
+  reactStrictMode: true,
+  experimental: {
+    // Tree-shake icon imports so bundles stay small (faster first paint).
+    optimizePackageImports: ['lucide-react'],
+  },
   images: {
     // Serve modern formats and cache optimized images for 30 days.
     formats: ['image/avif', 'image/webp'],

@@ -1,39 +1,26 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { motion } from 'motion/react';
 import { ToastProvider } from '../context/ToastContext';
 import { ThemeProvider } from '../context/ThemeContext';
 import ErrorBoundary from '../components/ErrorBoundary';
 
 function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [displayChildren, setDisplayChildren] = useState(children);
-  const [transitionStage, setTransitionStage] = useState('enter');
-  const latestChildren = useRef(children);
-  latestChildren.current = children;
-
-  useEffect(() => {
-    setTransitionStage('exit');
-    const timer = setTimeout(() => {
-      setDisplayChildren(latestChildren.current);
-      setTransitionStage('enter');
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [pathname]);
-
+  // Keyed by route: the new page mounts instantly with a short enter animation.
+  // (Previously an artificial 150ms exit delay held the old page on screen,
+  // which made every navigation feel laggy.)
   return (
-    <div
-      style={{
-        animation: transitionStage === 'enter'
-          ? 'fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both'
-          : 'none',
-        opacity: transitionStage === 'exit' ? 0 : 1,
-        transition: 'opacity 0.15s ease-out',
-      }}
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
     >
-      {displayChildren}
-    </div>
+      {children}
+    </motion.div>
   );
 }
 

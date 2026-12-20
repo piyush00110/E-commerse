@@ -9,9 +9,13 @@
 .pf-main { padding:28px; max-width:1180px; width:100%; margin:0 auto; }
 .pf-card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:var(--shadow-card); }
 .pf-grid { display:grid; gap:16px; } .pf-grid-2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));} .pf-grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
-.pf-btn { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; }
-.pf-btn:hover { filter:brightness(1.05); } .pf-btn:disabled { opacity:.55; cursor:not-allowed; }
-.pf-btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+.pf-btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; transition:transform .15s ease, box-shadow .2s ease, filter .2s ease; }
+.pf-btn:hover:not(:disabled) { filter:brightness(1.05); transform:translateY(-1px); }
+.pf-btn:active:not(:disabled) { transform:scale(.98); }
+.pf-btn:disabled { opacity:.55; cursor:not-allowed; }
+.pf-btn:focus-visible { outline:3px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset:2px; }
+.pf-btn-primary { background:var(--gradient-primary); border-color:transparent; color:#fff; box-shadow:0 8px 20px -6px rgba(109,40,217,.5); }
+.pf-btn-primary:hover:not(:disabled) { box-shadow:0 12px 26px -6px rgba(109,40,217,.55); }
 .pf-btn-danger { background:var(--error,#dc2626); border-color:var(--error,#dc2626); color:#fff; }
 .pf-input,.pf-select,.pf-textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px; }
 .pf-label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary); margin-bottom:6px; }

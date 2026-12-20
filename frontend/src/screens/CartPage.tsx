@@ -19,6 +19,14 @@ const CartPage: React.FC = () => {
   const [hoveredRemoveId, setHoveredRemoveId] = useState<string | null>(null);
   const [suggestedProducts, setSuggestedProducts] = useState<Product[]>([]);
   const [couponInput, setCouponInput] = useState('');
+  const [addressLine, setAddressLine] = useState('{addressLine}');
+  const changeAddress = () => {
+    const next = window.prompt('Delivery address', addressLine);
+    if (next && next.trim() && next.trim() !== addressLine) {
+      setAddressLine(next.trim());
+      showToast('Delivery address updated', 'success');
+    }
+  };
   const [couponMessage, setCouponMessage] = useState('');
   const router = useRouter();
   const { showToast } = useToast();
@@ -172,14 +180,14 @@ const CartPage: React.FC = () => {
               </div>
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  Home - 123 Main Street, Apt 4B
+                  {addressLine}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>
                   Delivery by {deliveryDateStr}
                 </div>
               </div>
             </div>
-            <button style={{ background: 'none', border: 'none', color: 'var(--primary, #6366f1)', fontWeight: 600, fontSize: 13, cursor: 'pointer', padding: '6px 12px', borderRadius: 8, transition: 'background 0.15s', flexShrink: 0 }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-container, #f1f5f9)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}>
+            <button type="button" onClick={changeAddress} aria-label="Change delivery address" style={{ background: 'none', border: 'none', color: 'var(--primary, #6366f1)', fontWeight: 600, fontSize: 13, cursor: 'pointer', padding: '6px 12px', borderRadius: 8, transition: 'background 0.15s', flexShrink: 0 }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-container, #f1f5f9)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}>
               Change
             </button>
           </div>
