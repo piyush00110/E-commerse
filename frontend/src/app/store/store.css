@@ -1,0 +1,12 @@
+.tenant-store { max-width:1120px; margin:0 auto; padding:28px 20px 60px; font-family:inherit; }
+.tenant-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding-bottom:18px; border-bottom:2px solid var(--tenant-accent,#6d28d9); }
+.tenant-head h1 { margin:0; font-size:30px; } .tenant-head p { margin:2px 0 0; color:#777; }
+.tenant-logo { height:48px; width:auto; object-fit:contain; }
+.tenant-badge { margin-left:auto; background:var(--tenant-accent,#6d28d9); color:#fff; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+.tenant-announce { margin:16px 0; padding:12px 16px; border-radius:12px; background:#fef3c7; color:#92400e; font-weight:600; }
+.tenant-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; margin-top:22px; }
+.tenant-card { border:1px solid #e5e7eb; border-radius:16px; padding:14px; background:#fff; display:grid; gap:8px; }
+.tenant-card img { width:100%; height:180px; object-fit:cover; border-radius:12px; }
+.tenant-card h3 { margin:0; font-size:16px; } .tenant-card p { margin:0; color:#666; font-size:13px; }
+.tenant-card a { color:var(--tenant-accent,#6d28d9); font-weight:700; }
+.tenant-foot { margin-top:36px; text-align:center; color:#999; font-size:13px; }

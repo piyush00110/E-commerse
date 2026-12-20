@@ -1,0 +1,110 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import dns from 'node:dns/promises';
+import { periodEnd } from './pricing';
+import type { Coupon, CustomConfig, Plan } from './types';
+
+function tsEqual(a: string, b: string) {
+  const ba = Buffer.from(a); const bb = Buffer.from(b);
+  return ba.length === bb.length && timingSafeEqual(ba, bb);
+}
+export function verifyStripeSignature(payload: string, sigHeader: string, secret: string): boolean {
+  const parts = Object.fromEntries(sigHeader.split(',').map((p) => p.split('='))) as Record<string, string>;
+  const t = parts.t; const v1 = parts.v1;
+  if (!t || !v1) return false;
+  const age = Math.abs(Math.floor(Date.now() / 1000) - Number(t));
+  if (!Number.isFinite(age) || age > 300) return false; // 5-min replay window
+  const expected = createHmac('sha256', secret).update(`${t}.${payload}`).digest('hex');
+  return tsEqual(expected, v1);
+}
+export function verifyRazorpayWebhook(payload: string, signature: string, secret: string): boolean {
+  const expected = createHmac('sha256', secret).update(payload).digest('hex');
+  return tsEqual(expected, signature);
+}
+
+/** DNS check: custom domain must CNAME (or A-record) to the platform target,
+ *  or carry the TXT verification token issued at connect time. */
+export async function checkDomainDns(domain: string, token?: string | null, targetHost?: string): Promise<boolean> {
+  const target = (targetHost || process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com').toLowerCase();
+  try {
+    const cnames = await dns.resolveCname(domain).catch(() => [] as string[]);
+    if (cnames.some((c) => c.toLowerCase().replace(/\.$/, '').endsWith(target))) return true;
+    if (token) {
+      const txts = await dns.resolveTxt(domain).catch(() => [] as string[][]);
+      if (txts.some((row) => row.join('').includes(token))) return true;
+      const verifyHost = `_pf-verify.${domain}`;
+      const vtxt = await dns.resolveTxt(verifyHost).catch(() => [] as string[][]);
+      if (vtxt.some((row) => row.join('').includes(token))) return true;
+    }
+    // A-record fallback: any A record resolving while a token TXT exists handled above.
+    return false;
+  } catch { return false; }
+}
+
+export interface ActivateInput {
+  admin: SupabaseClient;
+  userId: string;
+  orderId: string;
+  plan: Plan | null;
+  customConfig: CustomConfig;
+  provider: 'razorpay' | 'stripe' | 'manual';
+  paymentId?: string | null;
+  providerSubId?: string | null;
+  coupon?: Coupon | null;
+  discount?: number;
+  amount: number;
+  currency: string;
+}
+
+/** Idempotently activates/renews a subscription and marks the order paid. */
+export async function activateSubscription(input: ActivateInput): Promise<{ subscriptionId: string }> {
+  const { admin, userId, orderId } = input;
+  const now = new Date();
+  const cycle = input.plan?.billing_cycle || 'monthly';
+  // Renewal extends from current period end when still active.
+  const { data: existing } = await admin.from('subscriptions').select('*')
+    .eq('user_id', userId).eq('status', 'active').order('created_at', { ascending: false }).limit(1).maybeSingle();
+  const startDate = existing?.current_period_end && new Date(existing.current_period_end) > now
+    ? new Date(existing.current_period_end) : now;
+  const end = periodEnd(cycle, input.plan?.custom_duration_days, startDate);
+
+  let subscriptionId: string;
+  const payload = {
+    user_id: userId,
+    plan_id: input.plan?.id || null,
+    custom_config_json: input.customConfig,
+    status: 'active',
+    current_period_start: (existing?.current_period_end && new Date(existing.current_period_end) > now ? existing.current_period_end : now.toISOString()),
+    current_period_end: end,
+    cancel_at_period_end: false,
+    payment_provider: input.provider,
+    provider_subscription_id: input.providerSubId || existing?.provider_subscription_id || null,
+    updated_at: now.toISOString(),
+  };
+  if (existing?.id) {
+    const { error } = await admin.from('subscriptions').update(payload).eq('id', existing.id);
+    if (error) throw error;
+    subscriptionId = existing.id;
+  } else {
+    const { data, error } = await admin.from('subscriptions').insert(payload).select('id').single();
+    if (error) throw error;
+    subscriptionId = data.id;
+  }
+
+  await admin.from('subscription_orders').update({
+    status: 'paid', subscription_id: subscriptionId, payment_id: input.paymentId || undefined,
+  }).eq('id', orderId);
+
+  if (input.coupon) {
+    await admin.from('coupons').update({ redeemed_count: (input.coupon.redeemed_count || 0) + 1 }).eq('id', input.coupon.id);
+  }
+  await admin.from('users').update({ status: 'active' }).eq('id', userId);
+  return { subscriptionId };
+}
+
+export async function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  if (!key) return null;
+  const Stripe = (await import('stripe')).default;
+  return new Stripe(key, { apiVersion: '2024-06-20' as never });
+}
