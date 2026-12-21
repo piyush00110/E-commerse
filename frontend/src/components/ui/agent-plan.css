@@ -36,13 +36,13 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ff3f6c, #ff905a);
+  background: linear-gradient(135deg, #141414, #9a7b4f);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   color: #fff;
-  box-shadow: 0 4px 14px rgba(255, 63, 108, 0.35);
+  box-shadow: 0 4px 14px rgba(154, 123, 79, 0.35);
   flex-shrink: 0;
 }
 
@@ -55,8 +55,8 @@
 }
 
 .agent-plan-pill.running {
-  background: rgba(255, 63, 108, 0.1);
-  color: var(--primary, #ff3f6c);
+  background: rgba(154, 123, 79, 0.1);
+  color: var(--primary, #141414);
 }
 
 .agent-plan-pill.done {
@@ -86,12 +86,12 @@
 .agent-plan-fill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #ff3f6c, #ff905a);
+  background: linear-gradient(90deg, #141414, #9a7b4f);
   transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .agent-plan-fill.complete {
-  background: linear-gradient(90deg, #14958f, #34d399);
+  background: linear-gradient(90deg, #141414, #34d399);
 }
 
 .agent-plan-steps {
@@ -126,19 +126,19 @@
 }
 
 .agent-plan-dot.done {
-  background: var(--success, #14958f);
+  background: var(--success, #141414);
   color: #fff;
 }
 
 .agent-plan-dot.current {
-  background: var(--primary, #ff3f6c);
+  background: var(--primary, #141414);
   color: #fff;
   animation: plan-glow 2s ease-in-out infinite;
 }
 
 @keyframes plan-glow {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.22); }
-  50% { box-shadow: 0 0 0 9px rgba(255, 63, 108, 0.08), 0 0 18px rgba(255, 63, 108, 0.25); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.22); }
+  50% { box-shadow: 0 0 0 9px rgba(154, 123, 79, 0.08), 0 0 18px rgba(154, 123, 79, 0.25); }
 }
 
 .agent-plan-dot.upcoming {
@@ -157,7 +157,7 @@
 }
 
 .agent-plan-line.done {
-  background: var(--success, #14958f);
+  background: var(--success, #141414);
 }
 
 .agent-plan-body {
@@ -197,7 +197,7 @@
 
 .agent-plan-live {
   font-size: 12px;
-  color: var(--primary, #ff3f6c);
+  color: var(--primary, #141414);
   font-weight: 700;
   margin-top: 6px;
   display: flex;
@@ -209,7 +209,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--primary, #ff3f6c);
+  background: var(--primary, #141414);
   animation: plan-blink 1.2s ease-in-out infinite;
 }
 

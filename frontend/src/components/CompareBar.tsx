@@ -156,7 +156,7 @@ export default function CompareBar() {
         style={{
           padding: '9px 16px',
           borderRadius: 10,
-          background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+          background: 'linear-gradient(135deg, #141414, #141414)',
           color: '#fff',
           fontSize: 13,
           fontWeight: 700,

@@ -5,9 +5,11 @@ import { useToast } from '@/context/ToastContext';
 import { fetchMe, type MePayload } from '@/lib/platform/data';
 import { Meter, Skeletons, StatusBadge } from '@/components/platform/ui';
 import { formatMoney } from '@/lib/platform/constants';
+import { useRootHost } from '@/lib/platform/useRootHost';
 
 export default function DashboardHome() {
   const { showToast } = useToast();
+  const host = useRootHost();
   const [me, setMe] = useState<MePayload | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => { fetchMe().then(setMe).catch((e) => showToast(e.message, 'error')).finally(() => setLoading(false)); }, []); // eslint-disable-line
@@ -23,7 +25,7 @@ export default function DashboardHome() {
       <div className="pf-grid pf-grid-3">
         <div className="pf-card"><div className="pf-label">Active plan</div><div style={{ fontSize: 22, fontWeight: 800 }}>{plan ? plan.name : 'No plan yet'}</div><StatusBadge status={me.subscription?.status} />{plan && <div style={{ marginTop: 6, color: 'var(--text-secondary)' }}>{formatMoney(plan.price, plan.currency)}{plan.billing_cycle === 'monthly' ? '/mo' : plan.billing_cycle === 'yearly' ? '/yr' : ''}</div>}</div>
         <div className="pf-card"><div className="pf-label">Renews / ends</div><strong>{me.subscription?.current_period_end ? new Date(me.subscription.current_period_end).toLocaleDateString() : '—'}</strong><div style={{ color: 'var(--text-secondary)', marginTop: 6 }}>{me.subscription?.cancel_at_period_end ? 'Cancels at period end' : 'Auto-renews'}</div></div>
-        <div className="pf-card"><div className="pf-label">Your store</div><strong>{domain?.subdomain_slug ? `${domain.subdomain_slug}.yourdomain.com` : 'Not claimed'}</strong><div style={{ marginTop: 6 }}><Link href="/dashboard/domains">Manage domain →</Link></div></div>
+        <div className="pf-card"><div className="pf-label">Your store</div><strong>{domain?.subdomain_slug ? `${domain.subdomain_slug}.${host}` : 'Not claimed'}</strong><div style={{ marginTop: 6 }}><Link href="/dashboard/domains">Manage domain →</Link></div></div>
       </div>
       <div className="pf-card" style={{ display: 'grid', gap: 14 }}>
         <h3 style={{ margin: 0 }}>Usage vs plan limits</h3>

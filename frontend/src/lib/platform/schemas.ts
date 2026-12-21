@@ -81,8 +81,10 @@ export const siteSettingsSchema = z.record(z.string(), z.union([z.string(), z.bo
 export const themeSchema = z.object({
   store_name: z.string().min(1).max(120),
   tagline: z.string().max(200).optional().default(''),
+  hero_title: z.string().max(120).optional().default(''),
+  hero_subtitle: z.string().max(300).optional().default(''),
   logo_url: z.string().url().or(z.literal('')).optional().default(''),
-  theme_color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#6d28d9'),
+  theme_color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#141414'),
   announcement: z.string().max(300).optional().default(''),
   seo_title: z.string().max(120).optional().default(''),
   seo_description: z.string().max(300).optional().default(''),

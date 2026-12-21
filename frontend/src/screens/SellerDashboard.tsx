@@ -59,8 +59,8 @@ const SellerDashboard: React.FC = () => {
 
   const statCards = [
     { label: 'Total Revenue', value: `$${(stats.revenue ?? 0).toFixed(2)}`, icon: '\u{1F4B5}', color: 'var(--success)', bg: 'rgba(16,185,129,0.1)' },
-    { label: 'Total Orders', value: stats.totalOrders, icon: '\u{1F4CB}', color: 'var(--primary)', bg: 'rgba(99,102,241,0.1)' },
-    { label: 'Products', value: stats.totalProducts, icon: '\u{1F4E6}', color: '#06b6d4', bg: 'rgba(6,182,212,0.1)' },
+    { label: 'Total Orders', value: stats.totalOrders, icon: '\u{1F4CB}', color: 'var(--primary)', bg: 'rgba(20,20,20,0.1)' },
+    { label: 'Products', value: stats.totalProducts, icon: '\u{1F4E6}', color: '#9a7b4f', bg: 'rgba(154,123,79,0.1)' },
     { label: 'Pending Shipments', value: stats.pendingOrders, icon: '\u{1F4E8}', color: 'var(--warning)', bg: 'rgba(245,158,11,0.1)' },
     { label: 'Low Stock', value: stats.lowStock, icon: '\u26A0', color: stats.lowStock > 0 ? 'var(--error)' : 'var(--success)', bg: 'rgba(239,68,68,0.1)' },
   ];

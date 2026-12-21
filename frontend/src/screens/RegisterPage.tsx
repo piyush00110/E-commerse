@@ -29,7 +29,7 @@ const RegisterPage: React.FC = () => {
 
     if (score <= 2) return { score, label: 'Weak', color: '#ef4444' };
     if (score <= 3) return { score, label: 'Fair', color: '#f59e0b' };
-    if (score <= 4) return { score, label: 'Good', color: '#06b6d4' };
+    if (score <= 4) return { score, label: 'Good', color: '#9a7b4f' };
     return { score, label: 'Strong', color: 'var(--success)' };
   }, [password]);
 
@@ -100,7 +100,7 @@ const RegisterPage: React.FC = () => {
           width: '400px',
           height: '400px',
           borderRadius: '50%',
-          background: 'rgba(99, 102, 241, 0.1)',
+          background: 'rgba(20, 20, 20, 0.1)',
           filter: 'blur(60px)',
         }} />
         <div style={{
@@ -110,7 +110,7 @@ const RegisterPage: React.FC = () => {
           width: '350px',
           height: '350px',
           borderRadius: '50%',
-          background: 'rgba(6, 182, 212, 0.08)',
+          background: 'rgba(154, 123, 79, 0.08)',
           filter: 'blur(60px)',
         }} />
         <div style={{ position: 'absolute', inset: 0, opacity: 0.55 }} aria-hidden="true">
@@ -121,7 +121,7 @@ const RegisterPage: React.FC = () => {
             width: '72px',
             height: '72px',
             borderRadius: '16px',
-            background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+            background: 'linear-gradient(135deg, #141414, #9a7b4f)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -129,7 +129,7 @@ const RegisterPage: React.FC = () => {
             fontSize: '32px',
             fontWeight: 800,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
-            boxShadow: '0 8px 32px rgba(99, 102, 241, 0.3)',
+            boxShadow: '0 8px 32px rgba(20, 20, 20, 0.3)',
           }}>
             S
           </div>
@@ -159,7 +159,7 @@ const RegisterPage: React.FC = () => {
           }}>
             {['Easy Returns', 'Secure Checkout', 'Rewards Points'].map((item) => (
               <div key={item} style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '13px', fontWeight: 600, color: '#06b6d4' }}>{item.split(' ')[0]}</div>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: '#9a7b4f' }}>{item.split(' ')[0]}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '2px' }}>{item.split(' ').slice(1).join(' ')}</div>
               </div>
             ))}

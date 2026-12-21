@@ -21,8 +21,8 @@
 /* Mobile Responsive */
 @import '../styles/mobile.css';
 
-/* Aurora Violet theme layer (Stitch design system) — must stay last */
-@import '../styles/theme-aurora.css';
+/* AJIO theme layer (minimal fashion) — must stay last */
+@import '../styles/theme-ajio.css';
 
 /* ============================================
    Page-Specific Styles
@@ -1226,7 +1226,7 @@
 
 .category-scroll-item:hover .category-scroll-img-wrapper {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+  box-shadow: 0 0 0 4px rgba(20,20,20,0.1);
 }
 
 .category-scroll-img {
@@ -1426,7 +1426,7 @@
 
 .mobile-menu-search input:focus {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+  box-shadow: 0 0 0 3px rgba(20,20,20,0.1);
 }
 
 /* === Countdown Timer === */

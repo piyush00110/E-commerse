@@ -19,7 +19,7 @@ function BrandMark() {
         height="28"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="var(--primary, #ff3f6c)"
+        stroke="var(--primary, #141414)"
         strokeWidth="2.5"
         strokeLinecap="round"
         style={{ animation: 'spin 0.9s linear infinite' }}

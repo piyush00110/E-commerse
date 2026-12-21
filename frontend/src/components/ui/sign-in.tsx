@@ -197,8 +197,8 @@ export function SignInPage({
           />
         ) : null}
         <div className="signin-hero-shapes">
-          <div className="signin-hero-shape" style={{ width: 380, height: 380, background: '#ff3f6c', top: '-8%', right: '-6%' }} />
-          <div className="signin-hero-shape" style={{ width: 300, height: 300, background: '#ff905a', bottom: '10%', left: '-8%' }} />
+          <div className="signin-hero-shape" style={{ width: 380, height: 380, background: '#141414', top: '-8%', right: '-6%' }} />
+          <div className="signin-hero-shape" style={{ width: 300, height: 300, background: '#9a7b4f', bottom: '10%', left: '-8%' }} />
         </div>
         <div className="signin-hero-overlay" />
 

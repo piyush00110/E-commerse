@@ -17,6 +17,12 @@ export function adminClient(): SupabaseClient | null {
   return createClient(url(), service(), { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
+/** Anon server client for public reads (tenant storefront) when service role is absent. */
+export function publicServerClient(): SupabaseClient | null {
+  if (!hasSupabase()) return null;
+  return createClient(url(), anon(), { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
 /** SSR client bound to request cookies (platform login sets these). */
 export function ssrServerClient() {
   const store = cookies();

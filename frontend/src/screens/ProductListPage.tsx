@@ -139,8 +139,8 @@ const ProductListPage: React.FC = () => {
           to { transform: translateY(0); opacity: 1; }
         }
         @keyframes glowPulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
-          50% { box-shadow: 0 0 0 6px rgba(99,102,241,0.12); }
+          0%, 100% { box-shadow: 0 0 0 0 rgba(20,20,20,0); }
+          50% { box-shadow: 0 0 0 6px rgba(20,20,20,0.12); }
         }
 
         .filter-sidebar {
@@ -203,7 +203,7 @@ const ProductListPage: React.FC = () => {
           color: #fff;
           border-color: var(--primary);
           font-weight: 600;
-          box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+          box-shadow: 0 2px 8px rgba(20, 20, 20, 0.3);
         }
 
         .pulse-breadcrumb {
@@ -244,7 +244,7 @@ const ProductListPage: React.FC = () => {
         }
 
         .pulse-vip-card {
-          background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+          background: linear-gradient(135deg, #141414 0%, #7a6a53 50%, #9a7b4f 100%);
           border-radius: 16px;
           padding: 20px 24px;
           color: #fff;
@@ -395,7 +395,7 @@ const ProductListPage: React.FC = () => {
                 gap: 6,
                 padding: '5px 12px',
                 borderRadius: 20,
-                background: 'var(--primary-light, rgba(99,102,241,0.1))',
+                background: 'var(--primary-light, rgba(20,20,20,0.1))',
                 color: 'var(--primary)',
                 fontSize: 12,
                 fontWeight: 600,
@@ -421,7 +421,7 @@ const ProductListPage: React.FC = () => {
                 gap: 6,
                 padding: '5px 12px',
                 borderRadius: 20,
-                background: 'var(--primary-light, rgba(99,102,241,0.1))',
+                background: 'var(--primary-light, rgba(20,20,20,0.1))',
                 color: 'var(--primary)',
                 fontSize: 12,
                 fontWeight: 600,
@@ -447,7 +447,7 @@ const ProductListPage: React.FC = () => {
                 gap: 6,
                 padding: '5px 12px',
                 borderRadius: 20,
-                background: 'var(--primary-light, rgba(99,102,241,0.1))',
+                background: 'var(--primary-light, rgba(20,20,20,0.1))',
                 color: 'var(--primary)',
                 fontSize: 12,
                 fontWeight: 600,
@@ -512,7 +512,7 @@ const ProductListPage: React.FC = () => {
                 style={{
                   padding: '8px 12px', borderRadius: 8, fontSize: 13, display: 'block', width: '100%',
                   textAlign: 'left',
-                  background: !category ? 'var(--primary-light, rgba(99,102,241,0.1))' : 'transparent',
+                  background: !category ? 'var(--primary-light, rgba(20,20,20,0.1))' : 'transparent',
                   fontWeight: !category ? 600 : 400,
                   color: !category ? 'var(--primary)' : 'var(--text)',
                   border: 'none', cursor: 'pointer', transition: 'all 0.15s',
@@ -527,7 +527,7 @@ const ProductListPage: React.FC = () => {
                   style={{
                     padding: '8px 12px', borderRadius: 8, fontSize: 13, display: 'block', width: '100%',
                     textAlign: 'left',
-                    background: category === cat.slug ? 'var(--primary-light, rgba(99,102,241,0.1))' : 'transparent',
+                    background: category === cat.slug ? 'var(--primary-light, rgba(20,20,20,0.1))' : 'transparent',
                     fontWeight: category === cat.slug ? 600 : 400,
                     color: category === cat.slug ? 'var(--primary)' : 'var(--text)',
                     border: 'none', cursor: 'pointer', transition: 'all 0.15s',
@@ -591,7 +591,7 @@ const ProductListPage: React.FC = () => {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px',
                     borderRadius: 8, fontSize: 13, cursor: 'pointer',
-                    background: ratingFilter === String(r) ? 'var(--primary-light, rgba(99,102,241,0.1))' : 'transparent',
+                    background: ratingFilter === String(r) ? 'var(--primary-light, rgba(20,20,20,0.1))' : 'transparent',
                     transition: 'all 0.15s',
                   }}
                 >
@@ -796,7 +796,7 @@ const ProductListPage: React.FC = () => {
                         fontWeight: p === page ? 700 : 500,
                         cursor: 'pointer', minWidth: 38, fontSize: 13,
                         transition: 'all 0.2s',
-                        boxShadow: p === page ? '0 2px 8px rgba(99,102,241,0.25)' : 'none',
+                        boxShadow: p === page ? '0 2px 8px rgba(20,20,20,0.25)' : 'none',
                       }}
                     >
                       {p}

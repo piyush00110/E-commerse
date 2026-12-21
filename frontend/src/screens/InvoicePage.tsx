@@ -80,7 +80,7 @@ export default function InvoicePage() {
         </p>
         <Link
           href="/orders"
-          style={{ display: 'inline-block', padding: '10px 20px', borderRadius: 10, background: '#6366f1', color: '#fff', fontWeight: 700, textDecoration: 'none' }}
+          style={{ display: 'inline-block', padding: '10px 20px', borderRadius: 10, background: '#141414', color: '#fff', fontWeight: 700, textDecoration: 'none' }}
         >
           Back to orders
         </Link>
@@ -106,13 +106,13 @@ export default function InvoicePage() {
       <div className="no-print" style={{ maxWidth: 860, margin: '0 auto 16px', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <Link
           href={`/orders/${order._id}`}
-          style={{ color: '#4f46e5', fontSize: 14, fontWeight: 600, textDecoration: 'none', alignSelf: 'center' }}
+          style={{ color: '#141414', fontSize: 14, fontWeight: 600, textDecoration: 'none', alignSelf: 'center' }}
         >
           ← Back to order
         </Link>
         <button
           onClick={() => window.print()}
-          style={{ padding: '10px 22px', borderRadius: 10, border: 'none', background: '#6366f1', color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
+          style={{ padding: '10px 22px', borderRadius: 10, border: 'none', background: '#141414', color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
         >
           Print / Save as PDF
         </button>
@@ -132,7 +132,7 @@ export default function InvoicePage() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24, flexWrap: 'wrap', marginBottom: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ width: 46, height: 46, borderRadius: 12, background: 'linear-gradient(135deg,#6366f1,#06b6d4)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
+            <div style={{ width: 46, height: 46, borderRadius: 12, background: 'linear-gradient(135deg,#141414,#9a7b4f)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
               S
             </div>
             <div>

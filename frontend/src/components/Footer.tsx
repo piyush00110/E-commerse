@@ -32,6 +32,8 @@ const Footer: React.FC = () => {
         </div>
         <div className="footer-column">
           <h4 className="footer-col-title">Make Money with Us</h4>
+          <Link href="/pricing" className="footer-link">Launch your own store</Link>
+          <Link href="/builder" className="footer-link">Custom business plans</Link>
           <Link href="/seller/products/add" className="footer-link">Sell products</Link>
           <Link href="/sell" className="footer-link">Become an Affiliate</Link>
           <Link href="/sell" className="footer-link">Advertise Your Products</Link>

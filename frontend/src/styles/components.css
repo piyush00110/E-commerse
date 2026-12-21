@@ -47,11 +47,11 @@
   background: var(--gradient-primary);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 15px rgba(255, 63, 108, 0.3);
+  box-shadow: 0 4px 15px rgba(154, 123, 79, 0.3);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 25px rgba(255, 63, 108, 0.4);
+  box-shadow: 0 8px 25px rgba(154, 123, 79, 0.4);
   transform: translateY(-1px);
 }
 
@@ -64,7 +64,7 @@
 .btn-secondary:hover {
   background: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(255, 63, 108, 0.3);
+  box-shadow: 0 4px 15px rgba(154, 123, 79, 0.3);
   transform: translateY(-1px);
 }
 
@@ -241,7 +241,7 @@
 
 .form-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.1);
+  box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.1);
 }
 
 .form-input:disabled {
@@ -272,7 +272,7 @@
 }
 
 .form-select:hover { border-color: var(--border-hover); }
-.form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.1); }
+.form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.1); }
 
 .form-textarea {
   width: 100%;
@@ -291,7 +291,7 @@
 }
 
 .form-textarea:hover { border-color: var(--border-hover); }
-.form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.1); }
+.form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.1); }
 
 .form-error {
   color: var(--error);
@@ -520,7 +520,7 @@
 .status-processing { background: var(--info-light); color: var(--info); }
 .status-processing::before { background: var(--info); }
 
-.status-shipped { background: rgba(255, 63, 108, 0.1); color: var(--primary); }
+.status-shipped { background: rgba(154, 123, 79, 0.1); color: var(--primary); }
 .status-shipped::before { background: var(--primary); }
 
 .status-delivered { background: var(--success-light); color: var(--success-dark); }
@@ -735,7 +735,7 @@
   background: var(--primary);
   color: #ffffff;
   border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(255, 63, 108, 0.3);
+  box-shadow: 0 4px 12px rgba(154, 123, 79, 0.3);
 }
 
 .page-btn:disabled {

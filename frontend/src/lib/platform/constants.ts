@@ -11,6 +11,44 @@ export const RESERVED_SLUGS = new Set([
 export const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com';
 export const TENANT_HOST_REWRITE_PREFIX = '/store';
 
+/**
+ * Host used to display / build tenant subdomains.
+ * - Production: `NEXT_PUBLIC_ROOT_DOMAIN` (e.g. `mybrand.com` -> `<slug>.mybrand.com`)
+ * - Local dev without a configured root: `<slug>.localhost:<port>` (the middleware
+ *   already rewrites `*.localhost` to `/store/<slug>`).
+ */
+export function rootHost(): string {
+  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  if (configured) return configured;
+  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+    return `localhost${window.location.port ? `:${window.location.port}` : ''}`;
+  }
+  return 'yourdomain.com';
+}
+
+/** `<slug>.<root>` address shown in dashboards and used for tenant links. */
+export function tenantHost(slug: string, root: string = rootHost()): string {
+  return `${slug}.${root.replace(/:\d+$/, '')}`;
+}
+
+/** Address-bar host for a tenant store (adds the dev port on localhost). */
+export function tenantAddress(slug: string, root: string = rootHost()): string {
+  return `${slug}.${root}`;
+}
+
+/** Full clickable URL for a tenant storefront. */
+export function tenantUrl(slug: string): string {
+  const root = rootHost();
+  if (typeof window === 'undefined') return `/store/${slug}`;
+  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim();
+  // Local dev: `<slug>.localhost:<port>` resolves in modern browsers; also keep
+  // the /store/<slug> route as a guaranteed fallback when wildcard localhost is blocked.
+  if (!configured && window.location.hostname === 'localhost') {
+    return `${window.location.protocol}//${slug}.localhost${window.location.port ? `:${window.location.port}` : ''}`;
+  }
+  return `${window.location.protocol}//${tenantAddress(slug, root)}`;
+}
+
 export function slugify(input: string): string {
   return input.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63);
 }
@@ -61,11 +99,11 @@ export const DEMO_SETTINGS: SiteSettings = {
   hero_title: 'Launch your store in minutes',
   hero_subtitle: 'Pick a plan, claim your subdomain, and start selling — on us or on your own domain.',
   announcement_banner: '',
-  footer_text: '© YourDomain — Built for commerce.',
-  seo_title: 'YourDomain — E-Commerce & SaaS Plans',
+  footer_text: '© ShopSmart — Built for commerce.',
+  seo_title: 'ShopSmart — E-Commerce & SaaS Plans',
   seo_description: 'Create your online store with flexible plans.',
   maintenance_mode: false,
-  support_email: 'support@yourdomain.com',
+  support_email: 'support@shopsmart.store',
 };
 
 export function formatMoney(amount: number, currency: string = 'INR'): string {

@@ -9,7 +9,7 @@ export const REWARD_TIERS: RewardTier[] = [
   { name: 'Bronze', min: 0, color: '#b45309', bg: 'rgba(180,83,9,0.12)' },
   { name: 'Silver', min: 500, color: '#475569', bg: 'rgba(71,85,105,0.12)' },
   { name: 'Gold', min: 1500, color: '#ca8a04', bg: 'rgba(202,138,4,0.14)' },
-  { name: 'Platinum', min: 3000, color: '#6d28d9', bg: 'rgba(109,40,217,0.12)' },
+  { name: 'Platinum', min: 3000, color: '#9a7b4f', bg: 'rgba(154,123,79,0.14)' },
 ];
 
 /** Points earned per $1 spent on paid orders. */

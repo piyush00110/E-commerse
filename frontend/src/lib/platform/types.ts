@@ -138,6 +138,8 @@ export interface SiteSettings {
 export interface TenantStoreSettings {
   store_name: string;
   tagline: string;
+  hero_title?: string;
+  hero_subtitle?: string;
   logo_url: string;
   theme_color: string;
   announcement: string;

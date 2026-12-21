@@ -28,8 +28,8 @@ export interface RadialOrbitalTimelineProps {
 }
 
 const SPOKE_COLOR: Record<OrbitalStatus, string> = {
-  completed: '#14958f',
-  'in-progress': '#ff3f6c',
+  completed: '#141414',
+  'in-progress': '#141414',
   pending: '#d4d5d9',
 };
 

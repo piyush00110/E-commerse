@@ -304,7 +304,7 @@ export async function payOrderWithRazorpay(options: PayOrderOptions): Promise<Pa
     description: options.description || `Order #${options.orderId.slice(-8).toUpperCase()}`,
     prefill: options.customer,
     notes: { orderId: options.orderId },
-    theme: { color: '#6366f1' },
+    theme: { color: '#141414' },
     retry: { enabled: true, max_count: 3 },
   });
 

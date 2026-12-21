@@ -45,7 +45,7 @@
 }
 
 .orbital-link {
-  stroke: var(--primary, #ff3f6c);
+  stroke: var(--primary, #141414);
   stroke-width: 0.35;
   stroke-dasharray: 1 1;
   opacity: 0.35;
@@ -68,17 +68,17 @@
   gap: 2px;
   color: #fff;
   font-family: inherit;
-  background: linear-gradient(135deg, #ff3f6c 0%, #ff905a 100%);
+  background: linear-gradient(135deg, #141414 0%, #9a7b4f 100%);
   box-shadow:
-    0 8px 32px rgba(255, 63, 108, 0.45),
-    0 0 0 10px rgba(255, 63, 108, 0.08);
+    0 8px 32px rgba(154, 123, 79, 0.45),
+    0 0 0 10px rgba(154, 123, 79, 0.08);
   animation: orbital-center-pulse 2.6s ease-in-out infinite;
   z-index: 2;
 }
 
 @keyframes orbital-center-pulse {
-  0%, 100% { box-shadow: 0 8px 32px rgba(255, 63, 108, 0.45), 0 0 0 10px rgba(255, 63, 108, 0.08); }
-  50% { box-shadow: 0 8px 40px rgba(255, 63, 108, 0.6), 0 0 0 16px rgba(255, 63, 108, 0.05); }
+  0%, 100% { box-shadow: 0 8px 32px rgba(154, 123, 79, 0.45), 0 0 0 10px rgba(154, 123, 79, 0.08); }
+  50% { box-shadow: 0 8px 40px rgba(154, 123, 79, 0.6), 0 0 0 16px rgba(154, 123, 79, 0.05); }
 }
 
 .orbital-center-pct {
@@ -119,19 +119,19 @@
 }
 
 .orbital-node.completed {
-  border-color: var(--success, #14958f);
-  color: var(--success, #14958f);
+  border-color: var(--success, #141414);
+  color: var(--success, #141414);
 }
 
 .orbital-node.in-progress {
-  border-color: var(--primary, #ff3f6c);
-  color: var(--primary, #ff3f6c);
+  border-color: var(--primary, #141414);
+  color: var(--primary, #141414);
   animation: orbital-node-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes orbital-node-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.2), 0 6px 16px rgba(0, 0, 0, 0.08); }
-  50% { box-shadow: 0 0 0 9px rgba(255, 63, 108, 0.08), 0 6px 20px rgba(255, 63, 108, 0.25); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.2), 0 6px 16px rgba(0, 0, 0, 0.08); }
+  50% { box-shadow: 0 0 0 9px rgba(154, 123, 79, 0.08), 0 6px 20px rgba(154, 123, 79, 0.25); }
 }
 
 .orbital-node.pending {
@@ -140,7 +140,7 @@
 
 .orbital-node.selected {
   transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 0 0 5px rgba(255, 63, 108, 0.18), 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 5px rgba(154, 123, 79, 0.18), 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .orbital-node-dot {
@@ -153,8 +153,8 @@
   border: 2px solid var(--bg-card, #fff);
 }
 
-.orbital-node-dot.completed { background: var(--success, #14958f); }
-.orbital-node-dot.in-progress { background: var(--primary, #ff3f6c); animation: orbital-blink 1.2s ease-in-out infinite; }
+.orbital-node-dot.completed { background: var(--success, #141414); }
+.orbital-node-dot.in-progress { background: var(--primary, #141414); animation: orbital-blink 1.2s ease-in-out infinite; }
 .orbital-node-dot.pending { background: var(--text-tertiary, #94969f); }
 
 @keyframes orbital-blink {
@@ -214,8 +214,8 @@
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 9999px;
-  background: rgba(255, 63, 108, 0.1);
-  color: var(--primary, #ff3f6c);
+  background: rgba(154, 123, 79, 0.1);
+  color: var(--primary, #141414);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -251,7 +251,7 @@
 .orbital-energy-fill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #ff3f6c, #ff905a);
+  background: linear-gradient(90deg, #141414, #9a7b4f);
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -270,7 +270,7 @@
 }
 
 .orbital-status-line.completed { color: var(--success-dark, #0c6b67); }
-.orbital-status-line.in-progress { color: var(--primary, #ff3f6c); }
+.orbital-status-line.in-progress { color: var(--primary, #141414); }
 .orbital-status-line.pending { color: var(--text-tertiary, #94969f); }
 
 @media (max-width: 480px) {

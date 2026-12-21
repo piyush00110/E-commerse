@@ -182,7 +182,7 @@ const ComparePage: React.FC = () => {
           </p>
           <Link
             href="/products"
-            style={{ display: 'inline-block', padding: '11px 24px', borderRadius: 10, background: 'linear-gradient(135deg, #6366f1, #4f46e5)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}
+            style={{ display: 'inline-block', padding: '11px 24px', borderRadius: 10, background: 'linear-gradient(135deg, #141414, #141414)', color: '#fff', fontWeight: 700, fontSize: 14, textDecoration: 'none' }}
           >
             Browse products
           </Link>
@@ -242,7 +242,7 @@ const ComparePage: React.FC = () => {
                         padding: '10px 18px',
                         borderRadius: 10,
                         border: 'none',
-                        background: product.countInStock > 0 ? 'linear-gradient(135deg, #6366f1, #4f46e5)' : 'var(--bg-container)',
+                        background: product.countInStock > 0 ? 'linear-gradient(135deg, #141414, #141414)' : 'var(--bg-container)',
                         color: product.countInStock > 0 ? '#fff' : 'var(--text-tertiary)',
                         fontSize: 13,
                         fontWeight: 700,

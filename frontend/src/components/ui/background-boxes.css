@@ -45,8 +45,8 @@
 
 /* hover glow — color assigned per-cell via data attr */
 .boxes-cell:hover {
-  background-color: var(--box-hover, rgba(255, 63, 108, 0.55));
-  box-shadow: 0 0 18px 2px var(--box-glow, rgba(255, 63, 108, 0.45));
+  background-color: var(--box-hover, rgba(154, 123, 79, 0.55));
+  box-shadow: 0 0 18px 2px var(--box-glow, rgba(154, 123, 79, 0.45));
   transition: background-color 0.05s ease, box-shadow 0.05s ease;
 }
 

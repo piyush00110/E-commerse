@@ -27,8 +27,8 @@ const DEMO_CARDS = [
  */
 export function GlowCard({
   children,
-  glowColor = 'rgba(255, 63, 108, 0.14)',
-  borderGlowColor = 'rgba(255, 63, 108, 0.55)',
+  glowColor = 'rgba(154, 123, 79, 0.14)',
+  borderGlowColor = 'rgba(154, 123, 79, 0.55)',
   spotlightSize = 260,
   className,
   style,

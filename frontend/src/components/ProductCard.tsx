@@ -226,7 +226,7 @@ const ProductCardInner: React.FC<Props> = ({ product, badge }) => {
             height: 34,
             borderRadius: '50%',
             border: 'none',
-            background: compared ? 'var(--primary, #6366f1)' : 'var(--bg-card)',
+            background: compared ? 'var(--primary, #141414)' : 'var(--bg-card)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

@@ -181,7 +181,7 @@ const AccountPage: React.FC = () => {
           width: '64px',
           height: '64px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+          background: 'linear-gradient(135deg, #141414, #9a7b4f)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -189,7 +189,7 @@ const AccountPage: React.FC = () => {
           fontSize: '22px',
           fontWeight: 700,
           fontFamily: "'Plus Jakarta Sans', sans-serif",
-          boxShadow: '0 4px 16px rgba(99, 102, 241, 0.3)',
+          boxShadow: '0 4px 16px rgba(20, 20, 20, 0.3)',
         }}>
           {getInitials(user.name || 'U')}
         </div>
@@ -295,7 +295,7 @@ const AccountPage: React.FC = () => {
                   width: '56px',
                   height: '56px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+                  background: 'linear-gradient(135deg, #141414, #9a7b4f)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -404,7 +404,7 @@ const AccountPage: React.FC = () => {
                 className="btn btn-primary"
                 style={{
                   padding: '10px 24px',
-                  background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                  background: 'linear-gradient(135deg, #141414, #141414)',
                   color: 'var(--bg-card)',
                   border: 'none',
                   borderRadius: '8px',
@@ -412,7 +412,7 @@ const AccountPage: React.FC = () => {
                   fontWeight: 600,
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: '0 2px 8px rgba(99, 102, 241, 0.2)',
+                  boxShadow: '0 2px 8px rgba(20, 20, 20, 0.2)',
                 }}
               >
                 Save Changes
@@ -442,7 +442,7 @@ const AccountPage: React.FC = () => {
               {[
                 { href: '/orders', icon: '📦', label: 'My Orders', count: orders.length, color: 'var(--primary)' },
                 { href: '/wishlist', icon: '❤️', label: 'My Wishlist', count: null, color: '#ef4444' },
-                { href: '/cart', icon: '🛒', label: 'Shopping Cart', count: null, color: '#06b6d4' },
+                { href: '/cart', icon: '🛒', label: 'Shopping Cart', count: null, color: '#9a7b4f' },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -537,7 +537,7 @@ const AccountPage: React.FC = () => {
               fontSize: '36px',
               fontWeight: 800,
               fontFamily: "'Plus Jakarta Sans', sans-serif",
-              background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+              background: 'linear-gradient(135deg, #141414, #9a7b4f)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>
@@ -588,7 +588,7 @@ const AccountPage: React.FC = () => {
               className="btn btn-primary"
               style={{
                 padding: '12px 24px',
-                background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                background: 'linear-gradient(135deg, #141414, #141414)',
                 color: 'var(--bg-card)',
                 border: 'none',
                 borderRadius: '8px',
@@ -596,7 +596,7 @@ const AccountPage: React.FC = () => {
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                boxShadow: '0 2px 8px rgba(99, 102, 241, 0.2)',
+                boxShadow: '0 2px 8px rgba(20, 20, 20, 0.2)',
                 whiteSpace: 'nowrap',
               }}
             >
@@ -716,7 +716,7 @@ const AccountPage: React.FC = () => {
             className="btn btn-secondary"
             style={{
               padding: '8px 16px',
-              background: showAddrForm ? 'var(--bg-container)' : 'linear-gradient(135deg, #06b6d4, #0891b2)',
+              background: showAddrForm ? 'var(--bg-container)' : 'linear-gradient(135deg, #9a7b4f, #7a6a53)',
               color: showAddrForm ? 'var(--text-secondary)' : 'var(--bg-card)',
               border: 'none',
               borderRadius: '8px',
@@ -724,7 +724,7 @@ const AccountPage: React.FC = () => {
               fontWeight: 600,
               cursor: 'pointer',
               transition: 'all 0.2s',
-              boxShadow: showAddrForm ? 'none' : '0 2px 8px rgba(6, 182, 212, 0.2)',
+              boxShadow: showAddrForm ? 'none' : '0 2px 8px rgba(154, 123, 79, 0.2)',
             }}
           >
             {showAddrForm ? 'Cancel' : '+ Add Address'}
@@ -902,7 +902,7 @@ const AccountPage: React.FC = () => {
                 className="btn btn-primary"
                 style={{
                   padding: '10px 24px',
-                  background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                  background: 'linear-gradient(135deg, #141414, #141414)',
                   color: 'var(--bg-card)',
                   border: 'none',
                   borderRadius: '8px',
@@ -910,7 +910,7 @@ const AccountPage: React.FC = () => {
                   fontWeight: 600,
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: '0 2px 8px rgba(99, 102, 241, 0.2)',
+                  boxShadow: '0 2px 8px rgba(20, 20, 20, 0.2)',
                 }}
               >
                 {editAddrId ? 'Update Address' : 'Save Address'}
@@ -987,7 +987,7 @@ const AccountPage: React.FC = () => {
                 }}>
                   <div style={{
                     padding: '4px 12px',
-                    background: '#6366f115',
+                    background: '#14141415',
                     borderRadius: '20px',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -1115,7 +1115,7 @@ const AccountPage: React.FC = () => {
               style={{
                 display: 'inline-block',
                 padding: '10px 24px',
-                background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                background: 'linear-gradient(135deg, #141414, #141414)',
                 color: 'var(--bg-card)',
                 borderRadius: '8px',
                 fontSize: '14px',
@@ -1145,7 +1145,7 @@ const AccountPage: React.FC = () => {
                     width: '44px',
                     height: '44px',
                     borderRadius: '10px',
-                    background: order.isDelivered ? 'rgba(16,185,129,0.15)' : order.isPaid ? '#6366f115' : 'rgba(245,158,11,0.15)',
+                    background: order.isDelivered ? 'rgba(16,185,129,0.15)' : order.isPaid ? '#14141415' : 'rgba(245,158,11,0.15)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

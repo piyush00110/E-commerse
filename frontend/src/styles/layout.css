@@ -115,7 +115,7 @@
 
 .search-input-wrapper:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.1);
+  box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.1);
   background: var(--bg-white);
 }
 
@@ -437,7 +437,7 @@
 }
 
 .dropdown-item:hover { background: var(--bg-container); }
-.dropdown-item.active { background: rgba(255, 63, 108, 0.08); color: var(--primary); font-weight: 600; }
+.dropdown-item.active { background: rgba(154, 123, 79, 0.08); color: var(--primary); font-weight: 600; }
 
 .subnavbar {
   background: var(--bg-card);

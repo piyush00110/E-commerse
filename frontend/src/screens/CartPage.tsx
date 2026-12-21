@@ -165,14 +165,14 @@ const CartPage: React.FC = () => {
             <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text)', margin: 0 }}>
               My Bag
             </h1>
-            <span className="badge" style={{ fontSize: 14, fontWeight: 600, padding: '4px 12px', borderRadius: 20, background: 'var(--primary, #6366f1)', color: '#fff' }}>
+            <span className="badge" style={{ fontSize: 14, fontWeight: 600, padding: '4px 12px', borderRadius: 20, background: 'var(--primary, #141414)', color: '#fff' }}>
               {cart.totalItems} {cart.totalItems === 1 ? 'item' : 'items'}
             </span>
           </div>
 
           <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderRadius: 16, background: 'var(--bg-container, #f8fafc)', border: '1px solid var(--border, #e2e8f0)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--primary, #6366f1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--primary, #141414)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
@@ -187,7 +187,7 @@ const CartPage: React.FC = () => {
                 </div>
               </div>
             </div>
-            <button type="button" onClick={changeAddress} aria-label="Change delivery address" style={{ background: 'none', border: 'none', color: 'var(--primary, #6366f1)', fontWeight: 600, fontSize: 13, cursor: 'pointer', padding: '6px 12px', borderRadius: 8, transition: 'background 0.15s', flexShrink: 0 }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-container, #f1f5f9)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}>
+            <button type="button" onClick={changeAddress} aria-label="Change delivery address" style={{ background: 'none', border: 'none', color: 'var(--primary, #141414)', fontWeight: 600, fontSize: 13, cursor: 'pointer', padding: '6px 12px', borderRadius: 8, transition: 'background 0.15s', flexShrink: 0 }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-container, #f1f5f9)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; }}>
               Change
             </button>
           </div>
@@ -206,7 +206,7 @@ const CartPage: React.FC = () => {
                 </span>
               </div>
               <div style={{ height: 6, borderRadius: 3, background: 'var(--border, #e2e8f0)', overflow: 'hidden' }}>
-                <div className="shipping-progress-bar" style={{ height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, var(--primary, #6366f1), var(--success, #22c55e))', width: `${freeShippingProgress}%`, transition: 'width 0.6s ease' }} />
+                <div className="shipping-progress-bar" style={{ height: '100%', borderRadius: 3, background: 'linear-gradient(90deg, var(--primary, #141414), var(--success, #22c55e))', width: `${freeShippingProgress}%`, transition: 'width 0.6s ease' }} />
               </div>
             </div>
           )}
@@ -349,7 +349,7 @@ const CartPage: React.FC = () => {
 
         <div className="card reveal" style={{ marginTop: 16, padding: 16, borderRadius: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary, #6366f1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary, #141414)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 5H3" />
               <path d="M21 12H3" />
               <path d="M21 19H3" />
@@ -377,16 +377,16 @@ const CartPage: React.FC = () => {
           )}
           <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {['SAVE10', 'FIRST20', 'FLAT50'].map((coupon) => (
-              <div key={coupon} className="coupon-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 8, border: '1px dashed var(--primary, #6366f1)', background: couponInput === coupon ? 'rgba(99,102,241,0.14)' : 'rgba(99,102,241,0.04)', cursor: 'pointer', transition: 'background 0.15s' }}
+              <div key={coupon} className="coupon-chip" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 8, border: '1px dashed var(--primary, #141414)', background: couponInput === coupon ? 'rgba(20,20,20,0.14)' : 'rgba(20,20,20,0.04)', cursor: 'pointer', transition: 'background 0.15s' }}
                 onClick={() => handleApplyCoupon(coupon)}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(99,102,241,0.08)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = couponInput === coupon ? 'rgba(99,102,241,0.14)' : 'rgba(99,102,241,0.04)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(20,20,20,0.08)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = couponInput === coupon ? 'rgba(20,20,20,0.14)' : 'rgba(20,20,20,0.04)'; }}
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary, #6366f1)" strokeWidth="2">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary, #141414)" strokeWidth="2">
                   <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
                   <line x1="7" y1="7" x2="7.01" y2="7" />
                 </svg>
-                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--primary, #6366f1)' }}>{coupon}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--primary, #141414)' }}>{coupon}</span>
               </div>
             ))}
           </div>

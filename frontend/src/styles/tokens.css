@@ -1,45 +1,45 @@
 /* ============================================
-   Aurora Violet — Design Tokens (from Stitch design system
-   "Aurora Violet Commerce", projects/9193371942894313937)
-   Primary #6d28d9 / #5300b7 · Amber #f59e0b · Teal #0f766e
-   Surface #f8f9fd · Inter body · Plus Jakarta Sans display
+   AJIO Theme — Design Tokens
+   Minimal fashion aesthetic: white canvas, black ink,
+   hairline borders, squared edges, uppercase labels.
+   (Variable names kept identical so every screen restyles.)
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 :root {
-  /* === Primary (Aurora Violet) === */
-  --primary: #6d28d9;
-  --primary-dark: #5300b7;
-  --primary-light: #8b5cf6;
-  --primary-container: #ede9fe;
+  /* === Primary (AJIO Ink Black) === */
+  --primary: #141414;
+  --primary-dark: #000000;
+  --primary-light: #3d3d3d;
+  --primary-container: #f0f0f0;
   --on-primary: #ffffff;
-  --on-primary-container: #4c1d95;
+  --on-primary-container: #141414;
 
-  /* === Secondary (Amber) === */
-  --secondary: #f59e0b;
-  --secondary-container: #fef3c7;
+  /* === Secondary (warm stone) === */
+  --secondary: #7a6a53;
+  --secondary-container: #f3efe7;
   --on-secondary: #ffffff;
 
-  /* === Tertiary (Teal) === */
-  --tertiary: #0f766e;
-  --tertiary-container: #ccfbf1;
-  --tertiary-light: #2dd4bf;
-  --tertiary-fixed: #5eead4;
+  /* === Tertiary (slate) === */
+  --tertiary: #3f4a54;
+  --tertiary-container: #eceff1;
+  --tertiary-light: #7d8a96;
+  --tertiary-fixed: #b0bcc4;
   --on-tertiary: #ffffff;
 
-  /* === Neutral/Surface === */
-  --bg: #f8f9fd;
+  /* === Neutral/Surface (paper white) === */
+  --bg: #ffffff;
   --bg-card: #ffffff;
   --bg-white: #ffffff;
-  --bg-container: #eef0f6;
-  --bg-container-low: #f2f3f9;
+  --bg-container: #f6f6f6;
+  --bg-container-low: #fafafa;
   --bg-elevated: #ffffff;
-  --bg-overlay: rgba(30, 20, 60, 0.5);
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --bg-glass-thick: rgba(255, 255, 255, 0.94);
+  --bg-overlay: rgba(20, 20, 20, 0.55);
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --bg-glass-thick: rgba(255, 255, 255, 0.97);
 
   /* === Surface Aliases (Material 3 style) === */
   --surface: var(--bg-card);
@@ -50,78 +50,78 @@
   --tertiary-dim: color-mix(in srgb, var(--tertiary) 50%, transparent);
   --secondary-dark: color-mix(in srgb, var(--secondary) 70%, black);
 
-  /* === Text === */
-  --text: #191c1f;
-  --text-secondary: #4a4455;
-  --text-tertiary: #7b7486;
-  --text-light: #b8b3c4;
+  /* === Text (ink) === */
+  --text: #141414;
+  --text-secondary: #555555;
+  --text-tertiary: #8a8a8a;
+  --text-light: #bdbdbd;
   --text-white: #ffffff;
-  --text-inverse: #f5f1ff;
+  --text-inverse: #f6f6f6;
 
-  /* === Borders === */
-  --border: #e3e6f0;
-  --border-light: #eef0f6;
-  --border-focus: #6d28d9;
-  --border-hover: #c4b5fd;
+  /* === Borders (hairlines) === */
+  --border: #e5e5e5;
+  --border-light: #f0f0f0;
+  --border-focus: #141414;
+  --border-hover: #141414;
 
   /* === Status === */
-  --success: #0f766e;
-  --success-light: #ccfbf1;
-  --success-dark: #115e59;
-  --error: #ba1a1a;
-  --error-light: #ffdad6;
-  --error-dark: #8c1d18;
-  --warning: #f59e0b;
-  --warning-light: #fef3c7;
-  --info: #4f46e5;
-  --info-light: #e0e7ff;
+  --success: #177245;
+  --success-light: #e3f2e9;
+  --success-dark: #0f5a36;
+  --error: #b71c1c;
+  --error-light: #fdeaea;
+  --error-dark: #8d1515;
+  --warning: #b7791f;
+  --warning-light: #fbf0da;
+  --info: #141414;
+  --info-light: #f0f0f0;
 
-  /* === Premium Gold (amber family) === */
-  --gold: #d97706;
-  --gold-light: #fde68a;
-  --gold-dark: #92400e;
-  --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  /* === Premium Gold (muted brass, tags only) === */
+  --gold: #9a7b4f;
+  --gold-light: #efe6d4;
+  --gold-dark: #77603c;
+  --gradient-gold: linear-gradient(135deg, #b08d57 0%, #9a7b4f 50%, #7d6540 100%);
 
   /* === Rating === */
-  --rating: #0f766e;
-  --rating-star: #f59e0b;
+  --rating: #177245;
+  --rating-star: #f5a623;
 
-  /* === Gradients === */
-  --gradient-primary: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
-  --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-  --gradient-cool: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%);
-  --gradient-dark: linear-gradient(135deg, #2e1065 0%, #4c1d95 50%, #6d28d9 100%);
+  /* === Gradients (flat — AJIO avoids color washes) === */
+  --gradient-primary: linear-gradient(135deg, #1a1a1a 0%, #1a1a1a 100%);
+  --gradient-warm: linear-gradient(135deg, #f3efe7 0%, #ece4d6 100%);
+  --gradient-cool: linear-gradient(135deg, #eceff1 0%, #dde3e8 100%);
+  --gradient-dark: linear-gradient(135deg, #141414 0%, #262626 60%, #333333 100%);
   --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
-  --gradient-hero: linear-gradient(120deg, #4c1d95 0%, #6d28d9 45%, #9333ea 80%, #f59e0b 115%);
+  --gradient-hero: linear-gradient(120deg, #141414 0%, #1f1f1f 55%, #2e2a24 100%);
 
-  /* === Shadows (violet-tinted) === */
-  --shadow-xs: 0 1px 2px rgba(76, 29, 149, 0.06);
-  --shadow-sm: 0 1px 3px rgba(76, 29, 149, 0.08), 0 1px 2px rgba(76, 29, 149, 0.06);
-  --shadow: 0 4px 8px -1px rgba(76, 29, 149, 0.08), 0 2px 4px -2px rgba(76, 29, 149, 0.05);
-  --shadow-md: 0 6px 16px -2px rgba(76, 29, 149, 0.1), 0 3px 6px -3px rgba(76, 29, 149, 0.05);
-  --shadow-lg: 0 12px 32px -4px rgba(76, 29, 149, 0.14), 0 6px 12px -6px rgba(76, 29, 149, 0.06);
-  --shadow-xl: 0 20px 48px -8px rgba(76, 29, 149, 0.18);
-  --shadow-2xl: 0 32px 64px -12px rgba(76, 29, 149, 0.2);
-  --shadow-glow: 0 0 20px rgba(109, 40, 217, 0.22);
-  --shadow-glow-lg: 0 0 40px rgba(109, 40, 217, 0.3);
-  --shadow-card: 0 1px 3px rgba(76, 29, 149, 0.05), 0 0 0 1px rgba(109, 40, 217, 0.03);
-  --shadow-card-hover: 0 16px 40px -8px rgba(109, 40, 217, 0.22), 0 0 0 1px rgba(109, 40, 217, 0.14);
-  --shadow-soft: 0 2px 8px rgba(76, 29, 149, 0.06);
-  --shadow-inset: inset 0 2px 4px rgba(76, 29, 149, 0.05);
+  /* === Shadows (near-flat, hairline depth only) === */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 18px 40px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 28px 56px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-glow-lg: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-card: 0 0 0 1px #ececec;
+  --shadow-card-hover: 0 10px 26px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.04);
 
-  /* === Border Radius === */
-  --radius-xs: 4px;
-  --radius: 14px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
-  --radius-2xl: 36px;
-  --radius-3xl: 48px;
+  /* === Border Radius (squared fashion edges) === */
+  --radius-xs: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
   --radius-full: 9999px;
 
   /* === Typography === */
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* === Font Sizes (Material 3 Type Scale) === */
@@ -186,64 +186,67 @@
   --bottom-nav-height: 68px;
 }
 
-/* === Dark Theme (violet-tinted slate) === */
+/* === Dark Theme (charcoal) === */
 [data-theme="dark"] {
-  --primary: #a78bfa;
-  --primary-dark: #8b5cf6;
-  --primary-light: #c4b5fd;
-  --primary-container: #2e1065;
-  --on-primary: #1e1033;
-  --on-primary-container: #ddd6fe;
+  --primary: #ffffff;
+  --primary-dark: #e8e8e8;
+  --primary-light: #d4d4d4;
+  --primary-container: #2a2a2a;
+  --on-primary: #111111;
+  --on-primary-container: #f5f5f5;
 
-  --secondary: #fbbf24;
-  --secondary-container: #453004;
-  --on-secondary: #2a1a00;
+  --secondary: #c9a86a;
+  --secondary-container: #33291a;
+  --on-secondary: #141414;
 
-  --tertiary: #2dd4bf;
-  --tertiary-container: #042f2a;
-  --on-tertiary: #04211d;
+  --tertiary: #9fb2c3;
+  --tertiary-container: #232a30;
+  --on-tertiary: #111417;
 
-  --bg: #0f0d1d;
-  --bg-white: #1c1832;
-  --bg-card: #1c1832;
-  --bg-container: #262038;
-  --bg-container-low: #17142a;
-  --bg-elevated: #2c2547;
-  --bg-glass: rgba(28, 24, 50, 0.85);
-  --bg-glass-thick: rgba(28, 24, 50, 0.95);
+  --bg: #111111;
+  --bg-white: #1b1b1b;
+  --bg-card: #1b1b1b;
+  --bg-container: #222222;
+  --bg-container-low: #171717;
+  --bg-elevated: #262626;
+  --bg-glass: rgba(17, 17, 17, 0.9);
+  --bg-glass-thick: rgba(17, 17, 17, 0.97);
 
-  --text: #f1eefc;
-  --text-secondary: #b8b0d4;
-  --text-tertiary: #7d7599;
-  --text-light: #554d73;
+  --text: #f2f2f2;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #7a7a7a;
+  --text-light: #4d4d4d;
 
-  --border: #332c52;
-  --border-light: #262038;
-  --border-focus: #a78bfa;
-  --border-hover: #554d73;
+  --border: #2c2c2c;
+  --border-light: #222222;
+  --border-focus: #ffffff;
+  --border-hover: #ffffff;
 
-  --success: #2dd4bf;
-  --success-light: #042f2a;
-  --error: #ffb4ab;
-  --error-light: #5c1614;
-  --warning: #fbbf24;
-  --warning-light: #453004;
-  --info: #a5b4fc;
-  --info-light: #1e1b4b;
+  --success: #4cc38a;
+  --success-light: #123325;
+  --error: #ff8a80;
+  --error-light: #4a1714;
+  --warning: #e8b34b;
+  --warning-light: #3d2f0e;
+  --info: #f2f2f2;
+  --info-light: #2a2a2a;
+
+  --gradient-primary: linear-gradient(135deg, #f5f5f5 0%, #f5f5f5 100%);
+  --gradient-hero: linear-gradient(120deg, #000000 0%, #141414 55%, #211d16 100%);
 
   --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-  --shadow: 0 4px 8px -1px rgba(0,0,0,0.4), 0 2px 4px -2px rgba(0,0,0,0.3);
-  --shadow-md: 0 6px 16px -2px rgba(0,0,0,0.45), 0 3px 6px -3px rgba(0,0,0,0.3);
-  --shadow-lg: 0 12px 32px -4px rgba(0,0,0,0.55), 0 6px 12px -6px rgba(0,0,0,0.3);
-  --shadow-xl: 0 20px 48px -8px rgba(0,0,0,0.65);
-  --shadow-glow: 0 0 20px rgba(167, 139, 250, 0.25);
-  --shadow-glow-lg: 0 0 40px rgba(167, 139, 250, 0.32);
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.04);
-  --shadow-card-hover: 0 16px 40px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(167,139,250,0.18);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.35);
+  --shadow: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.45);
+  --shadow-lg: 0 10px 28px rgba(0,0,0,0.5);
+  --shadow-xl: 0 18px 40px rgba(0,0,0,0.55);
+  --shadow-glow: 0 0 0 rgba(0,0,0,0);
+  --shadow-glow-lg: 0 0 0 rgba(0,0,0,0);
+  --shadow-card: 0 0 0 1px #2c2c2c;
+  --shadow-card-hover: 0 10px 26px rgba(0,0,0,0.55);
 
   --tertiary-dim: color-mix(in srgb, var(--tertiary) 50%, transparent);
   --secondary-dark: color-mix(in srgb, var(--secondary) 70%, white);
 
-  --bg-overlay: rgba(4, 2, 12, 0.7);
+  --bg-overlay: rgba(0, 0, 0, 0.75);
 }

@@ -243,7 +243,7 @@ const BuyerNavbar: React.FC = () => {
             <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 500, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {product.name}
             </span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--primary, #6366f1)' }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--primary, #141414)' }}>
               ${Number(product.price || 0).toFixed(2)}
             </span>
           </button>
@@ -261,7 +261,7 @@ const BuyerNavbar: React.FC = () => {
             cursor: 'pointer',
             fontSize: 12,
             fontWeight: 700,
-            color: 'var(--primary, #6366f1)',
+            color: 'var(--primary, #141414)',
           }}
         >
           See all results for “{searchQuery.trim()}”
@@ -663,6 +663,10 @@ const BuyerNavbar: React.FC = () => {
             <Link href="/account" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Account</Link>
             <Link href="/wishlist" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Wishlist</Link>
             <Link href="/help" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Help Center</Link>
+            <div className="mobile-menu-divider" />
+            <div className="mobile-menu-section">For Businesses</div>
+            <Link href="/pricing" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Business Plans</Link>
+            <Link href="/builder" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Custom Plan Builder</Link>
             {user?.role === 'admin' && isAllowedAdminEmail(user?.email) && (
               <>
                 <div className="mobile-menu-divider" />
@@ -698,13 +702,13 @@ const BuyerNavbar: React.FC = () => {
                   padding: '6px 16px',
                   fontSize: 13,
                   fontWeight: 500,
-                  color: pathname === `/products?category=${cat.slug}` ? 'var(--secondary)' : 'var(--text-secondary)',
-                  background: pathname === `/products?category=${cat.slug}` ? 'rgba(99,102,241,0.08)' : 'var(--bg-container)',
-                  borderRadius: 'var(--radius-full)',
+                  color: pathname === `/products?category=${cat.slug}` ? 'var(--text)' : 'var(--text-secondary)',
+                  background: pathname === `/products?category=${cat.slug}` ? 'var(--bg-container)' : 'transparent',
+                  borderRadius: 2,
                   textDecoration: 'none',
                   whiteSpace: 'nowrap',
                   transition: 'all 0.2s ease',
-                  border: pathname === `/products?category=${cat.slug}` ? '1px solid rgba(99,102,241,0.2)' : '1px solid transparent',
+                  border: pathname === `/products?category=${cat.slug}` ? '1px solid var(--text)' : '1px solid transparent',
                 }}
                 className={pathname === `/products?category=${cat.slug}` ? 'active' : ''}
               >
@@ -716,13 +720,13 @@ const BuyerNavbar: React.FC = () => {
               padding: '6px 16px',
               fontSize: 13,
               fontWeight: 500,
-              color: pathname === '/help' ? 'var(--secondary)' : 'var(--text-secondary)',
-              background: pathname === '/help' ? 'rgba(99,102,241,0.08)' : 'var(--bg-container)',
-              borderRadius: 'var(--radius-full)',
+              color: pathname === '/help' ? 'var(--text)' : 'var(--text-secondary)',
+              background: pathname === '/help' ? 'var(--bg-container)' : 'transparent',
+              borderRadius: 2,
               textDecoration: 'none',
               whiteSpace: 'nowrap',
               transition: 'all 0.2s ease',
-              border: pathname === '/help' ? '1px solid rgba(99,102,241,0.2)' : '1px solid transparent',
+              border: pathname === '/help' ? '1px solid var(--text)' : '1px solid transparent',
             }}
               className={pathname === '/help' ? 'active' : ''}
             >
@@ -731,15 +735,34 @@ const BuyerNavbar: React.FC = () => {
             <Link href="/seller/products/add" style={{
               flexShrink: 0,
               padding: '6px 16px',
-              fontSize: 13,
-              fontWeight: 600,
-              color: 'white',
-              background: 'var(--gradient-warm)',
-              borderRadius: 'var(--radius-full)',
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: pathname.startsWith('/seller') ? '#fff' : 'var(--text)',
+              background: pathname.startsWith('/seller') ? '#141414' : 'transparent',
+              border: '1px solid var(--text)',
+              borderRadius: 2,
               textDecoration: 'none',
               whiteSpace: 'nowrap',
             }}>
-              {'\u{1F4E1}'} Sell
+              Sell
+            </Link>
+            <Link href="/pricing" style={{
+              flexShrink: 0,
+              padding: '6px 16px',
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: pathname === '/pricing' ? '#fff' : 'var(--text)',
+              background: pathname === '/pricing' ? '#141414' : 'transparent',
+              border: '1px solid var(--text)',
+              borderRadius: 2,
+              textDecoration: 'none',
+              whiteSpace: 'nowrap',
+            }}>
+              Business Plans
             </Link>
           </div>
         </div>

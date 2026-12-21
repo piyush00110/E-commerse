@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { requireAuth, audit } from '@/lib/platform/supabase-server';
 import { customDomainSchema, slugSchema, themeSchema } from '@/lib/platform/schemas';
-import { slugError } from '@/lib/platform/constants';
+import { rootHost, slugError } from '@/lib/platform/constants';
 import { checkDomainDns } from '@/lib/platform/billing-server';
 import { jsonError, needAdmin, parseBody } from '../_lib';
 
@@ -96,7 +96,7 @@ export async function DELETE(req: NextRequest) {
 }
 
 function instructions(domain: string, token: string) {
-  const root = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com';
+  const root = rootHost();
   return {
     cname: { type: 'CNAME', name: domain.split('.')[0] === 'www' ? 'www' : '@', value: `target.${root}` },
     txt: { type: 'TXT', name: `_pf-verify.${domain}`, value: token },

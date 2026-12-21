@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import dns from 'node:dns/promises';
 import { periodEnd } from './pricing';
+import { slugify, slugError } from './constants';
 import type { Coupon, CustomConfig, Plan } from './types';
 
 function tsEqual(a: string, b: string) {
@@ -99,7 +100,50 @@ export async function activateSubscription(input: ActivateInput): Promise<{ subs
     await admin.from('coupons').update({ redeemed_count: (input.coupon.redeemed_count || 0) + 1 }).eq('id', input.coupon.id);
   }
   await admin.from('users').update({ status: 'active' }).eq('id', userId);
+  // Guarantee every paying customer gets a working store address even if they
+  // skipped the subdomain field at checkout (they can rename it in Dashboard → Domains).
+  await ensureDefaultSubdomain(admin, userId);
   return { subscriptionId };
+}
+
+/** Idempotently gives a user a free `<slug>.<root>` subdomain when they have none. */
+export async function ensureDefaultSubdomain(admin: SupabaseClient, userId: string): Promise<string | null> {
+  try {
+    const { data: mine } = await admin.from('domains').select('id, subdomain_slug')
+      .eq('user_id', userId).not('subdomain_slug', 'is', null).limit(1).maybeSingle();
+    if (mine?.subdomain_slug) return mine.subdomain_slug as string;
+
+    let email = '';
+    try {
+      const { data: authUser } = await admin.auth.admin.getUserById(userId);
+      email = authUser?.user?.email || '';
+    } catch { /* email is optional */ }
+
+    let base = slugify((email.split('@')[0] || '').replace(/[._+]/g, '-')) || '';
+    if (base.length < 3) base = `store-${userId.replace(/-/g, '').slice(0, 6)}`;
+    if (slugError(base)) base = `store-${userId.replace(/-/g, '').slice(0, 6)}`;
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const candidate = attempt === 0 ? base : `${base.slice(0, 50)}-${Math.random().toString(36).slice(2, 6)}`;
+      if (slugError(candidate)) continue;
+      const { data: taken } = await admin.from('domains').select('id, user_id').eq('subdomain_slug', candidate).maybeSingle();
+      if (taken && taken.user_id !== userId) continue;
+      if (taken && taken.user_id === userId) return candidate;
+      const { data: freeRow } = await admin.from('domains').select('id')
+        .eq('user_id', userId).is('custom_domain', null).limit(1).maybeSingle();
+      if (freeRow?.id) {
+        await admin.from('domains').update({
+          subdomain_slug: candidate, verification_status: 'verified', ssl_status: 'active', is_primary: true,
+        }).eq('id', freeRow.id);
+      } else {
+        await admin.from('domains').insert({
+          user_id: userId, subdomain_slug: candidate, verification_status: 'verified', ssl_status: 'active', is_primary: true,
+        });
+      }
+      return candidate;
+    }
+  } catch { /* non-fatal: user can still claim a subdomain from the dashboard */ }
+  return null;
 }
 
 export async function getStripe() {

@@ -170,14 +170,14 @@ h6 { font-size: clamp(13px, 1.2vw, 14px); font-weight: 600; }
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #ff3f6c 0%, #ff905a 100%);
+  background: linear-gradient(135deg, #141414 0%, #9a7b4f 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 28px;
   font-weight: 800;
   color: #fff;
-  box-shadow: 0 8px 24px rgba(255, 63, 108, 0.35);
+  box-shadow: 0 8px 24px rgba(154, 123, 79, 0.35);
   animation: loader-pulse 1.4s ease-in-out infinite;
 }
 
@@ -318,7 +318,7 @@ h6 { font-size: clamp(13px, 1.2vw, 14px); font-weight: 600; }
 
 .category-scroll-item:hover .category-scroll-img-wrapper {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 63, 108, 0.15);
+  box-shadow: 0 0 0 4px rgba(154, 123, 79, 0.15);
 }
 
 .category-scroll-img {

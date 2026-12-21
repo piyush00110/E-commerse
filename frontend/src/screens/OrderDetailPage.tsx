@@ -204,7 +204,7 @@ const OrderDetailPage: React.FC = () => {
   const bannerGradient = order.status === 'delivered'
     ? 'linear-gradient(135deg, #059669 0%, var(--success) 50%, #34d399 100%)'
     : order.status === 'shipped'
-    ? 'linear-gradient(135deg, #4f46e5 0%, var(--primary) 50%, #818cf8 100%)'
+    ? 'linear-gradient(135deg, #141414 0%, var(--primary) 50%, #141414 100%)'
     : order.status === 'processing'
     ? 'linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%)'
     : 'linear-gradient(135deg, #6b7280 0%, var(--text-tertiary) 50%, #d1d5db 100%)';
@@ -322,9 +322,9 @@ const OrderDetailPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.2)', borderRadius: 12, padding: '8px 16px', backdropFilter: 'blur(4px)' }}>
                 <div style={{
                   width: 40, height: 40, borderRadius: '50%',
-                  background: 'linear-gradient(135deg,#c7d2fe,#a5b4fc)',
+                  background: 'linear-gradient(135deg,#ece7de,#d8cfc2)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 18, fontWeight: 700, color: '#4f46e5',
+                  fontSize: 18, fontWeight: 700, color: '#141414',
                 }}>
                   {carrier[0]}
                 </div>
@@ -339,27 +339,27 @@ const OrderDetailPage: React.FC = () => {
           {/* ─── Map Area ─── */}
           <div style={{
             height: 180, borderRadius: 16, marginBottom: 20,
-            background: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 30%, #a5b4fc 60%, #818cf8 100%)',
+            background: 'linear-gradient(135deg, #f6f4f0 0%, #efeae2 55%, #e4dccf 100%)',
             position: 'relative', overflow: 'hidden',
-            border: '1px solid #e0e7ff',
+            border: '1px solid #f4f1ec',
           }}>
             {/* Grid lines */}
             <div style={{ position: 'absolute', inset: 0, opacity: 0.15 }}>
               {[...Array(12)].map((_, i) => (
-                <div key={i} style={{ position: 'absolute', left: `${(i + 1) * 8}%`, top: 0, bottom: 0, width: 1, background: '#4f46e5' }} />
+                <div key={i} style={{ position: 'absolute', left: `${(i + 1) * 8}%`, top: 0, bottom: 0, width: 1, background: '#141414' }} />
               ))}
               {[...Array(5)].map((_, i) => (
-                <div key={`h${i}`} style={{ position: 'absolute', top: `${(i + 1) * 20}%`, left: 0, right: 0, height: 1, background: '#4f46e5' }} />
+                <div key={`h${i}`} style={{ position: 'absolute', top: `${(i + 1) * 20}%`, left: 0, right: 0, height: 1, background: '#141414' }} />
               ))}
             </div>
             {/* Route line */}
             <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} viewBox="0 0 400 180" preserveAspectRatio="none">
-              <path d="M 60 140 Q 140 40 200 90 T 340 50" fill="none" stroke="#4f46e5" strokeWidth="3" strokeDasharray="8 4" opacity="0.6" />
+              <path d="M 60 140 Q 140 40 200 90 T 340 50" fill="none" stroke="#141414" strokeWidth="3" strokeDasharray="8 4" opacity="0.6" />
             </svg>
             {/* Warehouse pin */}
             <div style={{ position: 'absolute', left: '14%', top: '72%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, color: 'var(--bg-card)', boxShadow: '0 2px 8px rgba(79,70,229,0.4)' }}>{'\u{1F3ED}'}</div>
-              <div style={{ fontSize: 10, color: '#4f46e5', fontWeight: 700, marginTop: 4, background: 'rgba(255,255,255,0.8)', padding: '2px 6px', borderRadius: 4 }}>Warehouse</div>
+              <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#141414', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, color: 'var(--bg-card)', boxShadow: '0 2px 8px rgba(20,20,20,0.4)' }}>{'\u{1F3ED}'}</div>
+              <div style={{ fontSize: 10, color: '#141414', fontWeight: 700, marginTop: 4, background: 'rgba(255,255,255,0.8)', padding: '2px 6px', borderRadius: 4 }}>Warehouse</div>
             </div>
             {/* Delivery pin */}
             <div style={{ position: 'absolute', right: '14%', top: '22%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -371,10 +371,10 @@ const OrderDetailPage: React.FC = () => {
               position: 'absolute', left: '52%', top: '46%',
               width: 12, height: 12, borderRadius: '50%',
               background: 'var(--primary)', border: '2px solid var(--bg-card)',
-              boxShadow: '0 0 0 4px rgba(99,102,241,0.3), 0 2px 8px rgba(99,102,241,0.3)',
+              boxShadow: '0 0 0 4px rgba(20,20,20,0.3), 0 2px 8px rgba(20,20,20,0.3)',
               animation: 'pulse 2s infinite',
             }} />
-            <div style={{ position: 'absolute', bottom: 10, right: 14, fontSize: 11, color: '#4f46e5', fontWeight: 600, background: 'rgba(255,255,255,0.7)', padding: '4px 10px', borderRadius: 6 }}>
+            <div style={{ position: 'absolute', bottom: 10, right: 14, fontSize: 11, color: '#141414', fontWeight: 600, background: 'rgba(255,255,255,0.7)', padding: '4px 10px', borderRadius: 6 }}>
               {'\u{1F4CD}'} Live Tracking
             </div>
           </div>
@@ -404,7 +404,7 @@ const OrderDetailPage: React.FC = () => {
                     }} />
                   </Link>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <Link href={`/products/${item.product}`} style={{ color: '#4f46e5', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>
+                    <Link href={`/products/${item.product}`} style={{ color: '#141414', fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>
                       {item.name}
                     </Link>
                     <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginTop: 2 }}>
@@ -422,7 +422,7 @@ const OrderDetailPage: React.FC = () => {
           {/* ─── Action Grid ─── */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, marginBottom: 20 }}>
             {[
-              { label: 'Track Live', icon: '\u{1F4CD}', bg: '#eef2ff', color: '#4f46e5', action: () => showToast('Live tracking activated', 'success') },
+              { label: 'Track Live', icon: '\u{1F4CD}', bg: '#f4f1ec', color: '#141414', action: () => showToast('Live tracking activated', 'success') },
               { label: 'Contact Seller', icon: '\u{1F4AC}', bg: '#f0fdf4', color: '#16a34a', action: () => showToast('Opening chat...', 'success') },
               { label: 'Return/Exchange', icon: '\u{1F504}', bg: '#fefce8', color: '#ca8a04', action: () => showToast('Return request initiated', 'success') },
               { label: 'Help', icon: '\u2753', bg: '#fef2f2', color: '#dc2626', action: () => showToast('Help center opening...', 'success') },
@@ -456,7 +456,7 @@ const OrderDetailPage: React.FC = () => {
                 >
                   <ProductImage src={item.image} alt={item.name} width={120} height={100} sizes="120px" style={{ width: '100%', height: 100, borderRadius: 8, background: 'var(--bg-card)', marginBottom: 8 }} />
                   <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)', lineHeight: 1.3, marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</div>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#4f46e5', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>${(item.price ?? 0).toFixed(2)}</div>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: '#141414', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>${(item.price ?? 0).toFixed(2)}</div>
                 </Link>
               ))}
             </div>
@@ -525,8 +525,8 @@ const OrderDetailPage: React.FC = () => {
       {/* Keyframe animations injected via style tag */}
       <style>{`
         @keyframes glowPulse {
-          0%, 100% { box-shadow: 0 0 0 5px rgba(99,102,241,0.25); }
-          50% { box-shadow: 0 0 0 10px rgba(99,102,241,0.10), 0 0 20px rgba(99,102,241,0.20); }
+          0%, 100% { box-shadow: 0 0 0 5px rgba(20,20,20,0.25); }
+          50% { box-shadow: 0 0 0 10px rgba(20,20,20,0.10), 0 0 20px rgba(20,20,20,0.20); }
         }
         @keyframes stripeMove {
           0% { background-position: 0 0; }

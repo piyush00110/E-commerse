@@ -156,7 +156,7 @@ const OrdersPage: React.FC = () => {
                     </div>
                   ))}
                   {order.items.length > 3 && (
-                    <div style={{ fontSize: 12, color: '#6366f1', fontWeight: 500, paddingLeft: 60 }}>
+                    <div style={{ fontSize: 12, color: '#141414', fontWeight: 500, paddingLeft: 60 }}>
                       +{order.items.length - 3} more {order.items.length - 3 === 1 ? 'item' : 'items'}
                     </div>
                   )}
@@ -178,7 +178,7 @@ const OrdersPage: React.FC = () => {
                       </>
                     )}
                   </div>
-                  <span style={{ fontSize: 13, color: '#6366f1', fontWeight: 600 }}>
+                  <span style={{ fontSize: 13, color: '#141414', fontWeight: 600 }}>
                     View details {'\u2192'}
                   </span>
                 </div>
@@ -196,9 +196,9 @@ const OrdersPage: React.FC = () => {
                               <div style={{
                                 width: 32, height: 32, borderRadius: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 fontSize: 13, fontWeight: 700, marginBottom: 6,
-                                background: isComplete ? '#6366f1' : '#e2e8f0',
+                                background: isComplete ? '#141414' : '#e2e8f0',
                                 color: isComplete ? '#fff' : '#94a3b8',
-                                boxShadow: isCurrent ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
+                                boxShadow: isCurrent ? '0 0 0 4px rgba(20,20,20,0.2)' : 'none',
                               }}>
                                 {isComplete ? '\u2713' : idx + 1}
                               </div>
@@ -210,7 +210,7 @@ const OrdersPage: React.FC = () => {
                             {idx < steps.length - 1 && (
                               <div style={{
                                 flex: 1, height: 3, borderRadius: 9999, marginBottom: 20,
-                                background: idx < currentIdx ? '#6366f1' : '#e2e8f0',
+                                background: idx < currentIdx ? '#141414' : '#e2e8f0',
                               }} />
                             )}
                           </React.Fragment>

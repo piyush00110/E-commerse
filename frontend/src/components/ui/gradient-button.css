@@ -7,9 +7,9 @@
 
 .gradient-button {
   --gb-radius: var(--radius-lg, 20px);
-  --gb-primary-from: #ff3f6c;
-  --gb-primary-to: #ff905a;
-  --gb-cool-from: #14958f;
+  --gb-primary-from: #141414;
+  --gb-primary-to: #9a7b4f;
+  --gb-cool-from: #141414;
   --gb-cool-to: #7fd6d1;
 
   display: inline-flex;
@@ -41,7 +41,7 @@
 }
 
 .gradient-button:focus-visible {
-  outline: 3px solid rgba(255, 63, 108, 0.35);
+  outline: 3px solid rgba(154, 123, 79, 0.35);
   outline-offset: 2px;
 }
 
@@ -62,14 +62,14 @@
   color: #fff;
   border-color: transparent;
   box-shadow:
-    0 4px 15px rgba(255, 63, 108, 0.35),
+    0 4px 15px rgba(154, 123, 79, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .gradient-button--default:hover:not(:disabled) {
   background-position: 100% 50%;
   box-shadow:
-    0 8px 28px rgba(255, 63, 108, 0.45),
+    0 8px 28px rgba(154, 123, 79, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-1px);
 }
@@ -99,10 +99,10 @@
 .gradient-button--variant {
   background:
     linear-gradient(var(--bg-card, #1c1f2b), var(--bg-card, #1c1f2b)) padding-box,
-    linear-gradient(135deg, #ff3f6c, #ff905a, #ffc48f, #14958f) border-box;
+    linear-gradient(135deg, #141414, #9a7b4f, #ffc48f, #141414) border-box;
   border: 2px solid transparent;
   color: var(--text, #282c3f);
-  box-shadow: 0 4px 18px rgba(255, 63, 108, 0.18);
+  box-shadow: 0 4px 18px rgba(154, 123, 79, 0.18);
 }
 
 [data-theme='dark'] .gradient-button--variant {
@@ -111,13 +111,13 @@
 
 .gradient-button--variant:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 8px 28px rgba(255, 63, 108, 0.3);
+  box-shadow: 0 8px 28px rgba(154, 123, 79, 0.3);
   filter: brightness(1.05);
 }
 
 /* fallback when used on light bg without theme attr */
 .gradient-button--variant > span.gb-text {
-  background: linear-gradient(135deg, #ff3f6c, #ff905a);
+  background: linear-gradient(135deg, #141414, #9a7b4f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -131,15 +131,15 @@
 /* ---------- outline ---------- */
 .gradient-button--outline {
   background: transparent;
-  border-color: var(--primary, #ff3f6c);
-  color: var(--primary, #ff3f6c);
+  border-color: var(--primary, #141414);
+  color: var(--primary, #141414);
   box-shadow: none;
 }
 
 .gradient-button--outline:hover:not(:disabled) {
-  background: var(--primary, #ff3f6c);
+  background: var(--primary, #141414);
   color: #fff;
-  box-shadow: 0 4px 15px rgba(255, 63, 108, 0.3);
+  box-shadow: 0 4px 15px rgba(154, 123, 79, 0.3);
   transform: translateY(-1px);
 }
 
@@ -152,8 +152,8 @@
 }
 
 .gradient-button--secondary:hover:not(:disabled) {
-  border-color: var(--primary, #ff3f6c);
-  color: var(--primary, #ff3f6c);
+  border-color: var(--primary, #141414);
+  color: var(--primary, #141414);
   transform: translateY(-1px);
 }
 
@@ -210,8 +210,8 @@
 .gradient-button--outline .gb-spinner,
 .gradient-button--secondary .gb-spinner,
 .gradient-button--ghost .gb-spinner {
-  border-color: rgba(255, 63, 108, 0.25);
-  border-top-color: var(--primary, #ff3f6c);
+  border-color: rgba(154, 123, 79, 0.25);
+  border-top-color: var(--primary, #141414);
 }
 
 @keyframes gb-spin {

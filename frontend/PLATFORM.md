@@ -132,6 +132,35 @@ and seeded Starter/Growth/Scale plans + add-ons + default site settings.
 | Razorpay (SaaS) | `/api/platform/webhooks/razorpay` | payment.captured, order.paid | same |
 | Stripe (SaaS) | `/api/platform/webhooks/stripe` | checkout.session.completed, charge.refunded | `STRIPE_WEBHOOK_SECRET` |
 
+## Theme & storefront customisation (AJIO editorial theme)
+
+The whole site uses the AJIO-inspired editorial design system: gallery-white canvas, ink
+black `#141414`, flat squared edges, hairline borders, uppercase letter-spaced labels and a
+muted brass accent (`#9a7b4f`). Tokens live in `src/styles/tokens.css`; overrides in
+`src/styles/theme-ajio.css` (loaded last). The home page (`src/screens/HomePage.tsx`) and
+the tenant storefront (`src/app/store/[slug]/page.tsx` + `store.css`) follow the same grid.
+
+- **Sell-ready landing:** `/pricing` is a full funnel — scrollable nav, live subdomain
+  checker, plan cards with compare-at prices, add-ons, features, how-it-works, FAQ and CTAs
+  into `/subscribe?plan=...&slug=...` and `/builder`. Linked from the main navbar
+  ("Business Plans"), footer and home page.
+- **Store customisation:** Dashboard → Store Theme edits `domains.settings_json`
+  (`store_name`, `tagline`, `hero_title`, `hero_subtitle`, `logo_url`, `theme_color`,
+  `announcement`, `seo_title`, `seo_description`) with a live preview and colour presets.
+  The storefront applies the accent colour, logo, hero copy, announcement bar and SEO
+  metadata immediately (theme save requires a claimed domain row).
+- **White-label:** when the owner's active plan (or custom add-on config) has
+  `features_json.white_label = true`, the tenant storefront hides the "Powered by"
+  platform footer.
+- **Dynamic root domain:** UI and DNS instructions read the root host from
+  `NEXT_PUBLIC_ROOT_DOMAIN` (`useRootHost` / `rootHost()` / `tenantUrl()` in
+  `src/lib/platform/constants.ts`). With no env set on localhost, addresses display as
+  `<slug>.localhost:3000`.
+- **Subdomain auto-provisioning:** checkout claims the chosen `subdomain_slug` (or
+  `ensureDefaultSubdomain` assigns one at activation), so every paying customer gets a
+  live store address. Tenant storefronts fall back to the anon server client for public
+  reads when `SUPABASE_SERVICE_ROLE_KEY` is absent.
+
 ## Known starter limitations (intentional, documented)
 
 - Tenant storefront lists the owner's products (`products.user_id` filter, catalogue

@@ -34,7 +34,7 @@ export default function OfflinePage() {
           marginTop: 8,
           padding: '10px 20px',
           borderRadius: 10,
-          background: '#6366f1',
+          background: '#141414',
           color: '#fff',
           fontWeight: 600,
           textDecoration: 'none',

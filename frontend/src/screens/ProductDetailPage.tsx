@@ -344,7 +344,7 @@ const [showSizeGuide, setShowSizeGuide] = useState(false);
   const colors = [
     { name: 'Black', hex: '#1e293b' },
     { name: 'White', hex: '#f1f5f9' },
-    { name: 'Blue', hex: '#6366f1' },
+    { name: 'Blue', hex: '#141414' },
     { name: 'Red', hex: '#ef4444' },
     { name: 'Silver', hex: '#94a3b8' },
   ];
@@ -354,7 +354,7 @@ const [showSizeGuide, setShowSizeGuide] = useState(false);
     setActiveAccordion(prev => prev === key ? null : key);
   };
 
-  const primaryColor = '#6366f1';
+  const primaryColor = '#141414';
   const bgColor = 'var(--bg-container)';
 
   return (
@@ -465,7 +465,7 @@ const [showSizeGuide, setShowSizeGuide] = useState(false);
         }
         .pulse-thumb.active {
           border-color: ${primaryColor};
-          box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+          box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.25);
         }
         .pulse-thumb img {
           width: 100%;
@@ -522,7 +522,7 @@ const [showSizeGuide, setShowSizeGuide] = useState(false);
         }
         .pulse-color-swatch.active {
           border-color: ${primaryColor};
-          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+          box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.2);
         }
         .pulse-size-chip {
           padding: 10px 20px;
@@ -937,9 +937,9 @@ const [showSizeGuide, setShowSizeGuide] = useState(false);
             gap: 8,
             padding: '10px 16px',
             borderRadius: 10,
-            border: `1.5px solid ${compared ? 'var(--primary, #6366f1)' : 'var(--border, #e5e7eb)'}`,
-            background: compared ? 'rgba(99,102,241,0.08)' : 'var(--bg-card, #fff)',
-            color: compared ? 'var(--primary, #6366f1)' : 'var(--text-secondary)',
+            border: `1.5px solid ${compared ? 'var(--primary, #141414)' : 'var(--border, #e5e7eb)'}`,
+            background: compared ? 'rgba(20,20,20,0.08)' : 'var(--bg-card, #fff)',
+            color: compared ? 'var(--primary, #141414)' : 'var(--text-secondary)',
             fontSize: 13,
             fontWeight: 700,
             cursor: 'pointer',

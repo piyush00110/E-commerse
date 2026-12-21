@@ -71,7 +71,7 @@ const TrackingPage: React.FC = () => {
               placeholder="Enter tracking number (e.g. 1Z999AA10123456784)"
               value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)}
               style={{ flex: 1, padding: '13px 18px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.1)', color: '#fff', fontSize: 14, outline: 'none', minWidth: 0 }} />
-            <button type="submit" className="tracking-search-btn" style={{ padding: '13px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #ff3f6c, #ff905a)', color: '#fff', fontWeight: 700, fontSize: 14, cursor: 'pointer', whiteSpace: 'nowrap' }}>Track</button>
+            <button type="submit" className="tracking-search-btn" style={{ padding: '13px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #141414, #9a7b4f)', color: '#fff', fontWeight: 700, fontSize: 14, cursor: 'pointer', whiteSpace: 'nowrap' }}>Track</button>
           </form>
           <div className="tracking-quick-fill" style={{ marginTop: 16, fontSize: 13, color: '#a1a1aa' }}>
             <span>Try: </span>

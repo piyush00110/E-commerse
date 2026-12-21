@@ -144,7 +144,7 @@ const SellerOrders: React.FC = () => {
       letter-spacing: -0.5px; margin-bottom: 6px;
     }
     .inv-brand-tag {
-      display: inline-block; background: #6366f1; color: #fff;
+      display: inline-block; background: #141414; color: #fff;
       font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
       text-transform: uppercase; padding: 3px 10px; border-radius: 3px;
       margin-bottom: 10px;
@@ -189,7 +189,7 @@ const SellerOrders: React.FC = () => {
     }
     .inv-info-card p { font-size: 12px; color: #444; line-height: 1.8; }
     .inv-info-card .name { font-weight: 700; color: #0f172a; font-size: 13px; }
-    .inv-info-card .email { color: #6366f1; font-size: 11px; }
+    .inv-info-card .email { color: #141414; font-size: 11px; }
 
     .inv-items-section { margin-bottom: 28px; }
     .inv-items-title {
@@ -217,14 +217,14 @@ const SellerOrders: React.FC = () => {
       border-bottom: 1px solid #f0f0f0;
     }
     .inv-table tbody tr:nth-child(even) { background: #fafbfd; }
-    .inv-table tbody tr:hover { background: #f0f4ff; }
+    .inv-table tbody tr:hover { background: #f4f1ec; }
     .inv-table .num { text-align: center; font-weight: 600; color: #666; }
     .inv-table .right { text-align: right; font-family: 'Courier New', monospace; font-weight: 600; }
     .inv-table .item-name { font-weight: 600; color: #0f172a; }
     .inv-table .item-idx {
       display: inline-flex; align-items: center; justify-content: center;
       width: 22px; height: 22px; border-radius: 50%;
-      background: #f0f4ff; color: #6366f1;
+      background: #f4f1ec; color: #141414;
       font-size: 10px; font-weight: 700;
     }
     .inv-table tfoot td {
@@ -259,7 +259,7 @@ const SellerOrders: React.FC = () => {
       display: flex; justify-content: space-between; align-items: center;
       padding: 12px 0 0; font-size: 18px; font-weight: 800; color: #0f172a;
     }
-    .inv-totals-total .value { font-family: 'Courier New', monospace; color: #6366f1; }
+    .inv-totals-total .value { font-family: 'Courier New', monospace; color: #141414; }
 
     .inv-payment-badge {
       display: inline-flex; align-items: center; gap: 6px;
@@ -410,12 +410,12 @@ const SellerOrders: React.FC = () => {
 
     ${!pdfOrderId && ordersToPrint.length > 1 ? `
     <div style="margin-top: 32px; padding: 20px; background: #0f172a; border-radius: 8px; color: #fff;">
-      <div style="font-size: 10px; font-weight: 700; color: #6366f1; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;">Bulk Summary &mdash; ${ordersToPrint.length} Orders</div>
+      <div style="font-size: 10px; font-weight: 700; color: #141414; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px;">Bulk Summary &mdash; ${ordersToPrint.length} Orders</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; text-align: center;">
         <div><div style="font-size: 10px; color: #aaa; margin-bottom: 2px;">ORDERS</div><div style="font-size: 18px; font-weight: 700;">${ordersToPrint.length}</div></div>
         <div><div style="font-size: 10px; color: #aaa; margin-bottom: 2px;">ITEMS TOTAL</div><div style="font-size: 18px; font-weight: 700;">$${itemsTotal.toFixed(2)}</div></div>
         <div><div style="font-size: 10px; color: #aaa; margin-bottom: 2px;">TAX TOTAL</div><div style="font-size: 18px; font-weight: 700;">$${totalTax.toFixed(2)}</div></div>
-        <div><div style="font-size: 10px; color: #aaa; margin-bottom: 2px;">GRAND TOTAL</div><div style="font-size: 18px; font-weight: 700; color: #6366f1;">$${grandTotal.toFixed(2)}</div></div>
+        <div><div style="font-size: 10px; color: #aaa; margin-bottom: 2px;">GRAND TOTAL</div><div style="font-size: 18px; font-weight: 700; color: #141414;">$${grandTotal.toFixed(2)}</div></div>
       </div>
     </div>
     ` : ''}

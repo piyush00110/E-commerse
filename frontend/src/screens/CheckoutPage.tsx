@@ -336,7 +336,7 @@ const CheckoutPage: React.FC = () => {
                   background: step > s.num ? 'var(--success)' : step === s.num ? 'var(--secondary)' : 'var(--bg-container, #f1f5f9)',
                   color: step >= s.num ? '#fff' : 'var(--text-tertiary)',
                   transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                  boxShadow: step === s.num ? '0 0 0 4px rgba(99,102,241,0.15), 0 4px 12px rgba(99,102,241,0.2)' : step > s.num ? '0 2px 8px rgba(16,185,129,0.3)' : 'none',
+                  boxShadow: step === s.num ? '0 0 0 4px rgba(20,20,20,0.15), 0 4px 12px rgba(20,20,20,0.2)' : step > s.num ? '0 2px 8px rgba(16,185,129,0.3)' : 'none',
                   transform: step === s.num ? 'scale(1.1)' : 'scale(1)'
                 }}>
                   {step > s.num ? (
@@ -525,9 +525,9 @@ const CheckoutPage: React.FC = () => {
                     border: paymentMethod === pm.id ? '2px solid var(--secondary)' : '2px solid var(--border, #e2e8f0)',
                     transition: 'all 0.25s ease',
                     boxShadow: hoveredPayment === pm.id
-                      ? '0 0 20px rgba(99,102,241,0.15), 0 4px 16px rgba(99,102,241,0.1)'
+                      ? '0 0 20px rgba(20,20,20,0.15), 0 4px 16px rgba(20,20,20,0.1)'
                       : paymentMethod === pm.id
-                        ? '0 0 0 3px rgba(99,102,241,0.1)'
+                        ? '0 0 0 3px rgba(20,20,20,0.1)'
                         : 'none',
                     transform: hoveredPayment === pm.id ? 'translateY(-1px)' : 'translateY(0)'
                   }}
