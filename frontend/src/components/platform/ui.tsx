@@ -46,6 +46,7 @@ export function Meter({ label, used, limit, suffix = '' }: { label: string; used
 
 const USER_NAV = [
   { href: '/dashboard', label: 'Overview', Icon: LayoutDashboard },
+  { href: '/dashboard/websites', label: 'My 2 Websites', Icon: Globe },
   { href: '/dashboard/profile', label: 'Profile & Billing', Icon: User },
   { href: '/dashboard/plan', label: 'My Plan', Icon: Layers },
   { href: '/dashboard/builder', label: 'Custom Plan Builder', Icon: Hammer },

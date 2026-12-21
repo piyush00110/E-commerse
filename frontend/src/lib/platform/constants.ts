@@ -49,6 +49,16 @@ export function tenantUrl(slug: string): string {
   return `${window.location.protocol}//${tenantAddress(slug, root)}`;
 }
 
+/** Full URL for a tenant's custom/business website (hosted on the platform
+ *  apex domain: `<root>/site/<slug>`). */
+export function businessSiteUrl(slug: string): string {
+  if (!slug) return '/pricing';
+  if (typeof window === 'undefined') return `/site/${slug}`;
+  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  if (configured) return `${window.location.protocol}//${configured}/site/${slug}`;
+  return `${window.location.origin}/site/${slug}`;
+}
+
 export function slugify(input: string): string {
   return input.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63);
 }

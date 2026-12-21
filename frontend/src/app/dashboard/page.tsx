@@ -36,7 +36,7 @@ export default function DashboardHome() {
         {!plan && <Link className="pf-btn pf-btn-primary" href="/pricing">Choose a plan to unlock your store</Link>}
       </div>
       <div className="pf-grid pf-grid-2">
-        <div className="pf-card"><h3 style={{ marginTop: 0 }}>Quick actions</h3><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Link className="pf-btn" href="/dashboard/builder">Customize plan</Link><Link className="pf-btn" href="/dashboard/plan">Upgrade / downgrade</Link><Link className="pf-btn" href="/dashboard/store">Theme &amp; SEO</Link></div></div>
+        <div className="pf-card"><h3 style={{ marginTop: 0 }}>Quick actions</h3><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><Link className="pf-btn pf-btn-primary" href="/dashboard/websites">My 2 websites</Link><Link className="pf-btn" href="/dashboard/store">Customise websites</Link><Link className="pf-btn" href="/dashboard/builder">Customize plan</Link><Link className="pf-btn" href="/dashboard/plan">Upgrade / downgrade</Link></div></div>
         <div className="pf-card"><h3 style={{ marginTop: 0 }}>Recent payments</h3>{me.orders.length ? me.orders.slice(0, 3).map((o) => <div key={o.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0' }}><span>{formatMoney(o.amount, o.currency)}</span><StatusBadge status={o.status} /></div>) : <span style={{ color: 'var(--text-secondary)' }}>No payments yet.</span>}</div>
       </div>
     </div>

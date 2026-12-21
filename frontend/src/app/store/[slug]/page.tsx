@@ -7,6 +7,10 @@ import { rootHost } from '@/lib/platform/constants';
 import '../store.css';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+// Tenant settings must go live immediately after saving in the dashboard —
+// never serve a cached Supabase response.
+export const fetchCache = 'force-no-store';
 
 interface TenantProduct {
   id: string;
@@ -111,6 +115,10 @@ export default async function TenantStorePage({ params }: { params: Promise<{ sl
       ? `https://${root.replace(/^https?:\/\//, '').replace(/\/.*$/, '')}`
       : 'http://localhost:3000';
   const siteUrl = configuredRoot ? platformOrigin : (process.env.NEXT_PUBLIC_SITE_URL || '/');
+  // The owner's companion business website (included with every plan).
+  const businessUrl = configuredRoot
+    ? `https://${configuredRoot.replace(/^https?:\/\//, '').replace(/\/.*$/, '')}/site/${slug}`
+    : `${platformOrigin}/site/${slug}`;
   const money = (n: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n || 0);
   const heroImages = products.map((p) => parseImages(p.images)[0]).filter(Boolean);
   const heroImage = heroImages[0];
@@ -126,7 +134,7 @@ export default async function TenantStorePage({ params }: { params: Promise<{ sl
         </Link>
         <nav className="ts-nav" aria-label="Store navigation">
           <a href="#products">Collection</a>
-          <a href="#products">New in</a>
+          <a href={businessUrl}>Our Story</a>
           <a href={platformOrigin}>Main store</a>
         </nav>
       </header>

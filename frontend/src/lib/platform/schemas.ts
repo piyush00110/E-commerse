@@ -88,4 +88,18 @@ export const themeSchema = z.object({
   announcement: z.string().max(300).optional().default(''),
   seo_title: z.string().max(120).optional().default(''),
   seo_description: z.string().max(300).optional().default(''),
+  // Business website (the second site included with every plan)
+  business_headline: z.string().max(140).optional().default(''),
+  business_tagline: z.string().max(400).optional().default(''),
+  about: z.string().max(4000).optional().default(''),
+  services: z.string().max(4000).optional().default(''),
+  cta_label: z.string().max(60).optional().default(''),
+  cta_url: z.string().max(500).optional().default(''),
+  contact_email: z.string().max(200).optional().default(''),
+  contact_phone: z.string().max(60).optional().default(''),
+  contact_address: z.string().max(400).optional().default(''),
+  contact_hours: z.string().max(200).optional().default(''),
+  instagram_url: z.string().max(300).optional().default(''),
+  facebook_url: z.string().max(300).optional().default(''),
+  whatsapp_number: z.string().max(40).optional().default(''),
 });

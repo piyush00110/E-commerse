@@ -26,12 +26,13 @@ function planPerks(p: Plan): string[] {
 }
 
 const FEATURES = [
-  { n: '01', title: 'Your own store name', desc: 'Rebrand the storefront with your logo, store name, tagline, announcement bar and accent colour — no code.' },
-  { n: '02', title: 'Free subdomain, custom domain ready', desc: 'Every store gets <your-brand>.' + 'yourdomain in seconds. Add your own .com with SSL verification when you upgrade.' },
-  { n: '03', title: 'Payments built in', desc: 'Accept UPI, cards, net-banking and wallets with Razorpay, or international cards with Stripe. Orders activate instantly.' },
-  { n: '04', title: 'Plans that fit your stage', desc: 'Start on Starter, scale on Growth, go unlimited with Scale — or build a custom plan with exactly the seats and storage you need.' },
-  { n: '05', title: 'Seller & admin dashboards', desc: 'Track usage, invoices, domains and upgrades from your dashboard. Run the whole platform from a dedicated super-admin panel.' },
-  { n: '06', title: 'Invoices & audit trail', desc: 'Download PDF invoices for every payment, apply coupons, and keep every admin and domain action logged.' },
+  { n: '01', title: 'Two websites, one brand', desc: 'Every plan gives you a custom business website (headline, about, services, contact details) plus a complete online shopping store — both editable from one dashboard and linked to each other.' },
+  { n: '02', title: 'Your own store name', desc: 'Rebrand both websites with your logo, store name, tagline, announcement bar and accent colour — no code.' },
+  { n: '03', title: 'Free subdomain, custom domain ready', desc: 'Every store gets <your-brand>.' + 'yourdomain in seconds. Add your own .com with SSL verification when you upgrade.' },
+  { n: '04', title: 'Payments built in', desc: 'Accept UPI, cards, net-banking and wallets with Razorpay, or international cards with Stripe. Orders activate instantly.' },
+  { n: '05', title: 'Plans that fit your stage', desc: 'Start on Starter, scale on Growth, go unlimited with Scale — or build a custom plan with exactly the seats and storage you need.' },
+  { n: '06', title: 'Seller & admin dashboards', desc: 'Track usage, invoices, domains and upgrades from your dashboard. Run the whole platform from a dedicated super-admin panel.' },
+  { n: '07', title: 'Invoices & audit trail', desc: 'Download PDF invoices for every payment, apply coupons, and keep every admin and domain action logged.' },
 ];
 
 const STEPS = [
@@ -42,6 +43,7 @@ const STEPS = [
 ];
 
 const FAQS = [
+  { q: 'What do I get with every plan?', a: 'Every plan includes two linked websites: a custom business website (your headline, about story, services and contact details) and a full online shopping website with products, cart and checkout. You also get a free subdomain, SSL, and a dashboard to customise both websites and manage billing.' },
   { q: 'Do I get my own website address?', a: 'Yes. Every store gets a free subdomain (for example yourbrand.yourdomain.com) that works as soon as you claim it. On eligible plans you can also connect a custom domain you already own — we check your DNS records server-side and activate SSL automatically.' },
   { q: 'Can I change my website name and branding?', a: 'Absolutely. Dashboard → Store Theme lets you change your store name, tagline, hero headline, logo URL, announcement bar, accent colour and SEO title/description with a live preview. Changes appear on your storefront immediately after saving.' },
   { q: 'How do payments work?', a: 'Checkout uses Razorpay (UPI, cards, net-banking, wallets) or Stripe (international cards). Your plan is activated automatically by the payment webhook — even if you close the browser after paying.' },
@@ -153,7 +155,7 @@ export default function PricingPage() {
             <div>
               <span className="pf-hero-eyebrow">Business plans</span>
               <h2>Choose your plan</h2>
-              <p>Simple pricing with real limits. Every plan includes a subdomain, hosted storefront, SSL and the seller dashboard.</p>
+              <p>Simple pricing with real limits. Every plan includes two linked websites (custom business site + online shopping store), a subdomain, SSL and the seller dashboard.</p>
             </div>
             {demo && <span className="pf-badge pf-badge-warn">Demo catalogue — run the migration to load live plans from the DB</span>}
           </div>
