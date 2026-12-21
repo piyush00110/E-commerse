@@ -13,7 +13,7 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
  */
 export async function POST(req: NextRequest) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const { user_id } = (await parseBody(req)) as { user_id?: string };
   if (!user_id) return jsonError('user_id required');
   const admin = a.admin;

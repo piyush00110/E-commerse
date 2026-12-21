@@ -1,15 +1,20 @@
 import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { adminClient, hasServiceRole } from '@/lib/platform/supabase-server';
+import { hasServiceRole, requestDataClient, type Caller } from '@/lib/platform/supabase-server';
 import { calculatePrice, validateCouponShape } from '@/lib/platform/pricing';
 import type { Coupon, CustomConfig, Plan } from '@/lib/platform/types';
 
 export function jsonError(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
-export function needAdmin(): { admin: SupabaseClient } | { error: NextResponse } {
-  const admin = adminClient();
-  if (!admin) return { error: jsonError('Server not configured: set SUPABASE_SERVICE_ROLE_KEY (and run the platform migration).', 503) };
+
+/** Request-scoped data client. Uses the service-role key when configured;
+ *  otherwise an anon client carrying the caller's session (RLS enforces
+ *  owner/admin rules, incl. super-admin policies from the platform migration). */
+export function needAdmin(req?: NextRequest, caller?: Caller | null): { admin: SupabaseClient } | { error: NextResponse } {
+  const admin = requestDataClient(caller);
+  if (!admin) return { error: jsonError('Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, and run the platform migration.', 503) };
   return { admin };
 }
 export { hasServiceRole };
@@ -24,7 +29,10 @@ export async function loadPricing(admin: SupabaseClient, planId: string | null, 
   const { data: addons } = await admin.from('addon_modules').select('*').eq('is_active', true);
   let coupon: Coupon | null = null;
   if (couponCode) {
-    const { data } = await admin.from('coupons').select('*').eq('code', couponCode.toUpperCase()).maybeSingle();
+    // Security-definer RPC so coupon lookup works for any caller without
+    // exposing the coupons table (no service-role key required).
+    const { data: rows } = await admin.rpc('lookup_coupon', { p_code: couponCode.toUpperCase() });
+    const data = Array.isArray(rows) ? rows[0] : rows;
     if (!data) throw new Error('Coupon not found');
     coupon = data as Coupon;
     const preliminary = calculatePrice(plan, config, addons || []);

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 
 /** Syncs the storefront (localStorage) Supabase session into SSR cookies once,
  *  then leaves enforcement to middleware + server layouts/APIs. */
-export function SessionBridge() {
+export function SessionBridge({ optional = false }: { optional?: boolean }) {
   const router = useRouter(); const pathname = usePathname();
   useEffect(() => {
     let cancelled = false;
@@ -13,7 +13,7 @@ export function SessionBridge() {
       const { data } = await supabase.auth.getSession();
       const session = data.session;
       if (!session) {
-        if (!cancelled) router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+        if (!cancelled && !optional) router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
         return;
       }
       const hasCookie = document.cookie.includes('sb-') && /sb-[^=]+-auth-token=/.test(document.cookie);
@@ -29,6 +29,6 @@ export function SessionBridge() {
       }
     })();
     return () => { cancelled = true; };
-  }, [pathname, router]);
+  }, [pathname, router, optional]);
   return null;
 }

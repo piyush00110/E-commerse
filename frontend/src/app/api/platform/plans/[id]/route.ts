@@ -10,7 +10,7 @@ type Ctx = { params: Promise<{ id: string }> };
 
 export async function PATCH(req: NextRequest, { params }: Ctx) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const { id } = await params; const body = await parseBody(req);
   const parsed = planSchema.partial().safeParse(body);
   if (!parsed.success) return jsonError(parsed.error.issues.map((i) => i.message).join('; '));
@@ -24,7 +24,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
 /** archive (soft) via ?archive=1, hard delete otherwise. POST {action:'duplicate'} clones. */
 export async function POST(req: NextRequest, { params }: Ctx) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const { id } = await params; const body = await parseBody(req);
   if (body.action === 'duplicate') {
     const { data: src } = await a.admin.from('plans').select('*').eq('id', id).single();
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
 
 export async function DELETE(req: NextRequest, { params }: Ctx) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const { id } = await params;
   // Soft-archive by default: subscriptions may reference this plan.
   if (req.nextUrl.searchParams.get('hard') === '1') {

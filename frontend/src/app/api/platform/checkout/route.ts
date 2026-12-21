@@ -18,7 +18,7 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
  */
 export async function POST(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin; const caller = gate.caller!;
   const parsed = checkoutSchema.safeParse(await parseBody(req));
   if (!parsed.success) return jsonError(parsed.error.issues.map((i) => i.message).join('; '));
@@ -60,8 +60,25 @@ export async function POST(req: NextRequest) {
     const { subscriptionId } = await activateSubscription({
       admin, userId: caller.userId, orderId: order.id, plan: plan as never, customConfig: custom_config as never,
       provider: 'manual', coupon: coupon as never, discount: breakdown.discount, amount: 0, currency: breakdown.currency,
+      email: caller.email,
     });
     return NextResponse.json({ order, subscription_id: subscriptionId, breakdown, activated: true, redirect: '/dashboard' });
+  }
+
+  // Local / demo checkout when no gateway keys are configured and the server
+  // explicitly opts in with ALLOW_TEST_CHECKOUT=true. Never enabled by default.
+  if (provider === 'manual') {
+    if (process.env.ALLOW_TEST_CHECKOUT !== 'true') {
+      return jsonError('Test checkout is disabled. Configure Razorpay or Stripe keys to accept payments.', 403);
+    }
+    const { subscriptionId } = await activateSubscription({
+      admin, userId: caller.userId, orderId: order.id, plan: plan as never, customConfig: custom_config as never,
+      provider: 'manual', paymentId: `test_${order.id.slice(0, 8)}_${Date.now().toString(36)}`,
+      coupon: coupon as never, discount: breakdown.discount, amount: breakdown.total, currency: breakdown.currency,
+      email: caller.email,
+    });
+    await audit(admin, caller.userId, 'payment.test_activated', order.id, { amount: breakdown.total });
+    return NextResponse.json({ order: { ...order, status: 'paid', payment_provider: 'manual' }, subscription_id: subscriptionId, breakdown, activated: true, test_mode: true, redirect: '/dashboard' });
   }
 
   if (provider === 'razorpay') {

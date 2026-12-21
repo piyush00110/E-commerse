@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { adminClient, requireAuth } from '@/lib/platform/supabase-server';
+import { getCaller, requestDataClient, requireAuth } from '@/lib/platform/supabase-server';
 import { planSchema } from '@/lib/platform/schemas';
 import { DEMO_PLANS } from '@/lib/platform/constants';
 import { jsonError, needAdmin, parseBody } from '../_lib';
@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const includeInactive = req.nextUrl.searchParams.get('all') === '1';
   const load = async () => {
-    const admin = adminClient();
+    const admin = requestDataClient(await getCaller(req));
     if (!admin) return { plans: DEMO_PLANS, demo: true };
     let q = admin.from('plans').select('*').order('sort_order').order('created_at');
     if (!includeInactive) q = q.eq('is_active', true);
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const gate = await requireAuth(req, { admin: true });
   if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const body = await parseBody(req);
   const parsed = planSchema.safeParse(body);
   if (!parsed.success) return jsonError(parsed.error.issues.map((i) => i.message).join('; '));

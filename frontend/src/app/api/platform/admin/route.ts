@@ -11,7 +11,7 @@ type Q = 'overview' | 'users' | 'orders' | 'audit' | 'domains' | 'settings';
 /** GET /api/platform/admin?q=overview|users|orders|audit|domains|settings&search=&page= */
 export async function GET(req: NextRequest) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin;
   const q = (req.nextUrl.searchParams.get('q') || 'overview') as Q;
 
@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
 /** PATCH admin mutations: user patch / settings / domain approve-revoke (via ?q=…) */
 export async function PATCH(req: NextRequest) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin; const actor = gate.caller!.userId;
   const q = (req.nextUrl.searchParams.get('q') || 'users') as Q;
   const body = await parseBody(req) as Record<string, unknown>;
@@ -142,7 +142,7 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   const gate = await requireAuth(req, { admin: true }); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const userId = req.nextUrl.searchParams.get('user_id');
   if (!userId) return jsonError('user_id required');
   // Ban (soft) by default; ?hard=1 deletes the profile row (auth.users deletion needs Admin API — documented in README).

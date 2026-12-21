@@ -204,7 +204,7 @@ insert into public.addon_modules(key,name,description,price_per_unit,unit_type,c
 on conflict (key) do nothing;
 
 insert into public.site_settings(id,settings_json) values (1,
-  '{"hero_title":"Launch your store in minutes","hero_subtitle":"Pick a plan, claim your subdomain, and start selling.","announcement_banner":"","footer_text":"Built for commerce.","seo_title":"YourDomain — E-Commerce & SaaS Plans","seo_description":"Create your online store with flexible plans.","maintenance_mode":false,"support_email":"support@yourdomain.com"}'::jsonb)
+  '{"hero_title":"Launch your store in minutes","hero_subtitle":"Pick a plan, claim your subdomain, and start selling.","announcement_banner":"","footer_text":"Built for commerce.","seo_title":"ShopSmart — E-Commerce & SaaS Plans","seo_description":"Create your online store with flexible plans.","maintenance_mode":false,"support_email":"support@shopsmart.store"}'::jsonb)
 on conflict (id) do nothing;
 
 -- ---------- Row Level Security ----------
@@ -272,9 +272,55 @@ create policy audit_insert on public.audit_logs for insert with check (true); --
 drop policy if exists reserved_public_read on public.reserved_slugs;
 create policy reserved_public_read on public.reserved_slugs for select using (true);
 drop policy if exists reserved_admin_write on public.reserved_slugs;
-create policy reserved_admin_write on public.reserved_slugs for insert using (public.is_super_admin(auth.uid())) with check (public.is_super_admin(auth.uid()));
+create policy reserved_admin_write on public.reserved_slugs for insert with check (public.is_super_admin(auth.uid()));
+
+-- owner updates for billing state changes made via authenticated API (RLS enforced)
+drop policy if exists subs_owner_update on public.subscriptions;
+create policy subs_owner_update on public.subscriptions for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists subs_admin_insert on public.subscriptions;
+create policy subs_admin_insert on public.subscriptions for insert with check (public.is_super_admin(auth.uid()));
+drop policy if exists suborders_owner_update on public.subscription_orders;
+create policy suborders_owner_update on public.subscription_orders for update using (user_id = auth.uid()) with check (user_id = auth.uid());
 
 -- users: owner can read/update own profile fields via API; role/status changes are admin/service-role only.
 -- (Existing storefront policies on public.users are untouched.)
+
+-- ---------- security-definer helpers (work without service-role key) ----------
+-- Treat super_admin as admin for the existing storefront admin RLS policies.
+create or replace function public.get_user_role(uid uuid) returns text
+language sql stable set search_path = public as $$
+  select case when role in ('admin','super_admin') then 'admin' else coalesce(role,'user') end
+  from public.users where id = uid;
+$$;
+grant execute on function public.get_user_role(uuid) to anon, authenticated;
+
+-- Validate a coupon by exact code without exposing the coupons table.
+create or replace function public.lookup_coupon(p_code text) returns setof public.coupons
+language sql stable security definer set search_path = public as $$
+  select * from public.coupons where code = upper(trim(p_code)) and is_active = true limit 1;
+$$;
+grant execute on function public.lookup_coupon(text) to anon, authenticated;
+
+-- Increment redemption count atomically on activation.
+create or replace function public.redeem_coupon(p_coupon uuid) returns void
+language sql volatile security definer set search_path = public as $$
+  update public.coupons set redeemed_count = coalesce(redeemed_count, 0) + 1, updated_at = now() where id = p_coupon;
+$$;
+grant execute on function public.redeem_coupon(uuid) to authenticated;
+
+-- Public (anon-safe) plan features for a tenant storefront (white-label etc.).
+create or replace function public.tenant_features(p_user uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce((
+    select coalesce(p.features_json, '{}'::jsonb)
+      || case when coalesce((s.custom_config_json->'addons'->>'white_label')::int, 0) > 0
+              then '{"white_label":true}'::jsonb else '{}'::jsonb end
+    from public.subscriptions s
+    left join public.plans p on p.id = s.plan_id
+    where s.user_id = p_user and s.status = 'active'
+    order by s.created_at desc limit 1
+  ), '{}'::jsonb);
+$$;
+grant execute on function public.tenant_features(uuid) to anon, authenticated;
 
 commit;

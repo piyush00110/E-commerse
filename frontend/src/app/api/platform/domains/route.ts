@@ -10,7 +10,7 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const { data } = await a.admin.from('domains').select('*').eq('user_id', gate.caller!.userId).order('created_at');
   return NextResponse.json({ domains: data || [] });
 }
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
 /** POST { action:'subdomain', slug } | { action:'custom_domain', custom_domain } | { action:'verify', domain_id } | { action:'theme', settings } */
 export async function POST(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin; const uid = gate.caller!.userId;
   const body = await parseBody(req) as Record<string, unknown>;
   const action = String(body.action || '');
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const id = req.nextUrl.searchParams.get('id');
   if (!id) return jsonError('id required');
   const { error } = await a.admin.from('domains').delete().eq('id', id).eq('user_id', gate.caller!.userId);

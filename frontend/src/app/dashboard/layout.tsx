@@ -1,6 +1,6 @@
 import '../platform.css';
 import { redirect } from 'next/navigation';
-import { ssrServerClient, adminClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
+import { ssrServerClient, requestDataClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
 import { SessionBridge } from '@/components/platform/SessionBridge';
 import { PlatformShell } from '@/components/platform/ui';
 
@@ -17,7 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     user = data?.user || null;
   } catch { /* not configured yet */ }
   if (user) {
-    const admin = adminClient();
+    const admin = requestDataClient();
     if (admin) {
       const { data: profile } = await admin.from('users').select('status').eq('id', user.id).maybeSingle();
       if (profile?.status === 'banned' || profile?.status === 'suspended') redirect('/login?error=account-suspended');

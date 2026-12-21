@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { adminClient } from '@/lib/platform/supabase-server';
+import { publicServerClient } from '@/lib/platform/supabase-server';
 import { validateCouponShape, calculatePrice } from '@/lib/platform/pricing';
 import type { Coupon } from '@/lib/platform/types';
 import { jsonError, parseBody } from '../../_lib';
@@ -8,12 +8,13 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
 
 /** POST { code, plan_id?, subtotal? } — public-safe: returns discount maths only, never internal fields beyond those needed. */
 export async function POST(req: NextRequest) {
-  const admin = adminClient();
-  if (!admin) return jsonError('Coupons unavailable until Supabase service role is configured.', 503);
+  const admin = publicServerClient();
+  if (!admin) return jsonError('Coupons unavailable until Supabase is configured.', 503);
   const body = await parseBody(req) as { code?: string; plan_id?: string | null; subtotal?: number };
   const code = String(body.code || '').trim().toUpperCase();
   if (!code) return jsonError('Coupon code required');
-  const { data, error } = await admin.from('coupons').select('*').eq('code', code).maybeSingle();
+  const { data: rows, error } = await admin.rpc('lookup_coupon', { p_code: code });
+  const data = Array.isArray(rows) ? rows[0] : rows;
   if (error || !data) return jsonError('Coupon not found', 404);
   const coupon = data as Coupon;
   const subtotal = Number(body.subtotal || 0);

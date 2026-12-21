@@ -55,6 +55,7 @@ export interface ActivateInput {
   discount?: number;
   amount: number;
   currency: string;
+  email?: string | null;
 }
 
 /** Idempotently activates/renews a subscription and marks the order paid. */
@@ -97,27 +98,30 @@ export async function activateSubscription(input: ActivateInput): Promise<{ subs
   }).eq('id', orderId);
 
   if (input.coupon) {
-    await admin.from('coupons').update({ redeemed_count: (input.coupon.redeemed_count || 0) + 1 }).eq('id', input.coupon.id);
+    try { await admin.rpc('redeem_coupon', { p_coupon: input.coupon.id }); }
+    catch { await admin.from('coupons').update({ redeemed_count: (input.coupon.redeemed_count || 0) + 1 }).eq('id', input.coupon.id); }
   }
   await admin.from('users').update({ status: 'active' }).eq('id', userId);
   // Guarantee every paying customer gets a working store address even if they
   // skipped the subdomain field at checkout (they can rename it in Dashboard → Domains).
-  await ensureDefaultSubdomain(admin, userId);
+  await ensureDefaultSubdomain(admin, userId, input.email);
   return { subscriptionId };
 }
 
 /** Idempotently gives a user a free `<slug>.<root>` subdomain when they have none. */
-export async function ensureDefaultSubdomain(admin: SupabaseClient, userId: string): Promise<string | null> {
+export async function ensureDefaultSubdomain(admin: SupabaseClient, userId: string, knownEmail?: string | null): Promise<string | null> {
   try {
     const { data: mine } = await admin.from('domains').select('id, subdomain_slug')
       .eq('user_id', userId).not('subdomain_slug', 'is', null).limit(1).maybeSingle();
     if (mine?.subdomain_slug) return mine.subdomain_slug as string;
 
-    let email = '';
-    try {
-      const { data: authUser } = await admin.auth.admin.getUserById(userId);
-      email = authUser?.user?.email || '';
-    } catch { /* email is optional */ }
+    let email = knownEmail || '';
+    if (!email) {
+      try {
+        const { data: authUser } = await admin.auth.admin.getUserById(userId);
+        email = authUser?.user?.email || '';
+      } catch { /* email is optional */ }
+    }
 
     let base = slugify((email.split('@')[0] || '').replace(/[._+]/g, '-')) || '';
     if (base.length < 3) base = `store-${userId.replace(/-/g, '').slice(0, 6)}`;

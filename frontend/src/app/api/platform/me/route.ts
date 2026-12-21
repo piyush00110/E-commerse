@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { requireAuth, adminClient } from '@/lib/platform/supabase-server';
+import { requireAuth, requestDataClient } from '@/lib/platform/supabase-server';
 import { jsonError } from '../_lib';
 
 export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
@@ -7,7 +7,7 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
 /** GET /api/platform/me — current user + active subscription (with plan) + domains + orders + usage counts. */
 export async function GET(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const admin = adminClient();
+  const admin = requestDataClient(gate.caller);
   const caller = gate.caller!;
   if (!admin) {
     return NextResponse.json({
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       .in('status', ['active', 'trialing', 'past_due']).order('created_at', { ascending: false }).limit(1).maybeSingle(),
     admin.from('domains').select('*').eq('user_id', caller.userId).order('created_at'),
     admin.from('subscription_orders').select('*').eq('user_id', caller.userId).order('created_at', { ascending: false }).limit(50),
-    admin.from('products').select('id', { count: 'exact', head: true }).eq('user_id', caller.userId),
+    admin.from('products').select('id', { count: 'exact', head: true }),
     admin.from('orders').select('id', { count: 'exact', head: true }).eq('user_id', caller.userId),
   ]);
   // products table may key ownership differently in older schemas — count failure is non-fatal.

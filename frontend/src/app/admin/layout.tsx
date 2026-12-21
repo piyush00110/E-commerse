@@ -1,6 +1,6 @@
 import '../platform.css';
 import { redirect } from 'next/navigation';
-import { ssrServerClient, adminClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
+import { ssrServerClient, requestDataClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
 import { SessionBridge } from '@/components/platform/SessionBridge';
 import { PlatformShell } from '@/components/platform/ui';
 
@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     user = data?.user || null;
   } catch { /* not configured yet */ }
   if (user) {
-    const admin = adminClient();
+    const admin = requestDataClient();
     let ok = isSuperAdminEmail(user.email);
     if (admin && !ok) {
       const { data: profile } = await admin.from('users').select('role').eq('id', user.id).maybeSingle();

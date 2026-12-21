@@ -44,7 +44,7 @@ export const couponSchema = z.object({
 }).refine((v) => v.discount_type !== 'percentage' || v.discount_value <= 100, { message: 'Percentage must be ≤ 100' });
 
 export const checkoutSchema = z.object({
-  provider: z.enum(['razorpay', 'stripe']),
+  provider: z.enum(['razorpay', 'stripe', 'manual']),
   plan_id: z.string().optional().nullable(),
   coupon_code: z.string().max(40).optional().nullable(),
   custom_config: z.object({

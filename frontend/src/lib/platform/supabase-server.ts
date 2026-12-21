@@ -23,6 +23,28 @@ export function publicServerClient(): SupabaseClient | null {
   return createClient(url(), anon(), { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
+/** Anon-key client that carries a user's access token (RLS applies as that user). */
+export function tokenClient(token: string): SupabaseClient | null {
+  if (!hasSupabase()) return null;
+  return createClient(url(), anon(), {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${token}` } },
+  });
+}
+
+/** Data client for an authenticated request: service role when configured,
+ *  otherwise the caller's own token/SSR session so RLS enforces access. */
+export function requestDataClient(caller?: { token?: string } | null): SupabaseClient | null {
+  const admin = adminClient();
+  if (admin) return admin;
+  if (!hasSupabase()) return null;
+  if (caller?.token) {
+    const c = tokenClient(caller.token);
+    if (c) return c;
+  }
+  try { return ssrServerClient(); } catch { return publicServerClient(); }
+}
+
 /** SSR client bound to request cookies (platform login sets these). */
 export function ssrServerClient() {
   const store = cookies();
@@ -41,14 +63,15 @@ export function ssrServerClient() {
  * Returns { userId, email } or null.
  */
 export async function getCaller(req?: NextRequest): Promise<{ userId: string; email: string; token?: string } | null> {
-  const h = req || (headers as unknown as () => Headers)();
-  const auth = (h as Headers).get?.('authorization') || '';
+  const h = req?.headers ?? headers();
+  const auth = h.get('authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   if (token && token !== anon()) {
-    const admin = adminClient();
-    const client = admin || createClient(url() || 'https://placeholder.supabase.co', anon() || 'placeholder-anon-key');
-    const { data } = await client.auth.getUser(token);
-    if (data?.user) return { userId: data.user.id, email: data.user.email || '', token };
+    const verifier = publicServerClient();
+    if (verifier) {
+      const { data } = await verifier.auth.getUser(token);
+      if (data?.user) return { userId: data.user.id, email: data.user.email || '', token };
+    }
   }
   try {
     const sb = ssrServerClient();
@@ -61,10 +84,13 @@ export async function getCaller(req?: NextRequest): Promise<{ userId: string; em
 export type Caller = NonNullable<Awaited<ReturnType<typeof getCaller>>>;
 
 export async function callerProfile(caller: Caller): Promise<{ role: string; email: string; name?: string; status?: string } | null> {
-  const admin = adminClient();
-  if (!admin) return null;
-  const { data } = await admin.from('users').select('role,email,name,status').eq('id', caller.userId).maybeSingle();
-  return data || null;
+  try {
+    const db = requestDataClient(caller);
+    if (!db) return null;
+    const { data, error } = await db.from('users').select('role,email,name,status').eq('id', caller.userId).maybeSingle();
+    if (error) return null;
+    return data || null;
+  } catch { return null; }
 }
 
 export function isSuperAdminEmail(email?: string | null): boolean {

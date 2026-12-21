@@ -13,7 +13,7 @@ const schema = z.object({
 /** PATCH profile/billing info. Password changes go through Supabase Auth directly (client updateUser). */
 export async function PATCH(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const parsed = schema.safeParse(await parseBody(req));
   if (!parsed.success) return jsonError(parsed.error.issues.map((i) => i.message).join('; '));
   const { data, error } = await a.admin.from('users').update(parsed.data).eq('id', gate.caller!.userId)

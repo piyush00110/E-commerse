@@ -7,7 +7,7 @@ export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
 /** POST { action:'cancel' } cancel at period end | { action:'reactivate' } | { action:'downgrade_schedule', plan_id } */
 export async function POST(req: NextRequest) {
   const gate = await requireAuth(req); if ('error' in gate && gate.error) return gate.error;
-  const a = needAdmin(); if ('error' in a) return a.error;
+  const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin; const uid = gate.caller!.userId;
   const body = await parseBody(req) as Record<string, unknown>;
   const { data: sub } = await admin.from('subscriptions').select('*').eq('user_id', uid)

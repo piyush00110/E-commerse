@@ -20,7 +20,9 @@ function loadRazorpayScript(): Promise<boolean> {
 export function CheckoutPanel({ plan, customConfig, addons, compact, initialSlug }: { plan: Plan | null; customConfig?: CustomConfig; addons: AddonModule[]; compact?: boolean; initialSlug?: string }) {
   const router = useRouter(); const { showToast } = useToast();
   const host = useRootHost();
-  const [provider, setProvider] = useState<'razorpay' | 'stripe'>('razorpay');
+  type Provider = 'razorpay' | 'stripe' | 'manual';
+  const [provider, setProvider] = useState<Provider>('razorpay');
+  const [gateways, setGateways] = useState<{ razorpay: boolean; stripe: boolean; test_mode: boolean } | null>(null);
   const [couponCode, setCouponCode] = useState(''); const [coupon, setCoupon] = useState<Coupon | null>(null);
   const [slug, setSlug] = useState(initialSlug || ''); const [slugState, setSlugState] = useState<'idle' | 'checking' | 'ok' | 'bad'>(initialSlug ? 'checking' : 'idle');
   const [busy, setBusy] = useState(false);
@@ -38,6 +40,14 @@ export function CheckoutPanel({ plan, customConfig, addons, compact, initialSlug
     const r = await checkSlug(clean); setSlugState(r.available ? 'ok' : 'bad');
   };
   useEffect(() => { if (initialSlug) check(initialSlug); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    fetch('/api/platform/payments/config').then((r) => r.json()).then((cfg) => {
+      const c = { razorpay: !!cfg.razorpay, stripe: !!cfg.stripe, test_mode: !!cfg.test_mode };
+      setGateways(c);
+      if (c.test_mode) setProvider('manual');
+      else if (!c.razorpay && c.stripe) setProvider('stripe');
+    }).catch(() => setGateways({ razorpay: false, stripe: false, test_mode: false }));
+  }, []);
 
   const pay = async () => {
     setBusy(true);
@@ -91,14 +101,24 @@ export function CheckoutPanel({ plan, customConfig, addons, compact, initialSlug
           <input className="pf-input" placeholder="Coupon code" value={couponCode} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} />
           <button className="pf-btn" onClick={applyCoupon}>Apply</button>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          {(['razorpay', 'stripe'] as const).map((p) => <button key={p} type="button" className={`pf-btn ${provider === p ? 'pf-btn-primary' : ''}`} onClick={() => setProvider(p)}>{p === 'razorpay' ? 'Razorpay (INR/UPI)' : 'Stripe (Card)'}</button>)}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {gateways?.razorpay && <button type="button" className={`pf-btn ${provider === 'razorpay' ? 'pf-btn-primary' : ''}`} onClick={() => setProvider('razorpay')}>Razorpay (INR/UPI)</button>}
+          {gateways?.stripe && <button type="button" className={`pf-btn ${provider === 'stripe' ? 'pf-btn-primary' : ''}`} onClick={() => setProvider('stripe')}>Stripe (Card)</button>}
+          {gateways?.test_mode && <button type="button" className={`pf-btn ${provider === 'manual' ? 'pf-btn-primary' : ''}`} onClick={() => setProvider('manual')}>Test payment (demo)</button>}
+          {!gateways && <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Checking available payment methods…</span>}
+          {gateways && !gateways.razorpay && !gateways.stripe && !gateways.test_mode && (
+            <span style={{ fontSize: 13, color: 'var(--error)' }}>No payment gateway is configured on the server. Add Razorpay or Stripe keys to enable checkout.</span>
+          )}
         </div>
       </>}
       <button className="pf-btn pf-btn-primary" disabled={busy || slugState === 'bad'} onClick={pay} style={{ justifyContent: 'center' }}>
-        {busy ? 'Processing…' : breakdown.total === 0 ? 'Activate free plan' : `Pay ${formatMoney(breakdown.total, breakdown.currency)}`}
+        {busy ? 'Processing…' : breakdown.total === 0 ? 'Activate free plan' : provider === 'manual' ? `Complete test payment · ${formatMoney(breakdown.total, breakdown.currency)}` : `Pay ${formatMoney(breakdown.total, breakdown.currency)}`}
       </button>
-      <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Secure payment via {provider === 'razorpay' ? 'Razorpay' : 'Stripe'}. Webhooks activate your plan automatically.</span>
+      <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        {provider === 'manual'
+          ? 'Test mode: no payment gateway is configured on this server, so the plan activates immediately as a manual order. Add Razorpay/Stripe keys for live payments.'
+          : `Secure payment via ${provider === 'razorpay' ? 'Razorpay (UPI, cards, net-banking)' : 'Stripe (international cards)'}. Webhooks activate your plan automatically.`}
+      </span>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { adminClient } from '@/lib/platform/supabase-server';
+import { publicServerClient } from '@/lib/platform/supabase-server';
 import { searchProductsIndex, isMeiliConfigured } from '@/lib/search';
 import { jsonError } from '../_lib';
 
@@ -20,8 +20,8 @@ export async function GET(req: NextRequest) {
   const hits = await searchProductsIndex(q, limit);
   if (hits) return NextResponse.json({ source: 'meilisearch', results: hits });
 
-  const admin = adminClient();
-  if (!admin) return jsonError('Search unavailable: configure MEILI_HOST or SUPABASE_SERVICE_ROLE_KEY.', 503);
+  const admin = publicServerClient();
+  if (!admin) return jsonError('Search unavailable: configure MEILI_HOST or Supabase env.', 503);
   const { data, error } = await admin.from('products')
     .select('id,name,description,price,images')
     .ilike('name', `%${q}%`)

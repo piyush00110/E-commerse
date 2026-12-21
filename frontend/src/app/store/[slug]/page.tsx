@@ -61,21 +61,15 @@ async function loadTenant(slug: string) {
   const settings = ((domain.settings_json || {}) as TenantSettings);
   let products: TenantProduct[] = []; let totalCount = 0;
   try {
+    // Global product catalogue (products are not owner-scoped in this schema).
     const r = await admin.from('products').select('id,name,price,images,description', { count: 'exact' })
-      .eq('user_id', domain.user_id).order('created_at', { ascending: false }).limit(24);
+      .order('created_at', { ascending: false }).limit(24);
     products = (r.data || []) as TenantProduct[]; totalCount = r.count || 0;
-    if (!products.length) { // older schemas may not filter by owner — show catalogue with a note
-      const r2 = await admin.from('products').select('id,name,price,images,description', { count: 'exact' }).limit(24);
-      products = (r2.data || []) as TenantProduct[]; totalCount = r2.count || 0;
-    }
   } catch { /* products optional */ }
   let whiteLabel = false;
   try {
-    const { data: sub } = await admin.from('subscriptions')
-      .select('plan:plans(features_json)').eq('user_id', domain.user_id).eq('status', 'active')
-      .order('created_at', { ascending: false }).limit(1).maybeSingle();
-    const features = (sub?.plan as { features_json?: { white_label?: boolean } } | null)?.features_json;
-    whiteLabel = !!features?.white_label;
+    const { data: features } = await admin.rpc('tenant_features', { p_user: domain.user_id });
+    whiteLabel = !!(features as { white_label?: boolean } | null)?.white_label;
   } catch { /* treat as non white-label */ }
   return { domain, settings, products, totalCount, whiteLabel };
 }
