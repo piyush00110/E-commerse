@@ -102,4 +102,34 @@ export const themeSchema = z.object({
   instagram_url: z.string().max(300).optional().default(''),
   facebook_url: z.string().max(300).optional().default(''),
   whatsapp_number: z.string().max(40).optional().default(''),
+
+  // New business website sections
+  // Team members: JSON array of {name, role, bio, photo_url, linkedin_url, twitter_url}
+  team_members: z.string().optional().default(''),
+  // Testimonials: JSON array of {name, role, company, content, rating, avatar_url}
+  testimonials: z.string().optional().default(''),
+  // Portfolio/Gallery: JSON array of {title, description, image_url, link_url, category}
+  portfolio: z.string().optional().default(''),
+  // FAQ: JSON array of {question, answer, category}
+  faq: z.string().optional().default(''),
+  // Pricing packages: JSON array of {name, price, period, features[], cta_label, cta_url, highlighted}
+  pricing_packages: z.string().optional().default(''),
+  // Trust badges: JSON array of {label, icon_url, link_url}
+  trust_badges: z.string().optional().default(''),
+  // Newsletter: provider, list_id, api_key (stored encrypted or in env), double_opt_in
+  newsletter_provider: z.enum(['mailchimp', 'convertkit', 'custom', 'none']).optional().default('none'),
+  newsletter_list_id: z.string().max(200).optional().default(''),
+  newsletter_api_key: z.string().max(500).optional().default(''),
+  newsletter_double_optin: z.boolean().optional().default(true),
+  // Blog posts: JSON array of {title, slug, excerpt, content, cover_image, author, published_at, tags[], seo_title, seo_description}
+  blog_posts: z.string().optional().default(''),
+  // Contact form settings
+  contact_form_enabled: z.boolean().optional().default(true),
+  contact_form_webhook: z.string().max(500).optional().default(''),
+  contact_form_email_to: z.string().max(300).optional().default(''),
+  // SEO for business site sections
+  portfolio_seo_title: z.string().max(120).optional().default(''),
+  portfolio_seo_description: z.string().max(300).optional().default(''),
+  blog_seo_title: z.string().max(120).optional().default(''),
+  blog_seo_description: z.string().max(300).optional().default(''),
 });

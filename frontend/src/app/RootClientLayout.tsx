@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'motion/react';
 import { ToastProvider } from '../context/ToastContext';
 import { ThemeProvider } from '../context/ThemeContext';
+import { QueryProvider } from '../context/QueryProvider';
 import ErrorBoundary from '../components/ErrorBoundary';
 
 function PageTransition({ children }: { children: React.ReactNode }) {
@@ -44,12 +45,14 @@ function ServiceWorkerRegistrar() {
 export default function RootClientLayout({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider>
-      <ServiceWorkerRegistrar />
-      <ToastProvider>
-        <ErrorBoundary>
-          <PageTransition>{children}</PageTransition>
-        </ErrorBoundary>
-      </ToastProvider>
+      <QueryProvider>
+        <ServiceWorkerRegistrar />
+        <ToastProvider>
+          <ErrorBoundary>
+            <PageTransition>{children}</PageTransition>
+          </ErrorBoundary>
+        </ToastProvider>
+      </QueryProvider>
     </ThemeProvider>
   );
 }
