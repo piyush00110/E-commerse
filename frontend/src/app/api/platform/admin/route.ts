@@ -9,7 +9,7 @@ import { jsonError, needAdmin, parseBody } from '../_lib';
 export const runtime = 'nodejs'; export const dynamic = 'force-dynamic';
 type Q =
   | 'overview' | 'users' | 'orders' | 'audit' | 'domains' | 'settings'
-  | 'plans' | 'addons' | 'coupons' | 'reserved-slugs' | 'cache';
+  | 'plans' | 'addons' | 'coupons' | 'reserved-slugs' | 'cache' | 'invites';
 
 /** Secret settings are stored in the admin-only `platform_secrets` table because
  *  `site_settings` is world-readable for public storefront theming. */
@@ -91,6 +91,11 @@ export async function GET(req: NextRequest) {
     const { data, error } = await admin.from('coupons').select('*').order('created_at', { ascending: false });
     if (error) return jsonError(error.message, 500);
     return NextResponse.json({ coupons: data || [] });
+  }
+  if (q === 'invites') {
+    const { data, error } = await admin.from('platform_invites').select('*').order('created_at', { ascending: false }).limit(100);
+    if (error) return jsonError(error.message, 500);
+    return NextResponse.json({ invites: data || [] });
   }
   if (q === 'reserved-slugs') {
     const { data, error } = await admin.from('reserved_slugs').select('*').order('slug');
@@ -277,6 +282,18 @@ export async function POST(req: NextRequest) {
     if (error) return jsonError(error.message.includes('duplicate') || error.code === '23505' ? 'Slug is already reserved' : error.message, 409);
     await audit(admin, actor, 'reserved_slug.created', data.id, { slug });
     return NextResponse.json({ slug: data }, { status: 201 });
+  }
+  if (q === 'invites') {
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
+    const role = String(body.role || 'user');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return jsonError('Enter a valid email address');
+    if (!['user', 'admin', 'super_admin'].includes(role)) return jsonError('Invalid role');
+    const { data: existingUser } = await admin.from('users').select('id').ilike('email', email).maybeSingle();
+    if (existingUser) return jsonError('A user with this email already exists', 409);
+    const { data, error } = await admin.from('platform_invites').insert({ email, role, created_by: actor }).select('*').single();
+    if (error) return jsonError(error.message, 500);
+    await audit(admin, actor, 'invite.created', data.id, { email, role });
+    return NextResponse.json({ invite: data }, { status: 201 });
   }
   if (q === 'cache') {
     await Promise.all([cacheDel('plans:active:v1')]);
@@ -476,6 +493,13 @@ export async function DELETE(req: NextRequest) {
     const { error } = await admin.from('coupons').delete().eq('id', id);
     if (error) return jsonError(error.message, 409);
     await audit(admin, actor, 'coupon.deleted', id);
+    return NextResponse.json({ ok: true });
+  }
+  if (q === 'invites') {
+    if (!id) return jsonError('id required');
+    const { error } = await admin.from('platform_invites').delete().eq('id', id);
+    if (error) return jsonError(error.message, 409);
+    await audit(admin, actor, 'invite.revoked', id);
     return NextResponse.json({ ok: true });
   }
   if (q === 'reserved-slugs') {

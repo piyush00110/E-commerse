@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-import { platformJson, platformFetch } from '@/lib/platform/data';
+import { platformJson } from '@/lib/platform/data';
 import { Skeletons, StatusBadge } from '@/components/platform/ui';
 import { 
   Save, Edit, Globe, Shield, CreditCard, Mail, 
@@ -39,6 +39,11 @@ interface StoreSettings {
   services: string;
   cta_label: string;
   cta_url: string;
+  // Integrations
+  integration_payment_notes: string;
+  integration_email_from: string;
+  integration_shipping_origin: string;
+  integration_analytics_id: string;
 }
 
 const TIMEZONES = [
@@ -75,10 +80,15 @@ export default function DashboardSettings() {
     services: '',
     cta_label: '',
     cta_url: '',
+    integration_payment_notes: '',
+    integration_email_from: '',
+    integration_shipping_origin: '',
+    integration_analytics_id: '',
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [integrationModal, setIntegrationModal] = useState<'payments' | 'email' | 'shipping' | 'analytics' | null>(null);
   const [activeTab, setActiveTab] = useState<'general' | 'business' | 'contact' | 'seo' | 'maintenance' | 'integrations'>('general');
 
   useEffect(() => {
@@ -105,24 +115,27 @@ export default function DashboardSettings() {
     setDirty(true);
   };
 
-  const handleSave = async () => {
+  const handleSave = async (): Promise<boolean> => {
+    if (!settings.store_name.trim()) {
+      showToast('Store name is required', 'error');
+      return false;
+    }
+    if (!/^#[0-9a-fA-F]{6}$/.test(settings.theme_color)) {
+      showToast('Theme color must be a 6-digit hex value like #141414', 'error');
+      return false;
+    }
     setSaving(true);
     try {
-      const domain = (await platformJson<any>('/api/platform/me')).domains?.[0];
-      if (domain) {
-        await platformFetch('/api/platform/admin?q=domains', {
-          method: 'PATCH',
-          body: JSON.stringify({ 
-            id: domain.id, 
-            action: 'update_settings',
-            settings: settings 
-          }),
-        });
-      }
+      await platformJson('/api/platform/domains', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'theme', settings }),
+      });
       showToast('Settings saved', 'success');
       setDirty(false);
+      return true;
     } catch (e: any) {
       showToast(e.message, 'error');
+      return false;
     } finally {
       setSaving(false);
     }
@@ -465,7 +478,9 @@ export default function DashboardSettings() {
                       <p>Configure Razorpay, Stripe, and other payment providers</p>
                     </div>
                   </div>
-                  <button className="btn btn-secondary">Configure</button>
+                  <button type="button" className="btn btn-secondary" onClick={() => setIntegrationModal('payments')}>
+                    {settings.integration_payment_notes ? 'Edit' : 'Configure'}
+                  </button>
                 </div>
                 
                 <div className="integration-card">
@@ -476,7 +491,9 @@ export default function DashboardSettings() {
                       <p>SMTP configuration for transactional emails</p>
                     </div>
                   </div>
-                  <button className="btn btn-secondary">Configure</button>
+                  <button type="button" className="btn btn-secondary" onClick={() => setIntegrationModal('email')}>
+                    {settings.integration_email_from ? 'Edit' : 'Configure'}
+                  </button>
                 </div>
                 
                 <div className="integration-card">
@@ -487,7 +504,9 @@ export default function DashboardSettings() {
                       <p>Connect with shipping carriers for real-time rates</p>
                     </div>
                   </div>
-                  <button className="btn btn-secondary">Configure</button>
+                  <button type="button" className="btn btn-secondary" onClick={() => setIntegrationModal('shipping')}>
+                    {settings.integration_shipping_origin ? 'Edit' : 'Configure'}
+                  </button>
                 </div>
                 
                 <div className="integration-card">
@@ -498,13 +517,91 @@ export default function DashboardSettings() {
                       <p>Google Analytics, Facebook Pixel, and more</p>
                     </div>
                   </div>
-                  <button className="btn btn-secondary">Configure</button>
+                  <button type="button" className="btn btn-secondary" onClick={() => setIntegrationModal('analytics')}>
+                    {settings.integration_analytics_id ? 'Edit' : 'Configure'}
+                  </button>
                 </div>
               </div>
             </div>
           )}
         </main>
       </div>
+
+      {integrationModal && (
+        <div className="modal-overlay" onClick={() => setIntegrationModal(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>
+                {integrationModal === 'payments' ? 'Payment Gateways' :
+                 integrationModal === 'email' ? 'Email Service' :
+                 integrationModal === 'shipping' ? 'Shipping Providers' : 'Analytics'}
+              </h2>
+              <button type="button" className="modal-close" onClick={() => setIntegrationModal(null)}>×</button>
+            </div>
+            <div className="modal-form">
+              {integrationModal === 'payments' && (
+                <div className="form-group full-width">
+                  <label>Payment gateway notes / merchant ID</label>
+                  <textarea
+                    rows={3}
+                    value={settings.integration_payment_notes}
+                    onChange={(e) => handleChange('integration_payment_notes', e.target.value)}
+                    placeholder="e.g. Razorpay merchant account, UPI enabled"
+                  />
+                  <p className="form-hint">API keys are managed securely by the platform owner in Super Admin → Platform Settings.</p>
+                </div>
+              )}
+              {integrationModal === 'email' && (
+                <div className="form-group full-width">
+                  <label>Sender email address</label>
+                  <input
+                    type="email"
+                    value={settings.integration_email_from}
+                    onChange={(e) => handleChange('integration_email_from', e.target.value)}
+                    placeholder="orders@yourstore.com"
+                  />
+                  <p className="form-hint">Used as the From address for order and customer emails.</p>
+                </div>
+              )}
+              {integrationModal === 'shipping' && (
+                <div className="form-group full-width">
+                  <label>Shipping origin / carrier account</label>
+                  <input
+                    type="text"
+                    value={settings.integration_shipping_origin}
+                    onChange={(e) => handleChange('integration_shipping_origin', e.target.value)}
+                    placeholder="Warehouse city, carrier account ID"
+                  />
+                  <p className="form-hint">Shown on shipping labels and used to estimate delivery times.</p>
+                </div>
+              )}
+              {integrationModal === 'analytics' && (
+                <div className="form-group full-width">
+                  <label>Analytics / Pixel ID</label>
+                  <input
+                    type="text"
+                    value={settings.integration_analytics_id}
+                    onChange={(e) => handleChange('integration_analytics_id', e.target.value)}
+                    placeholder="G-XXXXXXX or FB pixel ID"
+                  />
+                  <p className="form-hint">Injected on your storefront to track visits and conversions.</p>
+                </div>
+              )}
+              <div className="form-actions">
+                <button type="button" className="btn btn-secondary" onClick={() => setIntegrationModal(null)}>Cancel</button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={saving}
+                  onClick={async () => { if (await handleSave()) setIntegrationModal(null); }}
+                >
+                  <Save size={16} /> {saving ? 'Saving...' : 'Save Integration'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

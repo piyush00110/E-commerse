@@ -1,11 +1,10 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-import { platformJson, platformFetch } from '@/lib/platform/data';
+import { platformJson } from '@/lib/platform/data';
 import { Skeletons, StatusBadge } from '@/components/platform/ui';
 import { formatMoney } from '@/lib/platform/constants';
-import { Search, Filter, MoreVertical, Eye, Mail, Download, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Search, MoreVertical, Eye, Mail, ChevronLeft, ChevronRight, RefreshCw, Download } from 'lucide-react';
 
 interface Customer {
   _id: string;
@@ -34,6 +33,7 @@ interface Customer {
 export default function DashboardCustomers() {
   const { showToast } = useToast();
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [allCustomers, setAllCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive' | 'blocked'>('all');
@@ -48,22 +48,46 @@ export default function DashboardCustomers() {
   const fetchCustomers = async () => {
     setLoading(true);
     try {
-      // In real app, this would be a dedicated API endpoint
-      const response = await platformJson<any>('/api/platform/admin?q=users&search=' + search);
-      // Mock customer data for demo
-      setCustomers(response.users?.map((u: any) => ({
-        ...u,
-        orderCount: Math.floor(Math.random() * 20),
-        totalSpent: Math.floor(Math.random() * 50000),
-        status: 'active',
-        addresses: [],
-      })) || []);
-      setTotalPages(1);
+      const response = await platformJson<{ customers: Customer[] }>('/api/platform/customers');
+      setAllCustomers(response.customers || []);
     } catch (e: any) {
       showToast(e.message, 'error');
     } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    const q = search.trim().toLowerCase();
+    const filtered = allCustomers.filter((c) => {
+      const matchesSearch = !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || (c.phone || '').includes(q);
+      const matchesStatus = statusFilter === 'all' || c.status === statusFilter;
+      return matchesSearch && matchesStatus;
+    });
+    const perPage = 20;
+    const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+    const page = Math.min(currentPage, pages);
+    if (page !== currentPage) { setCurrentPage(page); return; }
+    setTotalPages(pages);
+    setCustomers(filtered.slice((page - 1) * perPage, page * perPage));
+  }, [allCustomers, search, statusFilter, currentPage]);
+
+  const exportCsv = () => {
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      ['Name', 'Email', 'Phone', 'Orders', 'Total Spent', 'Status', 'Joined'].map(esc).join(','),
+      ...allCustomers.map((c) => [c.name, c.email, c.phone || '', c.orderCount, c.totalSpent, c.status, c.createdAt].map(esc).join(',')),
+    ];
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `customers-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Customers exported as CSV', 'success');
   };
 
   if (loading) return <Skeletons rows={5} />;
@@ -75,23 +99,31 @@ export default function DashboardCustomers() {
           <h1>Customers</h1>
           <p>Manage your customer base</p>
         </div>
+        <div className="header-actions">
+          <button type="button" className="btn btn-secondary" onClick={fetchCustomers}>
+            <RefreshCw size={18} /> Refresh
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={exportCsv} disabled={!allCustomers.length}>
+            <Download size={18} /> Export CSV
+          </button>
+        </div>
       </div>
 
       <div className="stats-row">
         <div className="stat-mini">
-          <span className="stat-value">{customers.filter(c => c.status === 'active').length}</span>
+          <span className="stat-value">{allCustomers.filter(c => c.status === 'active').length}</span>
           <span className="stat-label">Active</span>
         </div>
         <div className="stat-mini">
-          <span className="stat-value">{customers.length}</span>
+          <span className="stat-value">{allCustomers.length}</span>
           <span className="stat-label">Total Customers</span>
         </div>
         <div className="stat-mini">
-          <span className="stat-value">{formatMoney(customers.reduce((sum, c) => sum + c.totalSpent, 0))}</span>
+          <span className="stat-value">{formatMoney(allCustomers.reduce((sum, c) => sum + c.totalSpent, 0))}</span>
           <span className="stat-label">Lifetime Value</span>
         </div>
         <div className="stat-mini">
-          <span className="stat-value">{customers.reduce((sum, c) => sum + c.orderCount, 0)}</span>
+          <span className="stat-value">{allCustomers.reduce((sum, c) => sum + c.orderCount, 0)}</span>
           <span className="stat-label">Total Orders</span>
         </div>
       </div>
@@ -152,9 +184,9 @@ export default function DashboardCustomers() {
                       <button onClick={() => setSelectedCustomer(customer)} className="dropdown-item">
                         <Eye size={14} /> View Details
                       </button>
-                      <button className="dropdown-item">
+                      <a className="dropdown-item" href={`mailto:${customer.email}?subject=${encodeURIComponent('Regarding your order')}`}>
                         <Mail size={14} /> Send Email
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </td>

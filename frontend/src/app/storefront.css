@@ -704,6 +704,7 @@ input.error, select.error, textarea.error {
 }
 
 .action-dropdown {
+  display: none;
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
@@ -715,6 +716,29 @@ input.error, select.error, textarea.error {
   padding: 8px 0;
   z-index: 100;
   animation: fadeIn 0.15s ease;
+}
+
+/* Open on click (focus-within) or hover; closes when focus leaves or pointer exits. */
+.action-menu:hover .action-dropdown,
+.action-menu:focus-within .action-dropdown {
+  display: block;
+}
+
+.action-dropdown a.dropdown-item {
+  text-decoration: none;
+}
+
+/* Open upward for the last row so menus are never clipped by the table scroll box. */
+tr:last-child .action-dropdown {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+/* Give row menus room to overflow on desktop where tables fit their container. */
+@media (min-width: 1025px) {
+  .table-container {
+    overflow: visible;
+  }
 }
 
 .dropdown-item {

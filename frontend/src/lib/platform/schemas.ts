@@ -137,4 +137,22 @@ export const themeSchema = z.object({
   portfolio_seo_description: z.string().max(300).optional().default(''),
   blog_seo_title: z.string().max(120).optional().default(''),
   blog_seo_description: z.string().max(300).optional().default(''),
+
+  // Store settings + advanced theme editor fields
+  timezone: z.string().max(80).optional().default('Asia/Kolkata'),
+  currency: z.enum(['INR', 'USD', 'EUR', 'GBP']).optional().default('INR'),
+  maintenance_mode: z.boolean().optional().default(false),
+  maintenance_message: z.string().max(1000).optional().default(''),
+  font_heading: z.string().max(60).optional().default('inter'),
+  font_body: z.string().max(60).optional().default('system'),
+  border_radius: z.string().max(20).optional().default('8px'),
+  button_style: z.string().max(20).optional().default('filled'),
+  dark_mode: z.boolean().optional().default(false),
+  custom_css: z.string().max(50000).optional().default(''),
+
+  // Store integration configuration notes/ids (saved with the store settings)
+  integration_payment_notes: z.string().max(1000).optional().default(''),
+  integration_email_from: z.string().max(300).optional().default(''),
+  integration_shipping_origin: z.string().max(300).optional().default(''),
+  integration_analytics_id: z.string().max(200).optional().default(''),
 });

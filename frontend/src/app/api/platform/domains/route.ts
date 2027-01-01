@@ -21,10 +21,11 @@ export async function POST(req: NextRequest) {
   const a = needAdmin(req, gate.caller); if ('error' in a) return a.error;
   const admin = a.admin; const uid = gate.caller!.userId;
   const body = await parseBody(req) as Record<string, unknown>;
-  const action = String(body.action || '');
+  // Accept shorthand payloads ({ subdomain_slug } / { custom_domain }) as well as explicit action.
+  const action = String(body.action || (body.subdomain_slug ? 'subdomain' : body.custom_domain ? 'custom_domain' : ''));
 
   if (action === 'subdomain') {
-    const parsed = slugSchema.safeParse({ slug: String(body.slug || '').toLowerCase() });
+    const parsed = slugSchema.safeParse({ slug: String(body.slug || body.subdomain_slug || '').toLowerCase() });
     if (!parsed.success) return jsonError(parsed.error.issues[0]?.message || 'Invalid slug');
     const slug = parsed.data.slug;
     const err = slugError(slug); if (err) return jsonError(err);
@@ -59,6 +60,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ domain: row, dns_instructions: instructions(domain, token) }, { status: 201 });
   }
 
+  if (action === 'set_primary') {
+    const id = String(body.domain_id || body.id || '');
+    if (!id) return jsonError('domain_id required');
+    const { data: row } = await admin.from('domains').select('*').eq('id', id).eq('user_id', uid).maybeSingle();
+    if (!row) return jsonError('Domain not found', 404);
+    await admin.from('domains').update({ is_primary: false }).eq('user_id', uid);
+    const { data: updated } = await admin.from('domains').update({ is_primary: true }).eq('id', id).select('*').single();
+    await audit(admin, uid, 'domain.primary_set', id, { domain: row.custom_domain || row.subdomain_slug });
+    return NextResponse.json({ domain: updated });
+  }
+
   if (action === 'verify') {
     const id = String(body.domain_id || '');
     const { data: row } = await admin.from('domains').select('*').eq('id', id).eq('user_id', uid).maybeSingle();
@@ -72,13 +84,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ domain: updated, verified: ok });
   }
 
-  if (action === 'theme') {
+  if (action === 'theme' || action === 'update_settings') {
     const parsed = themeSchema.safeParse(body.settings || {});
-    if (!parsed.success) return jsonError(parsed.error.issues.map((i) => i.message).join('; '));
+    if (!parsed.success) {
+      const msg = parsed.error.issues.map((i) => `${i.path.join('.') || 'settings'}: ${i.message}`).join('; ');
+      return jsonError(msg);
+    }
     const { data: row } = await admin.from('domains').select('*').eq('user_id', uid).order('is_primary', { ascending: false }).limit(1).maybeSingle();
     if (!row) return jsonError('Claim a subdomain first, then style your store.', 400);
     const settings = { ...(row.settings_json || {}), ...parsed.data };
-    const { data: updated } = await admin.from('domains').update({ settings_json: settings }).eq('id', row.id).select('*').single();
+    const { data: updated, error: updateError } = await admin.from('domains').update({ settings_json: settings }).eq('id', row.id).select('*').single();
+    if (updateError) return jsonError(updateError.message, 500);
+    await audit(admin, uid, 'domain.theme_updated', row.id, { store_name: parsed.data.store_name });
     return NextResponse.json({ domain: updated });
   }
   return jsonError('Unknown action');

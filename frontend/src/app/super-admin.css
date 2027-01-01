@@ -1878,6 +1878,149 @@
   color: var(--bg);
 }
 
+/* ---- Theme live-preview storefront mock ---- */
+.theme-preview-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--bg, #fff);
+  color: var(--text, #141414);
+  font-family: var(--font-body, inherit);
+}
+.preview-announcement {
+  padding: 8px 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.theme-preview-inner .preview-store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  background: var(--bg-card, #fff);
+}
+.preview-logo {
+  font-weight: 800;
+  font-size: 15px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preview-logo img {
+  max-height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+.preview-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+}
+.preview-nav span { white-space: nowrap; }
+.preview-hero {
+  padding: 36px 20px;
+  text-align: center;
+}
+.preview-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 4vw, 30px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.preview-hero p {
+  margin: 0 auto 18px;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary, #6b7280);
+  overflow-wrap: anywhere;
+}
+.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: default;
+  max-width: 100%;
+}
+.preview-btn.small { padding: 8px 14px; font-size: 11px; width: 100%; }
+.preview-btn.outlined { background: transparent !important; }
+.preview-btn.ghost { border-color: transparent !important; background: transparent !important; }
+.preview-products {
+  padding: 22px 18px;
+}
+.preview-products h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.preview-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+.preview-product-card {
+  border: 1px solid var(--border, #e5e7eb);
+  background: var(--bg-card, #fff);
+  overflow: hidden;
+  min-width: 0;
+}
+.preview-product-image {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+.preview-product-info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.preview-product-info h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.preview-product-info p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary, #6b7280);
+  overflow-wrap: anywhere;
+}
+.preview-price {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.preview-footer {
+  margin-top: auto;
+  padding: 18px;
+  text-align: center;
+  border-top: 1px solid var(--border, #e5e7eb);
+  background: var(--bg-container, #f8fafc);
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+}
+.preview-footer p { margin: 4px 0; overflow-wrap: anywhere; }
+
 /* Store Admin Shell */
 .store-admin-shell {
   display: grid;

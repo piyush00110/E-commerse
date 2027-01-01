@@ -66,6 +66,7 @@ const STATUS_COLORS: Record<string, 'success' | 'warning' | 'danger' | 'info'> =
 export default function DashboardOrders() {
   const { showToast } = useToast();
   const [orders, setOrders] = useState<Order[]>([]);
+  const [allOrders, setAllOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | Order['status']>('all');
@@ -111,7 +112,8 @@ export default function DashboardOrders() {
       // Sort by newest first
       filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-      setTotalPages(Math.ceil(filtered.length / 20));
+      setAllOrders(filtered);
+      setTotalPages(Math.max(1, Math.ceil(filtered.length / 20)));
       setOrders(filtered.slice((currentPage - 1) * 20, currentPage * 20));
     } catch (e: any) {
       showToast(e.message, 'error');
@@ -152,6 +154,36 @@ export default function DashboardOrders() {
     return null;
   };
 
+  const exportOrders = () => {
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      ['Order ID', 'Date', 'Customer', 'Email', 'Items', 'Total', 'Payment', 'Status'].map(esc).join(','),
+      ...allOrders.map((o) => {
+        const user = typeof o.user === 'object' && o.user ? o.user : null;
+        return [
+          o._id,
+          o.createdAt,
+          user?.name || '',
+          user?.email || '',
+          (o.items || []).map((i) => `${i.name} x${i.quantity}`).join('; '),
+          o.totalPrice,
+          o.paymentMethod,
+          o.status,
+        ].map(esc).join(',');
+      }),
+    ];
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Orders exported as CSV', 'success');
+  };
+
   if (loading) return <Skeletons rows={5} />;
 
   return (
@@ -162,9 +194,14 @@ export default function DashboardOrders() {
           <h1>Orders</h1>
           <p>Manage and fulfill customer orders</p>
         </div>
-        <button className="btn btn-secondary" onClick={fetchOrders} disabled={loading}>
-          <RefreshCw size={18} /> Refresh
-        </button>
+        <div className="header-actions">
+          <button type="button" className="btn btn-secondary" onClick={fetchOrders} disabled={loading}>
+            <RefreshCw size={18} /> Refresh
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={exportOrders} disabled={!allOrders.length}>
+            <Download size={18} /> Export CSV
+          </button>
+        </div>
       </div>
 
       {/* Stats */}

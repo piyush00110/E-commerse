@@ -1,4 +1,5 @@
 import '../platform.css';
+import '../super-admin.css';
 import { redirect } from 'next/navigation';
 import { ssrServerClient, requestDataClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
 import { SessionBridge } from '@/components/platform/SessionBridge';

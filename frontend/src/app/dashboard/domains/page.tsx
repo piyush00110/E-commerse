@@ -59,6 +59,11 @@ export default function DashboardDomains() {
     }
   };
 
+  const buildDnsRecords = (domain: Domain) => [
+    { type: 'CNAME', name: domain.custom_domain || '', value: `target.${rootHost()}`, status: domain.verification_status || 'pending' },
+    { type: 'TXT', name: `_pf-verify.${domain.custom_domain}`, value: domain.verification_token || '', status: domain.verification_status || 'pending' },
+  ];
+
   const handleAction = (type: 'add-subdomain' | 'add-custom' | 'verify' | 'delete' | 'dns-info', domain?: Domain) => {
     if (type === 'add-subdomain') {
       setFormData({ subdomain: '', custom_domain: '', type: 'subdomain' });
@@ -66,12 +71,11 @@ export default function DashboardDomains() {
     } else if (type === 'add-custom') {
       setFormData({ subdomain: '', custom_domain: '', type: 'custom' });
       setModalState({ type: 'add-custom', domain: null });
+    } else if (type === 'dns-info' && domain) {
+      setDnsRecords(buildDnsRecords(domain));
+      setModalState({ type: 'dns-info', domain });
     } else if (type === 'verify' && domain) {
-      // Fetch DNS records for custom domain
-      setDnsRecords([
-        { type: 'CNAME', name: domain.custom_domain || '', value: rootHost(), status: 'pending' },
-        { type: 'TXT', name: `_verify.${domain.custom_domain}`, value: domain.verification_token || '', status: 'pending' },
-      ]);
+      setDnsRecords(buildDnsRecords(domain));
       setModalState({ type: 'dns-info', domain });
     } else if (type === 'delete' && domain) {
       setModalState({ type: 'delete', domain });
@@ -80,25 +84,27 @@ export default function DashboardDomains() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const { type, domain } = modalState;
+    const { type } = modalState;
 
     try {
       if (type === 'add-subdomain' && formData.subdomain) {
         const check = await checkSlug(formData.subdomain);
         if (!check.available) throw new Error(check.error || 'Subdomain not available');
-        
-        await platformFetch('/api/platform/domains', {
+
+        await platformJson('/api/platform/domains', {
           method: 'POST',
-          body: JSON.stringify({ subdomain_slug: formData.subdomain }),
+          body: JSON.stringify({ action: 'subdomain', slug: formData.subdomain }),
         });
         showToast('Subdomain claimed!', 'success');
       } else if (type === 'add-custom' && formData.custom_domain) {
-        await platformFetch('/api/platform/domains', {
+        const result = await platformJson<{ domain: Domain; dns_instructions?: any }>('/api/platform/domains', {
           method: 'POST',
-          body: JSON.stringify({ custom_domain: formData.custom_domain }),
+          body: JSON.stringify({ action: 'custom_domain', custom_domain: formData.custom_domain }),
         });
         showToast('Custom domain added! Verification required.', 'success');
-        setModalState({ type: 'dns-info', domain: { ...domain!, custom_domain: formData.custom_domain, verification_token: 'verify-token' } as Domain });
+        setDnsRecords(buildDnsRecords(result.domain));
+        setModalState({ type: 'dns-info', domain: result.domain });
+        fetchDomains();
         return;
       }
       fetchDomains();
@@ -112,13 +118,26 @@ export default function DashboardDomains() {
     const { domain } = modalState;
     if (!domain) return;
     try {
-      await platformFetch('/api/platform/admin?q=domains', {
-        method: 'PATCH',
-        body: JSON.stringify({ id: domain.id, action: 'approve' }),
+      const result = await platformJson<{ domain: Domain; verified: boolean }>('/api/platform/domains', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'verify', domain_id: domain.id }),
       });
-      showToast('Domain verified!', 'success');
+      showToast(result.verified ? 'Domain verified!' : 'DNS not verified yet. Check your records and try again.', result.verified ? 'success' : 'error');
       fetchDomains();
-      setModalState({ type: null, domain: null });
+      if (result.verified) setModalState({ type: null, domain: null });
+    } catch (e: any) {
+      showToast(e.message, 'error');
+    }
+  };
+
+  const handleSetPrimary = async (domain: Domain) => {
+    try {
+      await platformJson('/api/platform/domains', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'set_primary', domain_id: domain.id }),
+      });
+      showToast('Primary domain updated', 'success');
+      fetchDomains();
     } catch (e: any) {
       showToast(e.message, 'error');
     }
@@ -270,7 +289,7 @@ export default function DashboardDomains() {
                             </a>
                           )}
                           {domain.is_primary ? null : (
-                            <button className="dropdown-item" disabled>
+                            <button onClick={() => handleSetPrimary(domain)} className="dropdown-item">
                               <Shield size={14} /> Set Primary
                             </button>
                           )}

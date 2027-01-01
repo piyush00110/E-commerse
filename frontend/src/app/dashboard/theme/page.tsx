@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-import { platformJson, platformFetch } from '@/lib/platform/data';
+import { platformJson } from '@/lib/platform/data';
 import { Skeletons, StatusBadge } from '@/components/platform/ui';
 import { 
   Save, Edit, Palette, Image, Eye, Copy, 
@@ -80,6 +80,7 @@ export default function DashboardTheme() {
   const [dirty, setDirty] = useState(false);
   const [activeTab, setActiveTab] = useState<'branding' | 'typography' | 'layout' | 'colors' | 'advanced'>('branding');
   const [previewMode, setPreviewMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [exportOpen, setExportOpen] = useState(false);
 
   useEffect(() => {
     fetchSettings();
@@ -120,19 +121,20 @@ export default function DashboardTheme() {
   };
 
   const handleSave = async () => {
+    if (!settings.store_name.trim()) {
+      showToast('Store name is required', 'error');
+      return;
+    }
+    if (!/^#[0-9a-fA-F]{6}$/.test(settings.theme_color)) {
+      showToast('Primary color must be a 6-digit hex value like #141414', 'error');
+      return;
+    }
     setSaving(true);
     try {
-      const domain = (await platformJson<any>('/api/platform/me')).domains?.[0];
-      if (domain) {
-        await platformFetch('/api/platform/admin?q=domains', {
-          method: 'PATCH',
-          body: JSON.stringify({ 
-            id: domain.id, 
-            action: 'update_settings',
-            settings: settings 
-          }),
-        });
-      }
+      await platformJson('/api/platform/domains', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'theme', settings }),
+      });
       showToast('Theme saved', 'success');
       setDirty(false);
     } catch (e: any) {
@@ -163,13 +165,36 @@ export default function DashboardTheme() {
     setDirty(true);
   };
 
-  const exportTheme = () => {
-    const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
+  const downloadFile = (content: string, filename: string, type: string) => {
+    const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `theme-${settings.store_name || 'store'}-${Date.now()}.json`;
+    a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const exportTheme = () => {
+    setExportOpen(false);
+    downloadFile(JSON.stringify(settings, null, 2), `theme-${settings.store_name || 'store'}.json`, 'application/json');
+    showToast('Theme exported as JSON', 'success');
+  };
+
+  const exportCSS = () => {
+    setExportOpen(false);
+    const css = `/* ${settings.store_name || 'Store'} theme tokens */
+:root {
+  --tenant-accent: ${settings.theme_color};
+  --font-heading: ${settings.font_heading === 'system' ? 'inherit' : `'${settings.font_heading}', sans-serif`};
+  --font-body: ${settings.font_body === 'system' ? 'inherit' : `'${settings.font_body}', sans-serif`};
+  --border-radius: ${settings.border_radius};
+}
+${settings.custom_css || ''}`;
+    downloadFile(css, `theme-${settings.store_name || 'store'}.css`, 'text/css');
+    showToast('Theme exported as CSS', 'success');
   };
 
   const tabs = [
@@ -191,25 +216,27 @@ export default function DashboardTheme() {
         </div>
         <div className="header-actions">
           <div className="preview-mode-toggle">
-            <button className={previewMode === 'desktop' ? 'active' : ''} onClick={() => setPreviewMode('desktop')} title="Desktop"><Layout size={16} /></button>
-            <button className={previewMode === 'tablet' ? 'active' : ''} onClick={() => setPreviewMode('tablet')} title="Tablet"><Layout size={16} /></button>
-            <button className={previewMode === 'mobile' ? 'active' : ''} onClick={() => setPreviewMode('mobile')} title="Mobile"><Layout size={16} /></button>
+            <button type="button" className={previewMode === 'desktop' ? 'active' : ''} onClick={() => setPreviewMode('desktop')} title="Desktop"><Layout size={16} /></button>
+            <button type="button" className={previewMode === 'tablet' ? 'active' : ''} onClick={() => setPreviewMode('tablet')} title="Tablet"><Layout size={16} /></button>
+            <button type="button" className={previewMode === 'mobile' ? 'active' : ''} onClick={() => setPreviewMode('mobile')} title="Mobile"><Layout size={16} /></button>
           </div>
           {dirty && (
-            <button className="btn btn-primary" onClick={handleSave} disabled={saving}>
+            <button type="button" className="btn btn-primary" onClick={handleSave} disabled={saving}>
               <Save size={18} /> {saving ? 'Saving...' : 'Save Changes'}
             </button>
           )}
           <div className="dropdown">
-            <button className="btn btn-secondary" onClick={() => {}}>
+            <button type="button" className="btn btn-secondary" onClick={() => setExportOpen(v => !v)} aria-expanded={exportOpen}>
               <Download size={18} /> Export
             </button>
-            <div className="dropdown-menu">
-              <button onClick={exportTheme}>Export as JSON</button>
-              <button>Export as CSS</button>
-            </div>
+            {exportOpen && (
+              <div className="dropdown-menu">
+                <button type="button" onClick={exportTheme}>Export as JSON</button>
+                <button type="button" onClick={exportCSS}>Export as CSS</button>
+              </div>
+            )}
           </div>
-          <button className="btn btn-secondary" onClick={resetToDefaults}>
+          <button type="button" className="btn btn-secondary" onClick={resetToDefaults}>
             <RotateCcw size={18} /> Reset
           </button>
         </div>
@@ -516,15 +543,15 @@ function ThemePreview({ settings }: { settings: ThemeSettings }) {
       )}
 
       {/* Header */}
-      <header className="preview-header">
+      <header className="preview-store-header">
         <div className="preview-logo">
           {settings.logo_url ? <img src={settings.logo_url} alt="" /> : <span className="logo-text">{settings.store_name || 'Your Store'}</span>}
         </div>
-        <nav className="preview-nav">
-          <a href="#">Shop</a>
-          <a href="#">Categories</a>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
+        <nav className="preview-nav" aria-label="Storefront preview navigation">
+          <span>Shop</span>
+          <span>Categories</span>
+          <span>About</span>
+          <span>Contact</span>
         </nav>
       </header>
 
@@ -538,6 +565,7 @@ function ThemePreview({ settings }: { settings: ThemeSettings }) {
             {settings.hero_subtitle || settings.tagline || 'Discover amazing products at great prices'}
           </p>
           <button 
+            type="button"
             className={`preview-btn ${settings.button_style}`} 
             style={{ borderRadius: settings.border_radius, background: settings.button_style === 'filled' ? accent : 'transparent', borderColor: settings.button_style !== 'ghost' ? accent : 'transparent', color: settings.button_style === 'filled' ? accentInk : accent }}
           >
@@ -558,6 +586,7 @@ function ThemePreview({ settings }: { settings: ThemeSettings }) {
                 <p style={{ fontFamily: settings.font_body === 'system' ? 'inherit' : `'${settings.font_body}', sans-serif` }}>Amazing product description</p>
                 <span className="preview-price" style={{ color: accent }}>₹{1999 + i * 500}</span>
                 <button 
+                  type="button"
                   className={`preview-btn ${settings.button_style} small`} 
                   style={{ borderRadius: settings.border_radius, background: settings.button_style === 'filled' ? accent : 'transparent', borderColor: settings.button_style !== 'ghost' ? accent : 'transparent', color: settings.button_style === 'filled' ? accentInk : accent }}
                 >

@@ -39,6 +39,10 @@ export default function SuperAdminUsers() {
     user: User | null;
   }>({ type: null, user: null });
   const [newRole, setNewRole] = useState<'user' | 'admin' | 'super_admin'>('user');
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteRole, setInviteRole] = useState<'user' | 'admin' | 'super_admin'>('user');
+  const [inviting, setInviting] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -155,6 +159,31 @@ export default function SuperAdminUsers() {
     }
   };
 
+  const submitInvite = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const email = inviteEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showToast('Enter a valid email address', 'error');
+      return;
+    }
+    setInviting(true);
+    try {
+      const result = await platformJson<{ invite: { token: string; email: string } }>('/api/platform/admin?q=invites', {
+        method: 'POST',
+        body: JSON.stringify({ email, role: inviteRole }),
+      });
+      showToast(`Invite created for ${result.invite.email}`, 'success');
+      try {
+        await navigator.clipboard.writeText(`${window.location.origin}/register?invite=${result.invite.token}&email=${encodeURIComponent(email)}`);
+      } catch { /* clipboard optional */ }
+      setInviteOpen(false);
+    } catch (err: any) {
+      showToast(err.message, 'error');
+    } finally {
+      setInviting(false);
+    }
+  };
+
   if (loading) return <Skeletons rows={5} />;
 
   return (
@@ -165,7 +194,7 @@ export default function SuperAdminUsers() {
           <h1>User Management</h1>
           <p>Search, manage, and monitor platform users</p>
         </div>
-        <button className="btn btn-primary" onClick={() => showToast('Invite user feature coming soon', 'info')}>
+        <button className="btn btn-primary" onClick={() => { setInviteEmail(''); setInviteRole('user'); setInviteOpen(true); }}>
           <UserPlus size={18} /> Invite User
         </button>
       </div>
@@ -374,6 +403,45 @@ export default function SuperAdminUsers() {
         onCancel={() => setModalState({ type: null, user: null })}
         onConfirm={confirmAction}
       />
+
+      {inviteOpen && (
+        <div className="modal-overlay" onClick={() => setInviteOpen(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Invite User</h2>
+              <button type="button" className="modal-close" onClick={() => setInviteOpen(false)} aria-label="Close">×</button>
+            </div>
+            <form className="modal-form" onSubmit={submitInvite}>
+              <div className="form-group full-width">
+                <label>Email address *</label>
+                <input
+                  type="email"
+                  value={inviteEmail}
+                  onChange={(e) => setInviteEmail(e.target.value)}
+                  placeholder="person@example.com"
+                  required
+                  autoFocus
+                />
+              </div>
+              <div className="form-group full-width">
+                <label>Role</label>
+                <select value={inviteRole} onChange={(e) => setInviteRole(e.target.value as typeof inviteRole)}>
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
+              <p className="form-hint">An invite link is created and copied to your clipboard. Share it with the user so they can register with this email.</p>
+              <div className="form-actions">
+                <button type="button" className="btn btn-secondary" onClick={() => setInviteOpen(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary" disabled={inviting}>
+                  <UserPlus size={16} /> {inviting ? 'Creating...' : 'Create Invite'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
