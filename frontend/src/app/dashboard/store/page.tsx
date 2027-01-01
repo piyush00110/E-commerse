@@ -152,7 +152,7 @@ export default function StoreSettingsPage() {
     } catch (e) { showToast(e instanceof Error ? e.message : 'Failed', 'error'); }
     finally { setSaving(false); }
   };
-  const f = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setSaved(false); setForm({ ...form, [k]: e.target.value }); };
+  const f = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => { setSaved(false); setForm({ ...form, [k]: e.target.value }); };
   const fJson = (k: keyof FormState) => (v: string) => { setSaved(false); setForm({ ...form, [k]: v }); };
   const openStore = () => { if (slug) window.open(tenantUrl(slug), '_blank', 'noopener'); };
   const openBusiness = () => { if (slug) window.open(businessSiteUrl(slug), '_blank', 'noopener'); };
@@ -438,7 +438,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Portfolio / Gallery</h4>
               <JsonArrayEditor
-                label="Projects" value={form.portfolio} onChange={f('portfolio')}
+                label="Projects" value={form.portfolio} onChange={fJson('portfolio')}
                 fields={[
                   { key: 'title', label: 'Title', placeholder: 'Brand Identity for Acme Co.', maxLength: 100 },
                   { key: 'category', label: 'Category', placeholder: 'Branding', maxLength: 40 },
@@ -454,7 +454,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Testimonials</h4>
               <JsonArrayEditor
-                label="Testimonials" value={form.testimonials} onChange={f('testimonials')}
+                label="Testimonials" value={form.testimonials} onChange={fJson('testimonials')}
                 fields={[
                   { key: 'name', label: 'Name', placeholder: 'Priya Sharma', maxLength: 80 },
                   { key: 'role', label: 'Role', placeholder: 'Founder', maxLength: 60 },
@@ -471,7 +471,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Team members</h4>
               <JsonArrayEditor
-                label="Team" value={form.team_members} onChange={f('team_members')}
+                label="Team" value={form.team_members} onChange={fJson('team_members')}
                 fields={[
                   { key: 'name', label: 'Name', placeholder: 'Arjun Patel', maxLength: 80 },
                   { key: 'role', label: 'Role', placeholder: 'Creative Director', maxLength: 60 },
@@ -488,7 +488,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>FAQ</h4>
               <JsonArrayEditor
-                label="FAQ items" value={form.faq} onChange={f('faq')}
+                label="FAQ items" value={form.faq} onChange={fJson('faq')}
                 fields={[
                   { key: 'question', label: 'Question', placeholder: 'What is your return policy?', maxLength: 200 },
                   { key: 'answer', label: 'Answer', type: 'textarea', placeholder: 'Our return policy allows...', maxLength: 1000 },
@@ -502,7 +502,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Pricing packages</h4>
               <JsonArrayEditor
-                label="Packages" value={form.pricing_packages} onChange={f('pricing_packages')}
+                label="Packages" value={form.pricing_packages} onChange={fJson('pricing_packages')}
                 fields={[
                   { key: 'name', label: 'Name', placeholder: 'Starter', maxLength: 60 },
                   { key: 'price', label: 'Price', type: 'number', placeholder: '4999', maxLength: 10 },
@@ -520,7 +520,7 @@ export default function StoreSettingsPage() {
             <div className="pf-card" style={{ display: 'grid', gap: 12 }}>
               <h4 style={{ margin: 0 }}>Blog / News posts</h4>
               <JsonArrayEditor
-                label="Posts" value={form.blog_posts} onChange={f('blog_posts')}
+                label="Posts" value={form.blog_posts} onChange={fJson('blog_posts')}
                 fields={[
                   { key: 'title', label: 'Title', placeholder: 'Our Summer Collection is Here', maxLength: 120 },
                   { key: 'slug', label: 'URL slug', placeholder: 'summer-collection-launch', maxLength: 100 },

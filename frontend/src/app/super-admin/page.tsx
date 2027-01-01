@@ -8,7 +8,8 @@ import { formatMoney } from '@/lib/platform/constants';
 import { 
   TrendingUp, TrendingDown, Users, Store, CreditCard, 
   ShoppingBag, DollarSign, Activity, ArrowUpRight, ArrowDownRight,
-  RefreshCw, Calendar, BarChart2
+  RefreshCw, Calendar, BarChart2,
+  Settings, FileText, Key, Database, Shield, Zap
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';

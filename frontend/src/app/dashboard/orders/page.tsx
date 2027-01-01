@@ -45,7 +45,7 @@ interface Order {
   updatedAt: string;
 }
 
-const STATUS_FLOW = ['pending', 'processing', 'packed', 'shipped', 'delivered', 'cancelled'];
+const STATUS_FLOW: Order['status'][] = ['pending', 'processing', 'packed', 'shipped', 'delivered', 'cancelled'];
 const STATUS_LABELS: Record<string, string> = {
   pending: 'Pending',
   processing: 'Processing',
@@ -84,7 +84,7 @@ export default function DashboardOrders() {
     setLoading(true);
     try {
       const response = await orderAPI.getAll();
-      let filtered = response.data.data;
+      let filtered: Order[] = (response.data.data || []) as Order[];
 
       if (search) {
         const searchLower = search.toLowerCase();

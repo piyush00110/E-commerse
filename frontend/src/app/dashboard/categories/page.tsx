@@ -5,7 +5,7 @@ import { categoryAPI } from '@/services/api';
 import { Skeletons, StatusBadge, ConfirmModal } from '@/components/platform/ui';
 import { 
   Plus, Search, MoreVertical, Edit, Trash2, 
-  ChevronDown, ChevronUp, Tag, ArrowUpDown,
+  ChevronDown, ChevronUp, ChevronRight, Tag, ArrowUpDown,
   ArrowRight, ArrowLeft, Indent, Outdent
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -43,7 +43,10 @@ export default function DashboardCategories() {
     try {
       const response = await categoryAPI.getAll();
       // Build hierarchy
-      const catMap = new Map(response.data.data.map((c: Category) => [c._id, { ...c, children: [] as Category[] }]));
+      const catMap = new Map<string, Category>();
+      for (const c of (response.data.data || []) as Category[]) {
+        catMap.set(c._id, { ...c, children: [] });
+      }
       const roots: Category[] = [];
       
       catMap.forEach(cat => {

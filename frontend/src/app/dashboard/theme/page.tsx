@@ -7,7 +7,7 @@ import {
   Save, Edit, Palette, Image, Eye, Copy, 
   ChevronDown, ChevronUp, Sun, Moon,
   Layout, Type, SlidersHorizontal, Brush,
-  Reset, Download, Upload
+  RotateCcw, Download, Upload
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -187,7 +187,7 @@ export default function DashboardTheme() {
       <div className="page-header">
         <div>
           <h1>Theme Editor</h1>
-          <p>Customize your store's appearance with live preview</p>
+          <p>Customize your store&apos;s appearance with live preview</p>
         </div>
         <div className="header-actions">
           <div className="preview-mode-toggle">
@@ -210,7 +210,7 @@ export default function DashboardTheme() {
             </div>
           </div>
           <button className="btn btn-secondary" onClick={resetToDefaults}>
-            <Reset size={18} /> Reset
+            <RotateCcw size={18} /> Reset
           </button>
         </div>
       </div>

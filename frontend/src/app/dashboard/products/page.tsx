@@ -91,7 +91,8 @@ export default function DashboardProducts() {
   const fetchCategories = async () => {
     try {
       const response = await productAPI.getAll({ limit: 100 });
-      const cats = [...new Map(response.data.data.map(p => [p.category, p.category])).values()];
+      const products = (response.data.data || []) as Product[];
+      const cats = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
       setCategories(cats.map(name => ({ _id: name, name, slug: name.toLowerCase().replace(/\s+/g, '-') })));
     } catch (e) {
       console.error('Failed to fetch categories:', e);
@@ -375,7 +376,7 @@ export default function DashboardProducts() {
                   </div>
                   <div className="thumbnails">
                     {modalState.product.images.map((img, i) => (
-                      <img key={i} src={img} alt={`${modalState.product.name} ${i + 1}`} />
+                      <img key={i} src={img} alt={`${modalState.product?.name ?? 'Product'} ${i + 1}`} />
                     ))}
                   </div>
                 </div>

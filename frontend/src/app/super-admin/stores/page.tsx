@@ -274,7 +274,7 @@ export default function SuperAdminStores() {
           'Delete Store'
         }
         body={
-          <p>Are you sure you want to {modalState.type?.toLowerCase()} <strong>{modalState.store?.settings_json?.store_name || modalState.store?.subdomain_slug}</strong>? This will affect the store's accessibility.</p>
+          <p>Are you sure you want to {modalState.type?.toLowerCase()} <strong>{modalState.store?.settings_json?.store_name || modalState.store?.subdomain_slug}</strong>? This will affect the store&apos;s accessibility.</p>
         }
         confirmLabel={
           modalState.type === 'approve' ? 'Approve' :

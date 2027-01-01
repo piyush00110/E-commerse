@@ -152,7 +152,7 @@ export default function DashboardDomains() {
       <div className="page-header">
         <div>
           <h1>Domains</h1>
-          <p>Manage your store's subdomain and custom domains</p>
+          <p>Manage your store&apos;s subdomain and custom domains</p>
         </div>
       </div>
 
@@ -310,7 +310,7 @@ export default function DashboardDomains() {
             <span className="step-number">3</span>
             <div>
               <h4>Verify</h4>
-              <p>Click "Verify Domain" after DNS propagates</p>
+              <p>Click &quot;Verify Domain&quot; after DNS propagates</p>
             </div>
           </div>
           <div className="step">
@@ -367,7 +367,7 @@ export default function DashboardDomains() {
                 </table>
               </div>
               <div className="dns-note">
-                <p><strong>Note:</strong> DNS changes can take up to 48 hours to propagate. After adding records, click "Verify Domain" below.</p>
+                <p><strong>Note:</strong> DNS changes can take up to 48 hours to propagate. After adding records, click &quot;Verify Domain&quot; below.</p>
               </div>
               <div className="form-actions">
                 <button className="btn btn-secondary" onClick={() => setModalState({ type: null, domain: null })}>Close</button>

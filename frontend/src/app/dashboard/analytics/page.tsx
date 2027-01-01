@@ -106,7 +106,7 @@ export default function DashboardAnalytics() {
       <div className="page-header">
         <div>
           <h1>Analytics</h1>
-          <p>Track your store's performance and growth</p>
+          <p>Track your store&apos;s performance and growth</p>
         </div>
         <div className="header-actions">
           <select value={timeRange} onChange={(e) => setTimeRange(e.target as any)} className="filter-select">

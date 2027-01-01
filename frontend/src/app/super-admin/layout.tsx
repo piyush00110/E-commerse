@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import { ssrServerClient, requestDataClient, isSuperAdminEmail } from '@/lib/platform/supabase-server';
 import { SessionBridge } from '@/components/platform/SessionBridge';
 import { SuperAdminShell } from '@/components/super-admin/SuperAdminShell';
-import './super-admin.css';
+import '../super-admin.css';
 
 export const dynamic = 'force-dynamic';
 

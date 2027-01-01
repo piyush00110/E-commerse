@@ -406,7 +406,7 @@ export default function SuperAdminPlans() {
                 </div>
                 <div className="form-group">
                   <label>Badge</label>
-                  <input type="text" value={formData.badge} onChange={(e) => handleInputChange('badge', e.target.value)} placeholder="e.g., Popular, Best Value" />
+                  <input type="text" value={formData.badge ?? ''} onChange={(e) => handleInputChange('badge', e.target.value)} placeholder="e.g., Popular, Best Value" />
                 </div>
                 <div className="form-group">
                   <label>Billing Cycle *</label>
@@ -429,7 +429,7 @@ export default function SuperAdminPlans() {
                 </div>
                 <div className="form-group">
                   <label>Compare at Price</label>
-                  <input type="number" step="0.01" value={formData.compare_at_price} onChange={(e) => handleInputChange('compare_at_price', parseFloat(e.target.value))} min="0" />
+                  <input type="number" step="0.01" value={formData.compare_at_price ?? ''} onChange={(e) => handleInputChange('compare_at_price', parseFloat(e.target.value))} min="0" />
                 </div>
                 <div className="form-group">
                   <label>Currency</label>
@@ -444,7 +444,7 @@ export default function SuperAdminPlans() {
                 </div>
                 <div className="form-group full-width">
                   <label>Description</label>
-                  <textarea value={formData.description} onChange={(e) => handleInputChange('description', e.target.value)} rows={3} />
+                  <textarea value={formData.description ?? ''} onChange={(e) => handleInputChange('description', e.target.value)} rows={3} />
                 </div>
               </div>
 
