@@ -14,14 +14,18 @@ import { stopImpersonation } from '@/lib/platform/data';
 
 const SUPER_ADMIN_NAV = [
   { href: '/super-admin', label: 'Overview', Icon: LayoutDashboard },
-  { href: '/super-admin/analytics', label: 'Analytics', Icon: BarChart2 },
+  { href: '/super-admin/plans', label: 'Plans & Add-ons', Icon: CreditCard },
   { href: '/super-admin/users', label: 'Users', Icon: Users },
   { href: '/super-admin/stores', label: 'Stores', Icon: Store },
-  { href: '/super-admin/plans', label: 'Plans & Add-ons', Icon: CreditCard },
   { href: '/super-admin/settings', label: 'Platform Settings', Icon: Settings },
   { href: '/super-admin/reserved-slugs', label: 'Reserved Slugs', Icon: Key },
   { href: '/super-admin/audit-logs', label: 'Audit Logs', Icon: FileText },
 ];
+
+function isActiveHref(href: string, pathname: string): boolean {
+  if (href === '/super-admin') return pathname === '/super-admin';
+  return pathname === href || pathname.startsWith(href + '/');
+}
 
 export function SuperAdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -41,7 +45,7 @@ export function SuperAdminShell({ children }: { children: React.ReactNode }) {
       <aside className="super-admin-sidebar">
         <div className="sidebar-header">
           <div className="sidebar-brand">
-            <span className="brand-icon">🛡</span>
+            <span className="brand-icon"><Shield size={20} /></span>
             <span className="brand-text">Super Admin</span>
           </div>
           <p className="sidebar-subtitle">Platform Control Panel</p>
@@ -52,8 +56,8 @@ export function SuperAdminShell({ children }: { children: React.ReactNode }) {
             <Link
               key={href}
               href={href}
-              className={`nav-item ${pathname === href || pathname.startsWith(href + '/') ? 'active' : ''}`}
-              aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}
+              className={`nav-item ${isActiveHref(href, pathname) ? 'active' : ''}`}
+              aria-current={isActiveHref(href, pathname) ? 'page' : undefined}
             >
               <Icon size={20} />
               <span>{label}</span>

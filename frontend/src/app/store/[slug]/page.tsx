@@ -134,6 +134,9 @@ export default async function TenantStorePage({ params }: { params: Promise<{ sl
         </Link>
         <nav className="ts-nav" aria-label="Store navigation">
           <a href="#products">Collection</a>
+          <a href="/products">All Products</a>
+          <a href="/cart">Cart</a>
+          <a href="/account">Account</a>
           <a href={businessUrl}>Our Story</a>
           <a href={platformOrigin}>Main store</a>
         </nav>
@@ -171,7 +174,7 @@ export default async function TenantStorePage({ params }: { params: Promise<{ sl
             const imgs = parseImages(p.images);
             const price = Number(p.price || 0);
             return (
-              <a key={p.id} href={`${platformOrigin}/products/${p.id}`} className="ts-card">
+              <a key={p.id} href={`/products/${p.id}`} className="ts-card">
                 <div className="ts-card-media">
                   {imgs[0] ? <img src={imgs[0]} alt={p.name} loading="lazy" /> : <div className="ts-monogram" style={{ fontSize: '2.4rem' }}>{p.name.charAt(0).toUpperCase()}</div>}
                 </div>

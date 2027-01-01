@@ -3,17 +3,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 /**
  * Multi-tenant host routing + route protection.
  *
- * - <slug>.<ROOT_DOMAIN>            -> rewrite to /store/<slug><path>
- * - <slug>.localhost:<port>         -> rewrite to /store/<slug><path>  (local dev)
- * - verified custom domain          -> rewrite to /store/<slug><path>  (looked up in
- *                                      `domains` via PostgREST when env is configured;
- *                                      falls through to apex handling otherwise)
- * - www.<ROOT_DOMAIN>               -> redirect to apex
- * - /admin, /dashboard              -> require a Supabase SSR auth cookie, else
- *                                      redirect to /login?redirect=<path>.
- *                                      Role checks (super_admin vs user) are
- *                                      enforced again server-side in layouts/APIs —
- *                                      middleware only proves a session exists.
+ * Architecture (3 panels):
+ *   - Main domain (apex)      -> plans/pricing only + platform panels (/super-admin, /dashboard, /login)
+ *   - <slug>.<ROOT_DOMAIN>    -> Panel 3: tenant shop storefront ("/" -> /store/<slug>)
+ *                                Panel 2: store admin dashboard (/dashboard, /dashboard/*)
+ *                                Login / API / shop sub-pages pass through on the same subdomain.
+ *   - verified custom domain  -> same as a tenant subdomain (looked up in `domains` via PostgREST)
+ *   - www.<ROOT_DOMAIN>       -> redirect to apex
  *
  * Reserved subdomains (admin, api, www, app, mail, ...) never rewrite to a tenant.
  */
@@ -48,13 +44,46 @@ function hasSessionCookie(req: NextRequest): boolean {
   return req.cookies.getAll().some((c) => /^sb-.*-auth-token$/.test(c.name) && c.value.length > 10);
 }
 
+function isProtectedPath(pathname: string): boolean {
+  return pathname === '/admin' || pathname.startsWith('/admin/')
+    || pathname === '/dashboard' || pathname.startsWith('/dashboard/')
+    || pathname === '/super-admin' || pathname.startsWith('/super-admin/');
+}
+
+/**
+ * Serve a tenant host (subdomain or verified custom domain):
+ * - "/"                 -> rewrite to the tenant shop storefront (/store/<slug>)
+ * - everything else     -> pass through on the same host so /dashboard (panel 2),
+ *                          /super-admin, /login, /api and shop sub-pages all work
+ *                          on the tenant's subdomain without changing the URL.
+ */
+function tenantResponse(req: NextRequest, slug: string, extraHeaders?: Record<string, string>) {
+  const { pathname } = req.nextUrl;
+  if (pathname === '/' || pathname === '') {
+    const url = req.nextUrl.clone();
+    url.pathname = `/store/${slug}`;
+    const res = NextResponse.rewrite(url);
+    res.headers.set('x-tenant-slug', slug);
+    if (extraHeaders) for (const [k, v] of Object.entries(extraHeaders)) res.headers.set(k, v);
+    return res;
+  }
+
+  const res = NextResponse.next();
+  res.headers.set('x-tenant-slug', slug);
+  if (extraHeaders) for (const [k, v] of Object.entries(extraHeaders)) res.headers.set(k, v);
+  if (isProtectedPath(pathname) && !hasSessionCookie(req)) {
+    res.headers.set('x-pf-auth', 'bridge-required');
+  }
+  return res;
+}
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const host = (req.headers.get('host') || '').toLowerCase();
   const hostname = host.split(':')[0];
   const root = rootDomain();
 
-  ///www -> apex
+  // www -> apex
   if (hostname === `www.${root}`) {
     const url = req.nextUrl.clone();
     url.hostname = root;
@@ -66,13 +95,9 @@ export async function middleware(req: NextRequest) {
   if (hostname !== root && hostname.endsWith(`.${root}`)) slug = hostname.slice(0, -(root.length + 1));
   else if (hostname.endsWith('.localhost') && hostname !== 'localhost') slug = hostname.slice(0, -'.localhost'.length);
 
-  if (slug && slug.includes('.')) slug = slug.split('.')[0]; // www.shop.root -> shop unreachable intentionally; take first label
+  if (slug && slug.includes('.')) slug = slug.split('.')[0];
   if (slug && !RESERVED.has(slug) && /^[a-z0-9-]+$/.test(slug)) {
-    const url = req.nextUrl.clone();
-    url.pathname = `/store/${slug}${pathname === '/' ? '' : pathname}`;
-    const res = NextResponse.rewrite(url);
-    res.headers.set('x-tenant-slug', slug);
-    return res;
+    return tenantResponse(req, slug);
   }
 
   // Custom domain (apex is root; anything else that is not a known platform host)
@@ -81,31 +106,19 @@ export async function middleware(req: NextRequest) {
   if (!isPlatformHost && hostname.includes('.') && !pathname.startsWith('/api') && !pathname.startsWith('/_next')) {
     const tenant = await resolveCustomDomain(hostname);
     if (tenant && !RESERVED.has(tenant)) {
-      const url = req.nextUrl.clone();
-      url.pathname = `/store/${tenant}${pathname === '/' ? '' : pathname}`;
-      const res = NextResponse.rewrite(url);
-      res.headers.set('x-tenant-slug', tenant);
-      res.headers.set('x-custom-domain', hostname);
-      return res;
+      return tenantResponse(req, tenant, { 'x-custom-domain': hostname });
     }
   }
 
-  // Protected areas: when an SSR session cookie exists we let the request
-  // through to the server layout (which enforces role). When it does not,
-  // the layout's SessionBridge either (a) upgrades the existing storefront
-  // localStorage session into SSR cookies via POST /api/platform/session
-  // (token verified server-side) or (b) redirects to /login. Every platform
-  // API route re-verifies the session + role server-side regardless.
-  const isProtected = pathname === '/admin' || pathname.startsWith('/admin/')
-    || pathname === '/dashboard' || pathname.startsWith('/dashboard/');
-  if (isProtected && !hasSessionCookie(req)) {
+  // Protected platform panels on the main host: SessionBridge upgrades the
+  // localStorage session into SSR cookies (or redirects to /login).
+  if (isProtectedPath(pathname) && !hasSessionCookie(req)) {
     const res = NextResponse.next();
     res.headers.set('x-pf-auth', 'bridge-required');
     return res;
   }
 
-  const res = NextResponse.next();
-  return res;
+  return NextResponse.next();
 }
 
 export const config = {
