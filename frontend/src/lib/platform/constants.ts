@@ -8,22 +8,31 @@ export const RESERVED_SLUGS = new Set([
   'undefined','onboarding','settings','account','profile','pricing','plans','subscribe',
 ]);
 
-export const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com';
+/** Production apex domain. Used when NEXT_PUBLIC_ROOT_DOMAIN is unset or still the template placeholder. */
+export const PLATFORM_DOMAIN = 'piyush2007.com';
+
+function configuredRootDomain(): string {
+  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim()
+    .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/:\d+$/, '').toLowerCase();
+  return configured && configured !== 'yourdomain.com' ? configured : '';
+}
+
+export const ROOT_DOMAIN = configuredRootDomain() || PLATFORM_DOMAIN;
 export const TENANT_HOST_REWRITE_PREFIX = '/store';
 
 /**
  * Host used to display / build tenant subdomains.
- * - Production: `NEXT_PUBLIC_ROOT_DOMAIN` (e.g. `mybrand.com` -> `<slug>.mybrand.com`)
+ * - Production: `NEXT_PUBLIC_ROOT_DOMAIN` (defaults to `piyush2007.com` -> `<slug>.piyush2007.com`)
  * - Local dev without a configured root: `<slug>.localhost:<port>` (the middleware
  *   already rewrites `*.localhost` to `/store/<slug>`).
  */
 export function rootHost(): string {
-  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const configured = configuredRootDomain();
   if (configured) return configured;
-  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname.endsWith('.localhost'))) {
     return `localhost${window.location.port ? `:${window.location.port}` : ''}`;
   }
-  return 'yourdomain.com';
+  return PLATFORM_DOMAIN;
 }
 
 /** `<slug>.<root>` address shown in dashboards and used for tenant links. */
@@ -40,10 +49,10 @@ export function tenantAddress(slug: string, root: string = rootHost()): string {
 export function tenantUrl(slug: string): string {
   const root = rootHost();
   if (typeof window === 'undefined') return `/store/${slug}`;
-  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim();
+  const configured = configuredRootDomain();
   // Local dev: `<slug>.localhost:<port>` resolves in modern browsers; also keep
   // the /store/<slug> route as a guaranteed fallback when wildcard localhost is blocked.
-  if (!configured && window.location.hostname === 'localhost') {
+  if (!configured && (window.location.hostname === 'localhost' || window.location.hostname.endsWith('.localhost'))) {
     return `${window.location.protocol}//${slug}.localhost${window.location.port ? `:${window.location.port}` : ''}`;
   }
   return `${window.location.protocol}//${tenantAddress(slug, root)}`;
@@ -54,8 +63,11 @@ export function tenantUrl(slug: string): string {
 export function businessSiteUrl(slug: string): string {
   if (!slug) return '/pricing';
   if (typeof window === 'undefined') return `/site/${slug}`;
-  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const configured = configuredRootDomain();
   if (configured) return `${window.location.protocol}//${configured}/site/${slug}`;
+  if (window.location.hostname !== 'localhost' && !window.location.hostname.endsWith('.localhost')) {
+    return `${window.location.protocol}//${PLATFORM_DOMAIN}/site/${slug}`;
+  }
   return `${window.location.origin}/site/${slug}`;
 }
 

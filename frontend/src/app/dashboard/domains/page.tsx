@@ -9,6 +9,7 @@ import {
   ExternalLink, Copy, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { rootHost } from '@/lib/platform/constants';
 
 interface Domain {
   id: string;
@@ -68,7 +69,7 @@ export default function DashboardDomains() {
     } else if (type === 'verify' && domain) {
       // Fetch DNS records for custom domain
       setDnsRecords([
-        { type: 'CNAME', name: domain.custom_domain || '', value: 'yourdomain.com', status: 'pending' },
+        { type: 'CNAME', name: domain.custom_domain || '', value: rootHost(), status: 'pending' },
         { type: 'TXT', name: `_verify.${domain.custom_domain}`, value: domain.verification_token || '', status: 'pending' },
       ]);
       setModalState({ type: 'dns-info', domain });
@@ -141,7 +142,7 @@ export default function DashboardDomains() {
     showToast('Copied to clipboard', 'success');
   };
 
-  const rootDomain = 'yourdomain.com';
+  const rootDomain = rootHost();
 
   if (loading) return <Skeletons rows={3} />;
 
@@ -303,7 +304,7 @@ export default function DashboardDomains() {
             <span className="step-number">2</span>
             <div>
               <h4>Configure DNS</h4>
-              <p>Add CNAME record pointing to yourdomain.com</p>
+              <p>Add CNAME record pointing to {rootDomain}</p>
             </div>
           </div>
           <div className="step">

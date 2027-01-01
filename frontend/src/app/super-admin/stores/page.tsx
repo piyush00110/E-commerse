@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
 import { platformJson, platformFetch } from '@/lib/platform/data';
 import { Skeletons, StatusBadge, ConfirmModal } from '@/components/platform/ui';
-import { formatMoney } from '@/lib/platform/constants';
+import { formatMoney, rootHost } from '@/lib/platform/constants';
 import { 
   Search, Filter, MoreVertical, Edit, Trash2, Globe, 
   Shield, Ban, Eye, Link as LinkIcon, ExternalLink, 
@@ -191,7 +191,7 @@ export default function SuperAdminStores() {
                   </div>
                 </td>
                 <td>
-                  <code>{store.subdomain_slug}.yourdomain.com</code>
+                  <code>{store.subdomain_slug}.{rootHost()}</code>
                 </td>
                 <td>
                   {store.custom_domain ? (
@@ -219,7 +219,7 @@ export default function SuperAdminStores() {
                       <button onClick={() => handleAction('impersonate', store)} className="dropdown-item">
                         <Eye size={14} /> Impersonate Store
                       </button>
-                      <button onClick={() => window.open(`https://${store.subdomain_slug}.yourdomain.com`, '_blank')} className="dropdown-item">
+                      <button onClick={() => window.open(`${window.location.protocol}//${store.subdomain_slug}.${rootHost()}`, '_blank')} className="dropdown-item">
                         <ExternalLink size={14} /> View Storefront
                       </button>
                       {store.custom_domain && (

@@ -82,7 +82,10 @@ const LoginPage: React.FC = () => {
     setAttemptsLeft(null);
 
     const formData = new FormData(event.currentTarget);
-    const email = String(formData.get('email') ?? '').trim().toLowerCase();
+    const rawIdentifier = String(formData.get('email') ?? '').trim().toLowerCase();
+    const email = rawIdentifier === 'piyush2007.com' || rawIdentifier === 'piyush2007' || rawIdentifier === 'admin' || rawIdentifier === 'superadmin'
+      ? 'admin@piyush2007.com'
+      : rawIdentifier;
     const password = String(formData.get('password') ?? '');
 
     if (!EMAIL_RE.test(email)) {

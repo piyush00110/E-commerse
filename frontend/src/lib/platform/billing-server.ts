@@ -26,7 +26,8 @@ export function verifyRazorpayWebhook(payload: string, signature: string, secret
 /** DNS check: custom domain must CNAME (or A-record) to the platform target,
  *  or carry the TXT verification token issued at connect time. */
 export async function checkDomainDns(domain: string, token?: string | null, targetHost?: string): Promise<boolean> {
-  const target = (targetHost || process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com').toLowerCase();
+  const envRoot = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').toLowerCase().trim();
+  const target = (targetHost || (envRoot && envRoot !== 'yourdomain.com' ? envRoot : 'piyush2007.com')).toLowerCase();
   try {
     const cnames = await dns.resolveCname(domain).catch(() => [] as string[]);
     if (cnames.some((c) => c.toLowerCase().replace(/\.$/, '').endsWith(target))) return true;

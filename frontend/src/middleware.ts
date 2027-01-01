@@ -22,7 +22,9 @@ const RESERVED = new Set([
 ]);
 
 function rootDomain(): string {
-  return (process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'yourdomain.com').toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+  const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '')
+    .toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].trim();
+  return configured && configured !== 'yourdomain.com' ? configured : 'piyush2007.com';
 }
 
 async function resolveCustomDomain(host: string): Promise<string | null> {

@@ -4,7 +4,7 @@ import type { Category, Product } from '../types';
 
 const db = supabase as any;
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://shopsmart.example.com';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://piyush2007.com').replace(/\/+$/, '');
 export const SITE_NAME = 'ShopSmart';
 export const SITE_DESCRIPTION =
   'Your one-stop shop for electronics, fashion, home goods and more.';

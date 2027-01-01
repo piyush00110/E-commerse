@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { rootHost } from './constants';
+import { PLATFORM_DOMAIN, rootHost } from './constants';
 
 /**
  * Returns the tenant root host on the client (e.g. `localhost:3000` in dev or
@@ -9,8 +9,9 @@ import { rootHost } from './constants';
  */
 export function useRootHost(): string {
   const [host, setHost] = useState<string>(() => {
-    const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-    return configured || 'yourdomain.com';
+    const configured = (process.env.NEXT_PUBLIC_ROOT_DOMAIN || '').trim()
+      .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/:\d+$/, '').toLowerCase();
+    return configured && configured !== 'yourdomain.com' ? configured : PLATFORM_DOMAIN;
   });
   useEffect(() => { setHost(rootHost()); }, []);
   return host;

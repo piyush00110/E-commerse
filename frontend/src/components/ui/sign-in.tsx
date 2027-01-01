@@ -90,8 +90,9 @@ export function SignInPage({
                 id="signin-email"
                 name="email"
                 className="signin-input"
-                type="email"
-                autoComplete="email"
+                type="text"
+                inputMode="email"
+                autoComplete="username"
                 maxLength={254}
                 placeholder="you@example.com"
                 required
