@@ -92,6 +92,13 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // Legacy /admin panel -> unified Super Admin console (single owner panel).
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/super-admin${pathname.slice('/admin'.length)}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   // Tenant subdomain: <slug>.<root> or <slug>.localhost
   let slug: string | null = null;
   if (hostname !== root && hostname.endsWith(`.${root}`)) slug = hostname.slice(0, -(root.length + 1));

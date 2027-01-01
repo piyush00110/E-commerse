@@ -70,13 +70,18 @@ export const verifyDomainSchema = z.object({ domain_id: z.string().uuid() });
 export const adminUserPatchSchema = z.object({
   user_id: z.string().min(1),
   status: z.enum(['active', 'suspended', 'banned']).optional(),
-  role: z.enum(['user', 'super_admin']).optional(),
+  role: z.enum(['user', 'admin', 'super_admin']).optional(),
   plan_id: z.string().optional().nullable(),
   extend_days: z.coerce.number().int().min(-3650).max(3650).optional(),
   custom_config_json: z.record(z.string(), z.any()).optional(),
 });
 
-export const siteSettingsSchema = z.record(z.string(), z.union([z.string(), z.boolean(), z.null()]));
+const settingScalar = z.union([z.string().max(8000), z.number(), z.boolean(), z.null()]);
+const settingValue = z.union([
+  settingScalar,
+  z.array(z.union([z.string().max(500), z.number(), z.boolean()])).max(200),
+]);
+export const siteSettingsSchema = z.record(z.string().min(1).max(80), settingValue);
 
 export const themeSchema = z.object({
   store_name: z.string().min(1).max(120),

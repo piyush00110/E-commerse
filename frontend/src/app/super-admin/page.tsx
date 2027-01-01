@@ -9,7 +9,8 @@ import {
   TrendingUp, TrendingDown, Users, Store, CreditCard, 
   ShoppingBag, DollarSign, Activity, ArrowUpRight, ArrowDownRight,
   RefreshCw, Calendar, BarChart2,
-  Settings, FileText, Key, Database, Shield, Zap
+  Settings, FileText, Key, Database, Shield, Zap,
+  Globe, Tag, ReceiptText
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
@@ -209,9 +210,21 @@ export default function SuperAdminOverview() {
               <Store size={24} />
               <span>Manage Stores</span>
             </Link>
+            <Link href="/super-admin/domains" className="action-btn">
+              <Globe size={24} />
+              <span>Domains</span>
+            </Link>
             <Link href="/super-admin/plans" className="action-btn">
               <CreditCard size={24} />
-              <span>Manage Plans</span>
+              <span>Plans &amp; Add-ons</span>
+            </Link>
+            <Link href="/super-admin/coupons" className="action-btn">
+              <Tag size={24} />
+              <span>Coupons</span>
+            </Link>
+            <Link href="/super-admin/orders" className="action-btn">
+              <ReceiptText size={24} />
+              <span>Orders</span>
             </Link>
             <Link href="/super-admin/settings" className="action-btn">
               <Settings size={24} />

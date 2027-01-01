@@ -53,6 +53,8 @@ export default function SuperAdminSettings() {
   const [saving, setSaving] = useState(false);
   const [activeSection, setActiveSection] = useState<'general' | 'payments' | 'email' | 'security' | 'cms' | 'advanced'>('general');
   const [dirty, setDirty] = useState(false);
+  const [secretsSet, setSecretsSet] = useState<Record<string, boolean>>({});
+  const [clearing, setClearing] = useState(false);
 
   useEffect(() => {
     fetchSettings();
@@ -63,6 +65,7 @@ export default function SuperAdminSettings() {
     try {
       const result = await platformJson<any>('/api/platform/admin?q=settings');
       setSettings(result.settings || {});
+      setSecretsSet(result.secrets_set || {});
     } catch (e: any) {
       showToast(e.message, 'error');
     } finally {
@@ -78,10 +81,12 @@ export default function SuperAdminSettings() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await platformFetch('/api/platform/admin?q=settings', {
+      const result = await platformJson<any>('/api/platform/admin?q=settings', {
         method: 'PATCH',
         body: JSON.stringify({ settings }),
       });
+      setSettings(result.settings || settings);
+      setSecretsSet(result.secrets_set || {});
       showToast('Settings saved successfully', 'success');
       setDirty(false);
     } catch (e: any) {
@@ -90,6 +95,21 @@ export default function SuperAdminSettings() {
       setSaving(false);
     }
   };
+
+  const clearCache = async () => {
+    setClearing(true);
+    try {
+      await platformJson('/api/platform/admin?q=cache', { method: 'POST', body: '{}' });
+      showToast('Platform cache cleared', 'success');
+    } catch (e: any) {
+      showToast(e.message, 'error');
+    } finally {
+      setClearing(false);
+    }
+  };
+
+  const secretPlaceholder = (key: string, fallback = '********') =>
+    secretsSet[key] ? 'Saved — leave blank to keep current value' : fallback;
 
   const sections = [
     { id: 'general', label: 'General', icon: Globe },
@@ -252,7 +272,8 @@ export default function SuperAdminSettings() {
                       type="password" 
                       value={settings.razorpay_key_secret || ''} 
                       onChange={(e) => handleChange('razorpay_key_secret', e.target.value)} 
-                      placeholder="********"
+                      placeholder={secretPlaceholder('razorpay_key_secret')}
+                      autoComplete="new-password"
                     />
                   </div>
                 </div>
@@ -276,7 +297,8 @@ export default function SuperAdminSettings() {
                       type="password" 
                       value={settings.stripe_secret_key || ''} 
                       onChange={(e) => handleChange('stripe_secret_key', e.target.value)} 
-                      placeholder="sk_test_..."
+                      placeholder={secretPlaceholder('stripe_secret_key', 'sk_test_...')}
+                      autoComplete="new-password"
                     />
                   </div>
                 </div>
@@ -287,25 +309,25 @@ export default function SuperAdminSettings() {
                 <div className="settings-grid">
                   <div className="form-group checkbox-group">
                     <label className="checkbox-label">
-                      <input type="checkbox" checked={true} disabled />
+                      <input type="checkbox" checked={settings.upi_enabled !== false} onChange={(e) => handleChange('upi_enabled', e.target.checked)} />
                       <span>UPI Payments (via Razorpay)</span>
                     </label>
                   </div>
                   <div className="form-group checkbox-group">
                     <label className="checkbox-label">
-                      <input type="checkbox" checked={true} disabled />
+                      <input type="checkbox" checked={settings.cod_enabled !== false} onChange={(e) => handleChange('cod_enabled', e.target.checked)} />
                       <span>Cash on Delivery (COD)</span>
                     </label>
                   </div>
                   <div className="form-group checkbox-group">
                     <label className="checkbox-label">
-                      <input type="checkbox" checked={false} disabled />
+                      <input type="checkbox" checked={!!settings.netbanking_enabled} onChange={(e) => handleChange('netbanking_enabled', e.target.checked)} />
                       <span>Net Banking</span>
                     </label>
                   </div>
                   <div className="form-group checkbox-group">
                     <label className="checkbox-label">
-                      <input type="checkbox" checked={false} disabled />
+                      <input type="checkbox" checked={!!settings.wallet_enabled} onChange={(e) => handleChange('wallet_enabled', e.target.checked)} />
                       <span>Wallet Payments</span>
                     </label>
                   </div>
@@ -350,7 +372,8 @@ export default function SuperAdminSettings() {
                     type="password" 
                     value={settings.smtp_pass || ''} 
                     onChange={(e) => handleChange('smtp_pass', e.target.value)} 
-                    placeholder="********"
+                    placeholder={secretPlaceholder('smtp_pass')}
+                    autoComplete="new-password"
                   />
                 </div>
                 <div className="form-group full-width">
@@ -365,8 +388,27 @@ export default function SuperAdminSettings() {
 
               <div className="settings-divider" />
 
-              <h3>Email Templates</h3>
-              <p className="text-muted">Email template management coming soon. Templates for: Welcome, Order Confirmation, Shipping Update, Password Reset, etc.</p>
+              <h3>Email Branding</h3>
+              <div className="settings-grid">
+                <div className="form-group">
+                  <label>From Name</label>
+                  <input
+                    type="text"
+                    value={settings.email_from_name || ''}
+                    onChange={(e) => handleChange('email_from_name', e.target.value)}
+                    placeholder="ShopSmart"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Email Footer Text</label>
+                  <input
+                    type="text"
+                    value={settings.email_footer_text || ''}
+                    onChange={(e) => handleChange('email_footer_text', e.target.value)}
+                    placeholder="© ShopSmart. All rights reserved."
+                  />
+                </div>
+              </div>
             </div>
           )}
 
@@ -443,7 +485,8 @@ export default function SuperAdminSettings() {
                     type="password" 
                     value={settings.recaptcha_secret_key || ''} 
                     onChange={(e) => handleChange('recaptcha_secret_key', e.target.value)} 
-                    placeholder="********"
+                    placeholder={secretPlaceholder('recaptcha_secret_key')}
+                    autoComplete="new-password"
                   />
                 </div>
               </div>
@@ -453,24 +496,65 @@ export default function SuperAdminSettings() {
           {/* CMS Settings */}
           {activeSection === 'cms' && (
             <div className="settings-section">
-              <h2>CMS & Banners</h2>
-              <p className="text-muted">Content management for homepage banners, announcements, coupons, and promotional content.</p>
-              
-              <div className="cms-tabs">
-                <button className="cms-tab active">Hero Banners</button>
-                <button className="cms-tab">Announcements</button>
-                <button className="cms-tab">Coupons</button>
-                <button className="cms-tab">Promo Blocks</button>
-              </div>
-              
-              <div className="cms-content">
-                <div className="cms-empty">
-                  <Palette size={48} />
-                  <h3>CMS Management</h3>
-                  <p>Visual content editor for managing homepage sections, banners, and promotional content.</p>
-                  <button className="btn btn-primary"><Plus size={18} /> Add Content Block</button>
+              <h2>Main Site CMS &amp; Banners</h2>
+              <p className="text-muted">Control the pricing landing page content: hero copy, announcement bar, footer and SEO.</p>
+
+              <div className="settings-grid">
+                <div className="form-group full-width">
+                  <label>Hero Title</label>
+                  <input
+                    type="text"
+                    value={settings.hero_title || ''}
+                    onChange={(e) => handleChange('hero_title', e.target.value)}
+                    placeholder="Launch your own online store"
+                  />
+                </div>
+                <div className="form-group full-width">
+                  <label>Hero Subtitle</label>
+                  <textarea
+                    rows={3}
+                    value={settings.hero_subtitle || ''}
+                    onChange={(e) => handleChange('hero_subtitle', e.target.value)}
+                    placeholder="Simple pricing with real limits..."
+                  />
+                </div>
+                <div className="form-group full-width">
+                  <label>Announcement Banner</label>
+                  <input
+                    type="text"
+                    value={settings.announcement_banner || ''}
+                    onChange={(e) => handleChange('announcement_banner', e.target.value)}
+                    placeholder="e.g. Launch offer — 20% off with code LAUNCH20"
+                  />
+                </div>
+                <div className="form-group full-width">
+                  <label>Footer Text</label>
+                  <input
+                    type="text"
+                    value={settings.footer_text || ''}
+                    onChange={(e) => handleChange('footer_text', e.target.value)}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>SEO Title</label>
+                  <input
+                    type="text"
+                    value={settings.seo_title || ''}
+                    onChange={(e) => handleChange('seo_title', e.target.value)}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>SEO Description</label>
+                  <input
+                    type="text"
+                    value={settings.seo_description || ''}
+                    onChange={(e) => handleChange('seo_description', e.target.value)}
+                  />
                 </div>
               </div>
+              <p className="text-muted" style={{ marginTop: 12 }}>
+                Manage promo coupons from <a href="/super-admin/coupons"><strong>Coupons</strong></a>.
+              </p>
             </div>
           )}
 
@@ -528,12 +612,12 @@ export default function SuperAdminSettings() {
 
               <h3>Database & Cache</h3>
               <div className="advanced-actions">
-                <button className="btn btn-secondary" onClick={() => showToast('Cache cleared', 'success')}>
-                  <RefreshCw size={18} /> Clear Cache
+                <button className="btn btn-secondary" onClick={clearCache} disabled={clearing}>
+                  <RefreshCw size={18} /> {clearing ? 'Clearing...' : 'Clear Platform Cache'}
                 </button>
-                <button className="btn btn-secondary" onClick={() => showToast('Search index rebuilt', 'success')}>
-                  <Database size={18} /> Rebuild Search Index
-                </button>
+                <a className="btn btn-secondary" href="/super-admin/audit-logs">
+                  <Database size={18} /> View Audit Trail
+                </a>
               </div>
             </div>
           )}

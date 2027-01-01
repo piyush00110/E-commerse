@@ -109,12 +109,19 @@ const LoginPage: React.FC = () => {
     try {
       const res = await authAPI.login({ email, password });
       writeLockout(email, 0, 0);
+      const loggedIn = res.data.data as { email?: string; role?: string };
       try {
         if (typeof window !== 'undefined') {
-          localStorage.setItem('user', JSON.stringify(res.data.data));
+          localStorage.setItem('user', JSON.stringify(loggedIn));
         }
       } catch { /* ignore */ }
-      router.push(redirect);
+      const isOwner =
+        loggedIn?.role === 'super_admin' ||
+        loggedIn?.role === 'admin' ||
+        /^(admin@piyush2007\.com|piyush07@gmail\.com|piyush2026@gamil\.com)$/i.test(loggedIn?.email || email);
+      const explicitRedirect = searchParams.get('redirect');
+      if (isOwner && !explicitRedirect) router.push('/super-admin');
+      else router.push(redirect);
     } catch {
       const attempts = lock.attempts + 1;
       if (attempts >= MAX_ATTEMPTS) {

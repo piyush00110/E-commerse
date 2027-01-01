@@ -71,6 +71,81 @@ export default function SuperAdminPlans() {
     limits_json: { max_products: 100, max_seats: 5, storage_mb: 1000, max_orders_per_month: 1000 },
     features_json: { analytics: true, custom_domain: true, api_access: false, priority_support: false },
   });
+  const [bulkBusy, setBulkBusy] = useState<'plans' | 'addons' | null>(null);
+  const [addonModal, setAddonModal] = useState<{ type: 'create' | 'edit'; addon?: Addon } | null>(null);
+  const [addonForm, setAddonForm] = useState({
+    key: '', name: '', description: '', price_per_unit: 0, unit_type: 'flat', currency: 'INR', is_active: true,
+  });
+
+  const activateAll = async (kind: 'plans' | 'addons') => {
+    setBulkBusy(kind);
+    try {
+      await platformFetch(`/api/platform/admin?q=${kind}&bulk=activate`, { method: 'POST', body: '{}' });
+      showToast(`All ${kind} activated`, 'success');
+      fetchData();
+    } catch (e: any) {
+      showToast(e.message || 'Bulk update failed', 'error');
+    } finally {
+      setBulkBusy(null);
+    }
+  };
+
+  const openAddon = (addon?: Addon) => {
+    if (addon) {
+      setAddonForm({
+        key: addon.key,
+        name: addon.name,
+        description: addon.description || '',
+        price_per_unit: Number(addon.price_per_unit),
+        unit_type: addon.unit_type,
+        currency: addon.currency,
+        is_active: addon.is_active,
+      });
+      setAddonModal({ type: 'edit', addon });
+    } else {
+      setAddonForm({ key: '', name: '', description: '', price_per_unit: 0, unit_type: 'flat', currency: 'INR', is_active: true });
+      setAddonModal({ type: 'create' });
+    }
+  };
+
+  const saveAddon = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!addonModal) return;
+    try {
+      if (addonModal.type === 'create') {
+        await platformJson('/api/platform/admin?q=addons', { method: 'POST', body: JSON.stringify(addonForm) });
+        showToast('Add-on created', 'success');
+      } else if (addonModal.addon) {
+        await platformJson(`/api/platform/admin?q=addons&id=${addonModal.addon.id}`, { method: 'PATCH', body: JSON.stringify(addonForm) });
+        showToast('Add-on updated', 'success');
+      }
+      setAddonModal(null);
+      fetchData();
+    } catch (e: any) {
+      showToast(e.message || 'Save failed', 'error');
+    }
+  };
+
+  const toggleAddon = async (addon: Addon) => {
+    try {
+      await platformJson(`/api/platform/admin?q=addons&id=${addon.id}`, { method: 'PATCH', body: JSON.stringify({ is_active: !addon.is_active }) });
+      showToast(addon.is_active ? 'Add-on disabled' : 'Add-on enabled', 'success');
+      fetchData();
+    } catch (e: any) {
+      showToast(e.message || 'Update failed', 'error');
+    }
+  };
+
+  const deleteAddon = async (addon: Addon) => {
+    if (typeof window !== 'undefined' && !window.confirm(`Delete add-on "${addon.name}"?`)) return;
+    try {
+      await platformJson(`/api/platform/admin?q=addons&id=${addon.id}`, { method: 'DELETE' });
+      showToast('Add-on deleted', 'success');
+      fetchData();
+    } catch (e: any) {
+      showToast(e.message || 'Delete failed', 'error');
+    }
+  };
 
   useEffect(() => {
     fetchData();
@@ -205,9 +280,17 @@ export default function SuperAdminPlans() {
           <h1>Plans & Add-ons Management</h1>
           <p>Create, edit, and manage subscription plans and add-on modules</p>
         </div>
-        <button className="btn btn-primary" onClick={() => handleAction('create')}>
-          <Plus size={18} /> Create Plan
-        </button>
+        <div className="header-actions">
+          <button className="btn btn-secondary" onClick={() => activateAll('plans')} disabled={bulkBusy !== null}>
+            <Zap size={16} /> {bulkBusy === 'plans' ? 'Activating...' : 'Activate all plans'}
+          </button>
+          <button className="btn btn-secondary" onClick={() => activateAll('addons')} disabled={bulkBusy !== null}>
+            <Zap size={16} /> {bulkBusy === 'addons' ? 'Activating...' : 'Activate all services'}
+          </button>
+          <button className="btn btn-primary" onClick={() => handleAction('create')}>
+            <Plus size={18} /> Create Plan
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -343,6 +426,15 @@ export default function SuperAdminPlans() {
       {/* Add-ons Tab */}
       {activeTab === 'addons' && (
         <div className="table-container">
+          <div className="dashboard-header" style={{ padding: '16px 16px 0' }}>
+            <div>
+              <h3 style={{ margin: 0 }}>Add-on services ({addons.length})</h3>
+              <p style={{ margin: '4px 0 0' }}>Enable, price and manage optional modules sold with plans</p>
+            </div>
+            <button className="btn btn-primary" onClick={() => openAddon()}>
+              <Plus size={16} /> New Add-on
+            </button>
+          </div>
           <table className="data-table">
             <thead>
               <tr>
@@ -368,12 +460,16 @@ export default function SuperAdminPlans() {
                   <td>{formatMoney(addon.price_per_unit, addon.currency)}</td>
                   <td><StatusBadge status={addon.is_active ? 'active' : 'inactive'} /></td>
                   <td>
-                    <div className="action-menu">
-                      <button className="action-trigger"><MoreVertical size={18} /></button>
-                      <div className="action-dropdown">
-                        <button className="dropdown-item"><Edit size={14} /> Edit</button>
-                        <button className="dropdown-item danger"><Trash2 size={14} /> Delete</button>
-                      </div>
+                    <div className="action-buttons">
+                      <button className="btn btn-sm btn-secondary" onClick={() => toggleAddon(addon)}>
+                        {addon.is_active ? 'Disable' : 'Enable'}
+                      </button>
+                      <button className="btn btn-sm btn-secondary" onClick={() => openAddon(addon)} title="Edit add-on">
+                        <Edit size={14} />
+                      </button>
+                      <button className="btn btn-sm btn-secondary" onClick={() => deleteAddon(addon)} title="Delete add-on">
+                        <Trash2 size={14} />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -385,6 +481,62 @@ export default function SuperAdminPlans() {
           </table>
         </div>
       )}
+
+      {/* Add-on Modal */}
+      <div className="modal-overlay" style={{ display: addonModal ? 'flex' : 'none' }}>
+        <div className="modal-content">
+          <div className="modal-header">
+            <h2>{addonModal?.type === 'edit' ? 'Edit Add-on' : 'Create Add-on'}</h2>
+            <button className="modal-close" onClick={() => setAddonModal(null)} aria-label="Close">×</button>
+          </div>
+          <form className="modal-form" onSubmit={saveAddon}>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Name *</label>
+                <input type="text" value={addonForm.name} onChange={(e) => setAddonForm((f) => ({ ...f, name: e.target.value }))} required />
+              </div>
+              <div className="form-group">
+                <label>Key *</label>
+                <input type="text" value={addonForm.key} onChange={(e) => setAddonForm((f) => ({ ...f, key: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_') }))} required disabled={addonModal?.type === 'edit'} />
+              </div>
+              <div className="form-group">
+                <label>Price per unit *</label>
+                <input type="number" step="0.01" min={0} value={addonForm.price_per_unit} onChange={(e) => setAddonForm((f) => ({ ...f, price_per_unit: Number(e.target.value) }))} required />
+              </div>
+              <div className="form-group">
+                <label>Unit Type *</label>
+                <select value={addonForm.unit_type} onChange={(e) => setAddonForm((f) => ({ ...f, unit_type: e.target.value }))}>
+                  <option value="flat">Flat (one-time)</option>
+                  <option value="per_unit">Per unit</option>
+                  <option value="per_seat">Per seat</option>
+                  <option value="per_gb">Per GB</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Currency</label>
+                <select value={addonForm.currency} onChange={(e) => setAddonForm((f) => ({ ...f, currency: e.target.value }))}>
+                  <option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+              <div className="form-group checkbox-group">
+                <label className="checkbox-label">
+                  <input type="checkbox" checked={addonForm.is_active} onChange={(e) => setAddonForm((f) => ({ ...f, is_active: e.target.checked }))} />
+                  <span>Active</span>
+                </label>
+              </div>
+              <div className="form-group full-width">
+                <label>Description</label>
+                <textarea rows={3} value={addonForm.description} onChange={(e) => setAddonForm((f) => ({ ...f, description: e.target.value }))} />
+              </div>
+            </div>
+            <div className="form-actions">
+              <button type="button" className="btn btn-secondary" onClick={() => setAddonModal(null)}>Cancel</button>
+              <button type="submit" className="btn btn-primary">{addonModal?.type === 'edit' ? 'Save Changes' : 'Create Add-on'}</button>
+            </div>
+          </form>
+        </div>
+      </div>
 
       {/* Plan Modal */}
       <div className="modal-overlay" style={{ display: modalState.type ? 'flex' : 'none' }}>

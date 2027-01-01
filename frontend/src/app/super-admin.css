@@ -2691,3 +2691,318 @@
 @media print {
   .no-print { display: none !important; }
 }
+
+/* ============================================
+   Owner Console (Super Admin) — distinct dark command-center theme
+   Scoped to .sa-console so it is visually separate from the store dashboard.
+   ============================================ */
+.super-admin-shell.sa-console {
+  --bg: #070b16;
+  --bg-card: #0f172a;
+  --bg-secondary: #111c33;
+  --bg-container: #17223b;
+  --bg-container-low: #0c1426;
+  --border: #1f2d4d;
+  --border-light: #18233d;
+  --text: #f1f5ff;
+  --text-secondary: #94a3b8;
+  --primary: #f6c453;
+  --primary-hover: #ffd978;
+  --primary-container: rgba(246, 196, 83, 0.14);
+  --gradient-primary: linear-gradient(135deg, #f6c453, #f59e0b);
+  --gold: #f6c453;
+  --error: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --radius: 12px;
+  --radius-lg: 16px;
+  background:
+    radial-gradient(900px 480px at 100% -10%, rgba(246, 196, 83, 0.12), transparent 60%),
+    radial-gradient(700px 420px at -10% 110%, rgba(99, 102, 241, 0.14), transparent 60%),
+    #070b16;
+  color: var(--text);
+}
+
+.sa-console .super-admin-sidebar {
+  background: linear-gradient(180deg, #0b1224 0%, #070b16 100%);
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+}
+
+.sa-console .sidebar-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+}
+
+.sa-console .sidebar-brand {
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+.sa-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f6c453, #d97706);
+  color: #1a1203 !important;
+  box-shadow: 0 8px 22px rgba(246, 196, 83, 0.35);
+  font-size: 18px;
+}
+
+.sa-console .sidebar-subtitle {
+  color: #7c8db0;
+  font-size: 10.5px;
+}
+
+.sa-owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 196, 83, 0.4);
+  background: rgba(246, 196, 83, 0.1);
+  color: #f6c453;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.sa-console .sidebar-nav {
+  gap: 2px;
+  padding: 12px 0;
+}
+
+.sa-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.sa-nav-group-label {
+  padding: 6px 14px 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sa-console .nav-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  border: 1px solid transparent;
+  color: #a9b6d3;
+}
+
+.sa-console .nav-item:hover {
+  background: rgba(246, 196, 83, 0.08);
+  border-color: rgba(246, 196, 83, 0.18);
+  color: #f8fafc;
+}
+
+.sa-console .nav-item.active {
+  background: linear-gradient(135deg, #f6c453, #f59e0b);
+  color: #1a1203;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(246, 196, 83, 0.28);
+}
+
+.sa-console .sidebar-footer .nav-item {
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.sa-console .nav-item.danger:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+}
+
+.sa-topbar {
+  background: rgba(11, 18, 36, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.sa-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa0c2;
+  margin-bottom: 6px;
+}
+
+.sa-crumb svg { color: #f6c453; }
+.sa-crumb strong { color: #f6c453; }
+
+.sa-console .sa-topbar h1 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.sa-console .sa-topbar .header-left p {
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+
+.sa-console .sa-topbar .header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sa-owner-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f6c453;
+}
+
+.sa-owner-chip span {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.sa-owner-chip strong {
+  display: block;
+  font-size: 12.5px;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.sa-console .system-status {
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sa-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sa-refresh-btn:hover {
+  color: #f6c453;
+  border-color: rgba(246, 196, 83, 0.4);
+}
+
+.sa-console .super-admin-content {
+  padding: 28px;
+}
+
+.sa-console .stat-card,
+.sa-console .chart-card,
+.sa-console .plan-card,
+.sa-console .settings-section,
+.sa-console .settings-sidebar,
+.sa-console .filters-bar {
+  background: linear-gradient(180deg, rgba(19, 29, 52, 0.95), rgba(12, 20, 38, 0.95));
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.sa-console .page-header h1,
+.sa-console .dashboard-header h1 {
+  color: #fff;
+}
+
+.sa-console .page-header p,
+.sa-console .dashboard-header p {
+  color: #94a3b8;
+}
+
+.sa-console .btn-primary {
+  background: var(--gradient-primary);
+  color: #1a1203;
+  font-weight: 800;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(246, 196, 83, 0.28);
+}
+
+.sa-console .btn-primary:hover {
+  background: linear-gradient(135deg, #ffd978, #f6c453);
+  color: #1a1203;
+}
+
+.sa-console .btn-secondary {
+  background: rgba(15, 23, 42, 0.7);
+  color: #e2e8f5;
+  border-color: var(--border);
+}
+
+.sa-console .btn-secondary:hover {
+  border-color: rgba(246, 196, 83, 0.4);
+  color: #f6c453;
+}
+
+.sa-console .form-group input,
+.sa-console .form-group select,
+.sa-console .form-group textarea,
+.sa-console .filters-bar input,
+.sa-console .filters-bar select {
+  background: #0b1427;
+  border-color: var(--border);
+  color: #e2e8f5;
+}
+
+.sa-console .data-table th {
+  color: #8fa0c2;
+}
+
+.sa-console .data-table td {
+  border-bottom-color: var(--border-light);
+  color: #dbe4f5;
+}
+
+.sa-console .tab-btn,
+.sa-console .settings-nav-item {
+  color: #a9b6d3;
+}
+
+.sa-console .settings-nav-item.active {
+  background: rgba(246, 196, 83, 0.12);
+  color: #f6c453;
+  border-color: rgba(246, 196, 83, 0.32);
+}
+
+.sa-console a { color: inherit; }
+
+@media (max-width: 960px) {
+  .sa-console .super-admin-content { padding: 18px; }
+  .sa-console .sa-topbar { padding: 14px 18px; }
+}
