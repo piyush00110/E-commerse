@@ -596,7 +596,7 @@ export default async function TenantBusinessSitePage({ params }: { params: Promi
                       const res = await fetch('/api/platform/newsletter', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ email, list_id: '${settings.newsletter_list_id}', provider: '${settings.newsletter_provider}', double_optin: ${settings.newsletter_double_optin} })
+                        body: JSON.stringify({ email, list_id: ${JSON.stringify(settings.newsletter_list_id || '')}, provider: ${JSON.stringify(settings.newsletter_provider || '')}, double_optin: ${settings.newsletter_double_optin ? 'true' : 'false'} })
                       });
                       if (res.ok) { btn.textContent = 'Subscribed!'; btn.style.background = '#15803d'; form.reset(); }
                       else { btn.textContent = 'Try again'; setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 2000); }
@@ -662,7 +662,7 @@ export default async function TenantBusinessSitePage({ params }: { params: Promi
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(data)
                       });
-                      if (res.ok) { status.textContent = 'Message sent — we\'ll get back to you soon.'; status.style.color = '#15803d'; form.reset(); }
+                      if (res.ok) { status.textContent = "Message sent — we'll get back to you soon."; status.style.color = '#15803d'; form.reset(); }
                       else { const j = await res.json().catch(() => ({})); status.textContent = j.error || 'Failed to send, please try again.'; status.style.color = '#dc2626'; }
                     } catch { status.textContent = 'Network error, please try again.'; status.style.color = '#dc2626'; }
                     finally { btn.textContent = original; btn.disabled = false; }

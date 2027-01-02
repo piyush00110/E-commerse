@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-import { productAPI } from '@/services/api';
+import { productAPI, categoryAPI } from '@/services/api';
 import { Skeletons, StatusBadge, ConfirmModal } from '@/components/platform/ui';
 import { formatMoney } from '@/lib/platform/constants';
 import { 
@@ -12,6 +12,8 @@ import {
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
+type ProductCategory = string | { _id?: string; id?: string; name?: string; slug?: string };
+
 interface Product {
   _id: string;
   name: string;
@@ -19,7 +21,7 @@ interface Product {
   price: number;
   comparePrice?: number;
   images: string[];
-  category: string;
+  category: ProductCategory;
   countInStock: number;
   rating: number;
   numReviews: number;
@@ -27,11 +29,34 @@ interface Product {
   createdAt: string;
 }
 
+interface ProductForm {
+  name: string;
+  description: string;
+  price: number;
+  comparePrice: number;
+  images: string[];
+  category: string;
+  countInStock: number;
+  isFeatured: boolean;
+}
+
 interface Category {
   _id: string;
   name: string;
   slug: string;
 }
+
+const categoryName = (category: ProductCategory | null | undefined): string => {
+  if (!category) return '';
+  if (typeof category === 'string') return category;
+  return category.name || '';
+};
+
+const categoryValue = (category: ProductCategory | null | undefined): string => {
+  if (!category) return '';
+  if (typeof category === 'string') return category;
+  return category._id || category.id || category.slug || '';
+};
 
 export default function DashboardProducts() {
   const { showToast } = useToast();
@@ -47,7 +72,7 @@ export default function DashboardProducts() {
     type: 'create' | 'edit' | 'delete' | 'duplicate' | 'view' | null;
     product: Product | null;
   }>({ type: null, product: null });
-  const [formData, setFormData] = useState<Partial<Product>>({
+  const [formData, setFormData] = useState<ProductForm>({
     name: '',
     description: '',
     price: 0,
@@ -90,10 +115,8 @@ export default function DashboardProducts() {
 
   const fetchCategories = async () => {
     try {
-      const response = await productAPI.getAll({ limit: 100 });
-      const products = (response.data.data || []) as Product[];
-      const cats = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
-      setCategories(cats.map(name => ({ _id: name, name, slug: name.toLowerCase().replace(/\s+/g, '-') })));
+      const response = await categoryAPI.getAll();
+      setCategories((response.data.data || []) as unknown as Category[]);
     } catch (e) {
       console.error('Failed to fetch categories:', e);
     }
@@ -109,12 +132,12 @@ export default function DashboardProducts() {
         description: product.description,
         price: product.price,
         comparePrice: product.comparePrice || 0,
-        images: product.images,
-        category: product.category,
+        images: product.images || [],
+        category: categoryValue(product.category),
         countInStock: product.countInStock,
         isFeatured: product.isFeatured,
       });
-      setImagePreviews(product.images);
+      setImagePreviews(product.images || []);
       setModalState({ type: 'edit', product });
     } else if (type === 'duplicate' && product) {
       setFormData({
@@ -123,7 +146,7 @@ export default function DashboardProducts() {
         price: product.price,
         comparePrice: product.comparePrice || 0,
         images: [],
-        category: product.category,
+        category: categoryValue(product.category),
         countInStock: product.countInStock,
         isFeatured: false,
       });
@@ -270,14 +293,14 @@ export default function DashboardProducts() {
               <tr key={product._id}>
                 <td>
                   <div className="product-cell">
-                    <img src={product.images[0] || '/placeholder-product.svg'} alt={product.name} className="product-thumb" />
+                    <img src={product.images[0] || '/placeholder.svg'} alt={product.name} className="product-thumb" />
                     <div className="product-info">
                       <span className="product-name">{product.name}</span>
                       {product.isFeatured && <span className="featured-badge">Featured</span>}
                     </div>
                   </div>
                 </td>
-                <td>{product.category}</td>
+                <td>{categoryName(product.category)}</td>
                 <td>
                   <div className="price-cell">
                     <span className="current-price">{formatMoney(product.price)}</span>
@@ -372,10 +395,10 @@ export default function DashboardProducts() {
               <div className="product-view-grid">
                 <div className="product-images">
                   <div className="main-image">
-                    <img src={modalState.product.images[0] || '/placeholder-product.svg'} alt={modalState.product.name} />
+                    <img src={modalState.product.images[0] || '/placeholder.svg'} alt={modalState.product.name} />
                   </div>
                   <div className="thumbnails">
-                    {modalState.product.images.map((img, i) => (
+                    {(modalState.product.images || []).map((img, i) => (
                       <img key={i} src={img} alt={`${modalState.product?.name ?? 'Product'} ${i + 1}`} />
                     ))}
                   </div>
@@ -401,7 +424,7 @@ export default function DashboardProducts() {
                   </div>
                   <div className="detail-row">
                     <span>Category:</span>
-                    <span>{modalState.product.category}</span>
+                    <span>{categoryName(modalState.product.category)}</span>
                   </div>
                   <div className="detail-row">
                     <span>Rating:</span>
