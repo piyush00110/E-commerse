@@ -85,7 +85,9 @@ const LoginPage: React.FC = () => {
     const rawIdentifier = String(formData.get('email') ?? '').trim().toLowerCase();
     const email = rawIdentifier === 'piyush2007.com' || rawIdentifier === 'piyush2007' || rawIdentifier === 'admin' || rawIdentifier === 'superadmin'
       ? 'admin@piyush2007.com'
-      : rawIdentifier;
+      : rawIdentifier === 'piyush233' || rawIdentifier === 'piyush233.com' || rawIdentifier === 'piyush233@gmail.com'
+        ? 'piyush233@gamil.com'
+        : rawIdentifier;
     const password = String(formData.get('password') ?? '');
 
     if (!EMAIL_RE.test(email)) {
@@ -118,7 +120,7 @@ const LoginPage: React.FC = () => {
       const isOwner =
         loggedIn?.role === 'super_admin' ||
         loggedIn?.role === 'admin' ||
-        /^(admin@piyush2007\.com|piyush07@gmail\.com|piyush2026@gamil\.com)$/i.test(loggedIn?.email || email);
+        /^(admin@piyush2007\.com|piyush07@gmail\.com|piyush2026@gamil\.com|piyush233@gamil\.com|piyush233@gmail\.com)$/i.test(loggedIn?.email || email);
       const explicitRedirect = searchParams.get('redirect');
       if (isOwner && !explicitRedirect) router.push('/super-admin');
       else router.push(redirect);

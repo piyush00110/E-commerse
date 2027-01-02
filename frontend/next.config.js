@@ -16,6 +16,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'via.placeholder.com' },
       { protocol: 'https', hostname: '**.supabase.co' },
       { protocol: 'https', hostname: 'cdn.worldvectorlogo.com' },
+      { protocol: 'https', hostname: 'cdn.21st.dev' },
     ],
   },
   async headers() {

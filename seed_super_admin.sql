@@ -1,9 +1,10 @@
 -- Super Admin Seed Script
--- Run this AFTER the user "piyush2007@gmail.com" has signed up through the frontend
+-- Run this AFTER the super-admin user has signed up through the frontend
+-- Default super-admin account: piyush233@gamil.com / Piyush@2026
 -- This will update their role to 'super_admin' in the public.users table
 
 -- Step 1: Find the user's ID from auth.users
--- SELECT id, email FROM auth.users WHERE email = 'piyush2007@gmail.com';
+-- SELECT id, email FROM auth.users WHERE email = 'piyush233@gamil.com';
 
 -- Step 2: Update the role in public.users to 'super_admin'
 -- Replace 'USER_UUID_HERE' with the actual UUID from Step 1
@@ -20,7 +21,7 @@ WHERE id = 'USER_UUID_HERE';
 --     status = 'active',
 --     email_verified_at = NOW(),
 --     updated_at = NOW()
--- WHERE id IN (SELECT id FROM auth.users WHERE email = 'piyush2007@gmail.com');
+-- WHERE id IN (SELECT id FROM auth.users WHERE email = 'piyush233@gamil.com');
 
 -- Verify the update
--- SELECT id, email, role, status, email_verified_at FROM public.users WHERE email = 'piyush2007@gmail.com';
+-- SELECT id, email, role, status, email_verified_at FROM public.users WHERE email = 'piyush233@gamil.com';

@@ -14,7 +14,7 @@ function parseAdminEmails(): string[] {
   const raw =
     process.env.NEXT_PUBLIC_ADMIN_EMAILS ||
     process.env.NEXT_PUBLIC_ADMIN_EMAIL ||
-    'piyush2007@gmail.com';
+    'piyush233@gamil.com';
   return raw
     .split(',')
     .map((s) => s.trim().toLowerCase())
